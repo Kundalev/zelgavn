@@ -1,0 +1,175 @@
+@extends('index2024.layouts.layout', ['body_class' => 'p-credit-calculator'])
+
+@section('content')
+      <div class="l-container-fix-r"> 
+        <nav class="b-breadcrumbs"><a class="b-breadcrumbs__item" href="/">Главная</a><span class="b-breadcrumbs__item b-breadcrumbs__item_current">Кредитный калькулятор</span>
+        </nav>
+        <div class="b-section-calculator">
+          <div class="b-top-group"><span class="b-title-big-2 b-title-big-2_inner-item text-dust">Кредитный  <br/><span class="text-dark-gray">калькулятор</span></span>
+          </div>
+          <div class="b-grid-list">
+            <div class="b-grid-list__left">
+              <div class="b-grid-list__block-title">Параметры кредита
+              </div>
+              <p class="b-grid-list__subtext">Стоимость в USD указана справочно. Все расчеты производятся в BYN по курсу НБРБ. 
+              </p>
+              <div class="b-grid-list__calc">
+                <div class="b-grid-list__currency"><span class="b-grid-list__currency-text">Расчет в</span>
+                  <div class="b-dropdown" data-dropdown="true">
+                    <div class="b-dropdown__input" data-dropdown-input="true"><span class="b-dropdown__input-text" data-dropdown-input-text="true">BYN</span>
+                    </div>
+                    <div class="b-dropdown__container"><a class="b-dropdown__link" data-dropdown-link="true">BYN</a><a class="b-dropdown__link" data-dropdown-link="true">USD</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="b-grid-list__calc-item">
+                <div class="b-grid-list__slider-group">
+                  <label class="slider-label">Стоимость квартиры</label>
+                  <div class="slider-frame-wrapper" data-slider-min="10" data-slider-max="1000000" data-slider-start="65000" data-slider-step="1" data-slider-format="true" data-slider-type="price">
+                    <div class="slider-frame">
+                      <div class="slider-header">
+                        <div class="slider-value-editable" contenteditable="true" data-slider-value="true">1 250 000</div><span class="slider-suffix">BYN</span>
+                      </div>
+                      <div class="slider-track-container">
+                        <div class="slider-track" data-slider-element="true"></div>
+                      </div>
+                    </div>
+                    <input class="slider-input-hidden" type="hidden" name="apartment_price" value="1250000" data-slider-input="true">
+                  </div>
+                </div>
+              </div>
+              <div class="b-grid-list__calc-item">
+                <div class="b-grid-list__slider-group">
+                  <label class="slider-label">Срок ипотеки</label>
+                  <div class="slider-frame-wrapper" data-slider-min="1" data-slider-max="30" data-slider-start="20" data-slider-step="1" data-slider-format="false" data-slider-type="years">
+                    <div class="slider-frame">
+                      <div class="slider-header">
+                        <div class="slider-value-editable" contenteditable="true" data-slider-value="true">13</div><span class="slider-suffix">лет</span>
+                      </div>
+                      <div class="slider-track-container">
+                        <div class="slider-track" data-slider-element="true"></div>
+                      </div>
+                    </div>
+                    <input class="slider-input-hidden" type="hidden" name="mortgage_term" value="13" data-slider-input="true">
+                  </div>
+                  <!--<div class="slider-buttons">
+                    <button class="slider-button" type="button" data-slider-value="10">10 лет</button>
+                    <button class="slider-button" type="button" data-slider-value="20">20 лет</button>
+                    <button class="slider-button" type="button" data-slider-value="30">30 лет</button>
+                  </div>-->
+                </div>
+              </div>
+              <div class="b-grid-list__calc-item">
+                <div class="b-grid-list__slider-group">
+                  <label class="slider-label">Первоначальный взнос</label>
+                  <div class="slider-frame-wrapper" data-slider-min="0" data-slider-max="900000" data-slider-start="25000" data-slider-step="1" data-slider-format="true" data-slider-type="deposit">
+                    <div class="slider-frame">
+                      <div class="slider-header">
+                        <div class="slider-value-editable" contenteditable="true" data-slider-value="true">625 000</div><span class="slider-suffix">BYN | <span class="slider-percent" data-percent-value="true">15%</span></span>
+                      </div>
+                      <div class="slider-track-container">
+                        <div class="slider-track" data-slider-element="true"></div>
+                      </div>
+                    </div>
+                    <input class="slider-input-hidden" type="hidden" name="initial_deposit" value="625000" data-slider-input="true">
+                  </div>
+                  <div class="slider-buttons">
+                    <button class="slider-button" type="button" data-percent="20">20%</button>
+                    <button class="slider-button" type="button" data-percent="30">30%</button>
+                    <button class="slider-button" type="button" data-percent="40">40%</button>
+                    <button class="slider-button" type="button" data-percent="50">50%</button>
+                  </div>
+                </div>
+              </div>
+              <a class="b-btn b-btn_lg b-btn_full b-btn_brand b-personal-selection__btn b-btn-h-mob" href="#">Рассчитать платеж</a>
+              <a class="b-btn b-btn_lg b-btn_full b-btn_brand b-personal-selection__btn b-next-slide b-btn-h-desk" href="#">Выбрать банк<img class="b-btn__icon" src="../img/arr-r.svg" alt="" role="presentation"/></a>
+              <p class="b-grid-list__text-note">Расчёт является ориентировочным. Точные условия уточняйте у менеджера.</p>
+            </div>
+            <div class="b-grid-list__right"><a class="b-btn-back b-btn-h-desk" data-back-step="data-back-step"><img class="b-btn-back__icon" src="../img/arr-l-dust.svg" alt="" role="presentation"/><span class="b-btn-back__text">Назад</span></a>
+              <div class="b-grid-list__block-title">Банк кредитования
+              </div>
+              <div class="b-grid-list__terms-list">
+                @foreach($credits as $credit)
+                <div class="b-radiobox b-terms-item-radio">
+                  <input 
+                  class="b-radiobox__input" 
+                  type="radio" 
+                  id="{{ $credit->id }}" 
+                  name="radio" 
+                  data-p1_percent="{{ $credit->p1_percent }}" 
+                  data-p1_duration="{{ $credit->p1_duration }}" 
+                  data-p2_percent="{{ $credit->p2_percent }}" 
+                  data-duration="{{ $credit->duration / 12 }}" 
+                  data-payment_type="{{ $credit->is_annuity ? 'annuit' : ($credit->is_differentiated ? 'diff' : '') }}"
+                  data-deposit="{{ $credit->deposit }}" {{ request()->get('credit', 0) == $credit->id ? 'checked' : '' }}
+                  />
+                  <label class="b-radiobox__label" for="{{ $credit->id }}">
+                    <span class="b-terms-item">
+                      <img class="b-terms-item__title" src="{{ $credit->bank->getMainImage()->getUrl('main') }}" alt="" role="presentation"/>
+                      <span class="b-terms-item__info">
+                        <span class="b-terms-item__info-text-wrap">
+                          <p class="b-terms-item__label">Ставка
+                          </p>
+                          @if(!isset($credit->p2_percent)) 
+                            <p class="b-terms-item__text">{{ $credit->p1_percent }}% - на весь срок кредитования
+                          @else
+                          <p class="b-terms-item__text">{{ $credit->p1_percent }}% - первые {{ $credit->p1_duration }} месяцев <br> {{ $credit->p2_percent }}% - остальной срок
+                          @endif
+                          </p></span><span class="b-terms-item__info-text-wrap">
+                          <p class="b-terms-item__label">Срок кредита
+                          </p>
+                          
+                          <p class="b-terms-item__text">{{ $credit->duration }} месяцев ({{ $credit->duration / 12 }} лет)
+                          </p></span>
+                          <span class="b-terms-item__info-text-wrap">
+                            <p class="b-terms-item__label">Первоначальный взнос</p>
+                            <p class="b-terms-item__text">от {{ $credit->deposit }}%</p>
+                          </span>
+                          @if(isset($credit->delay))
+                          <span class="b-terms-item__info-text-wrap">
+                            <p class="b-terms-item__label">Отсрочка платежа</p>
+                            <p class="b-terms-item__text">
+                              @if($credit->delay != 0)
+                              {{ $credit->delay }} месяцев
+                              @else
+                              нет
+                              @endif
+                            </p>
+                          </span>
+                          @endif
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                @endforeach
+              </div>
+              <a class="b-btn b-btn_lg b-btn_full b-btn_brand b-personal-selection__btn b-next-slide b-btn-h-desk" href="#">
+                Рассчитать платеж
+                <img class="b-btn__btn__icon" src="../img/arr-r.svg" alt="" role="presentation"/>
+              </a>
+            </div>
+          </div>
+          <div class="b-payments-date"><a class="b-btn-back b-btn-h-desk" data-back-step="data-back-step"><img class="b-btn-back__icon" src="../img/arr-l-dust.svg" alt="" role="presentation"/><span class="b-btn-back__text">Назад    </span></a>
+            <div class="b-top-group"><span class="b-title-big-2 b-title-big-2_inner-item text-dust">График <span class="text-dark-gray">платежей</span></span>
+            </div>
+            <div class="b-table-scroll">
+              <table class="payment-table">
+                <thead>
+                  <tr>
+                    <th>Месяц выплаты</th>
+                    <th>Остаток кредита на начало периода, BYN</th>
+                    <th>Платеж по кредиту, BYN</th>
+                    <th>Остаток кредита на конец периода, BYN</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+@endsection
+
+
+

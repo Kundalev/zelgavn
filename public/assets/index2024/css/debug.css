@@ -1,0 +1,70 @@
+._form:not([data-input-errors]) ._err{
+	display: none;
+}
+input.error, select.error{
+	border-color: red;
+}
+.color-black *{
+	color: #504d4f;
+}
+
+.b-s-presintation__img{
+	max-height: none!important;
+}
+.p-estate-finder .b-house-item__btn-more-str{
+	display: none;
+}
+.dnone{
+	display: none!important;
+}
+.b-articles .js-load-more:first-child{
+	margin-top: 50px;
+}
+
+.b-card-offer_third{
+	background-size: cover;
+}
+.developer-gray-title span{
+	color: #504d4f !important;
+}
+.b-map {
+	filter: grayscale(.7);
+	-ms-filter: grayscale(.7);
+	-webkit-filter: grayscale(.7);
+	-moz-filter: grayscale(.7);
+	-o-filter: grayscale(.7);
+}
+
+.im-popup{
+	z-index: 2000;
+}
+.alert-area{
+	z-index: 2200;
+}
+
+
+.b-s-territory__text.classic-text {
+	margin-bottom: 70px;
+}
+
+@media (min-width: 1024px) {
+	.b-s-territory__text.classic-text {
+		margin-bottom: 96px;
+	}
+}
+
+a.b-label-title.b-label-title_green{
+	text-decoration: none;
+}
+
+a.b-tag{
+	text-decoration: none;
+}
+
+.uppercase{
+	text-transform: uppercase;
+}
+
+.grapesjs_callback_form{
+	background-image: url(../img/stories.jpg);
+}

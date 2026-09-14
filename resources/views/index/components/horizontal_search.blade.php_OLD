@@ -1,0 +1,103 @@
+<div class="form-block form-block_bottom-border form-block_margins green-bg">
+    <div class="container">
+        <form class="form-wrap" action="{{ route('index.realty.search.index') }}" method="GET">
+            <span class="form-wrap__title form-wrap__title_lg">{{ empty($form_title) ? 'Подобрать свободную квартиру' : $form_title }}</span>
+            
+            <div class="form-wrap__row form-wrap__inline-row">
+                @if(empty($without_realty) || !$without_realty)
+                    <div class="form-wrap__col-auto">
+                        <div class="form-wrap__label">Тип дома</div>
+                        <div class="radio-btns-list">
+                            <label for="type_all" class="custom-radio radio-btns-list__item">
+                                <input class="custom-radio__input" type="radio" id="type_all" name="rtypes[]" value="0" data-max_floor="{{ $maxFloor }}">
+                                <span class="custom-radio__title">
+                                    <img src="/img/check-sm.svg" class="custom-radio__icon">
+                                    Все
+                                </span>
+                            </label>
+                            @if(!$incRealtyTypes->isEmpty())
+                                @foreach($incRealtyTypes as $realtyType)
+                                    <label for="type_{{ $realtyType->id }}" class="custom-radio radio-btns-list__item">
+                                        <input class="custom-radio__input" type="radio" id="type_{{ $realtyType->id }}" name="rtypes[]" value="{{ $realtyType->id }}" data-max_floor="{{ $realtyType->getMaxFloor() }}">
+                                        <span class="custom-radio__title">
+                                            <img src="/img/check-sm.svg" class="custom-radio__icon">
+                                            {{ $realtyType->title }}
+                                        </span>
+                                    </label>
+                                @endforeach
+                            @endif
+                        </div>
+                    </div>
+                @endif
+                @if($maxFloor > 0)
+                    <div class="form-wrap__col-auto" data-floors-filter="true">
+                        <div class="form-wrap__label">Этаж дома</div>
+                        <div class="radio-btns-list">
+                            @for ($i = 1; $i <= $maxFloor; $i++)
+                                <label data-floor-input="true" for="floor_{{$i}}" class="custom-radio custom-radio_checkbox radio-btns-list__item">
+                                    <input class="custom-radio__input" type="checkbox" id="floor_{{$i}}" name="floors[]" value="{{$i}}">
+                                    <span class="custom-radio__title">
+                                        {{$i}}
+                                    </span>
+                                </label>
+                            @endfor
+                        </div>
+                    </div>
+                @endif
+            </div>
+            
+            <div class="form-wrap__inline-row">
+                <div class="form-wrap__col">
+                    <div class="form-wrap__label">Количество комнат</div>
+                    <div class="checkbox-list">
+                        <label class="custom-checkbox checkbox-list__item wide" for="rooms_1">
+                            <input class="custom-checkbox__input" type="checkbox" id="rooms_1" name="studio" value="1">
+                            <span class="custom-checkbox__title">СТУДИЯ</span>
+                        </label>
+                        <label class="custom-checkbox checkbox-list__item" for="rooms_2">
+                            <input class="custom-checkbox__input" type="checkbox" id="rooms_2" name="rooms[]" value="1">
+                            <span class="custom-checkbox__title">1</span>
+                        </label>
+                        <label class="custom-checkbox checkbox-list__item" for="rooms_3">
+                            <input class="custom-checkbox__input" type="checkbox" id="rooms_3" name="rooms[]" value="2">
+                            <span class="custom-checkbox__title">2</span>
+                        </label>
+                        <label class="custom-checkbox checkbox-list__item" for="rooms_4">
+                            <input class="custom-checkbox__input" type="checkbox" id="rooms_4" name="rooms[]" value="3">
+                            <span class="custom-checkbox__title">3</span>
+                        </label>
+                        <label class="custom-checkbox checkbox-list__item" for="rooms_5">
+                            <input class="custom-checkbox__input" type="checkbox" id="rooms_5" name="rooms[]" value="4">
+                            <span class="custom-checkbox__title">4</span>
+                        </label>
+                        <label class="custom-checkbox checkbox-list__item" for="rooms_6">
+                            <input class="custom-checkbox__input" type="checkbox" id="rooms_6" name="rooms[]" value="5">
+                            <span class="custom-checkbox__title">5</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-wrap__col">
+                    <div class="form-wrap__label">Площадь, м²</div>
+                    <div class="range-slider">
+                        <input type="text" class="js-input-range" data-min="29" data-max="160" data-grid="false" data-type="double" value=""/>
+                        <input type="text" hidden class="js-input-min" value="29" name="min_square">
+                        <input type="text" hidden class="js-input-max" value="160" name="max_square">
+                    </div>
+                </div>
+                <div class="form-wrap__col">
+                    <div class="row sm-pad">
+                        <div class="col-6">
+                            <button type="reset" class="btn-border btn-md btn-full-w">Сбросить</button>
+                        </div>
+                        <div class="col-6">
+                            <button type="submit" class="btn-green btn-md btn-full-w">Найти</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if(!empty($hous_type_id))
+                <input type="hidden" name="hous_type_id" value="{{ $hous_type_id }}">
+            @endif
+        </form>
+    </div>
+</div>

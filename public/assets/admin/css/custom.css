@@ -1,0 +1,58 @@
+#admin-map {
+	height: 700px; /* Высота карты */
+	width: 100%; /* Ширина карты */
+	background-color: lightgrey;
+}
+.fr-box .fr-wrapper > div[style]:not([class]){
+	display: none;
+}
+.fr-box .fr-wrapper .fr-placeholder{
+	margin-top: 0!important;
+}
+
+.js-image__label{
+	min-width: 100px;
+	min-height: 100px;
+	background-color: #f1efef;
+}
+.fabric-image-input-wrap .js-image{
+	display: none;
+}
+
+.finishing-block{
+	border: 1px solid #eee;
+	margin-bottom: 20px;
+	background-color: #f8f8f8;
+	border-radius: 5px;
+	padding: 20px;
+	position: relative;
+}
+.js-finishing-block-row{
+	margin-top: 20px;
+	border-top: 1px solid black;
+	padding-top: 20px;
+}
+.finishing-block .drag-btn{
+	position: absolute;
+	top: 0;
+	right: -40px;
+	height: 50px;
+	color: #868e96;
+	border: 1px solid #eee;
+	border-left: 0;
+}
+
+.table-autocomplete{
+	display: inline-flex;
+	align-items: center;
+	margin-right: 100px;
+	margin-bottom: 0;
+}
+.table-autocomplete .form-label {
+	margin-right: 20px;
+	color: #9aa0ac;
+	margin-bottom: 0;
+}
+.table-autocomplete .autoComplete_wrapper{
+	width: 100%;
+}

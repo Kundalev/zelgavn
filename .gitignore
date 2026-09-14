@@ -1,0 +1,89 @@
+# Environment and credentials
+/.env
+/.env.*
+!/.env.example
+/auth.json
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# IDE and local tooling
+/.fleet/
+/.idea/
+/.vscode/
+/.zed/
+/.phpactor.json
+/.phpunit.cache/
+/.phpunit.result.cache
+/Homestead.json
+/Homestead.yaml
+/npm-debug.log
+/yarn-error.log
+.DS_Store
+Thumbs.db
+
+# Laravel runtime files; keep only directory placeholders
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/storage/**
+!/storage/**/
+!/storage/**/.gitignore
+/public/storage
+
+# Server backups and accidental files
+/delete/
+/public/public.tar
+/tFinishing->toArray();
+/title
+*.bak
+*.bak-*
+*.backup
+*~
+
+# Uploaded and generated content
+/public/360/
+/public/uploads/
+/public/.well-known/
+/public/assets/map/
+/public/assets/map_*/
+/public/assets/index2024/video/
+/public/img/original/
+/public/assets/index/img/original/
+/public/assets/index2024/img/original/
+/resources/assets/index/img/original/
+/public/sitemap.xml
+/public/zg_guide.pdf
+
+# Raster images and videos. SVG icons and fonts stay versioned.
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[mM][pP]4
+*.[wW][eE][bB][mM]
+*.[mM][oO][vV]
+*.[aA][vV][iI]
+*.[pP][dD][fF]
+
+# Archives
+*.[zZ][iI][pP]
+*.[rR][aA][rR]
+*.[7][zZ]
+*.[tT][aA][rR]
+*.[gG][zZ]
+
+# Hand-made frontend backup copies; Git provides file history
+/public/assets/index2024/css/old/
+/public/assets/index2024/js/old/
+/public/assets/index2024/css (копия)/
+/public/assets/index2024/js (копия)/
+/public/assets/admin/js/app_[0-9]*.js
+/public/assets/index2024/css/*.css[0-9]*
+/public/assets/index2024/js/*.js[0-9]*
+/public/assets/index2024/js/*.js-*
+/public/assets/index2024/js/*.js(*

@@ -1,0 +1,22 @@
+@extends('index.root')
+
+@section('pageTitle', $feature->title)
+
+@section('content')
+    <section class="one-new">
+        <div class="container">
+            <h1 class="title">
+                {{ $feature->title }}
+            </h1>
+            <div class="one-new__img">
+                <div class="dots-block"></div>
+                <img src="{{ optional($feature->image)->getUrl('index') }}" alt="">
+            </div>
+            <div class="one-new__content">
+                <div class="one-new__text">
+                    {!! $feature->custom_attributes->content !!}
+                </div>
+            </div>
+        </div>
+    </section>
+@endsection

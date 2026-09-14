@@ -1,0 +1,28 @@
+@php($models = $genPlanSchemes)
+
+@extends('admin.partials.entity.index')
+
+@section('table')
+    <div class="table-responsive">
+        <table class="table table-hover table-outline table-vcenter text-nowrap card-table">
+            <thead>
+            <tr>
+                <th class="text-center w-1">#</th>
+                <th>{{ __("labels.title") }}</th>
+                <th>{{ __("labels.created_at") }}</th>
+                <th class="text-center"></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach($models as $model)
+                @include('admin.gen-plan-schemes.table.row', [
+                    'model' => $model,
+                    'level' => 0,
+                ])
+            @endforeach
+
+            </tbody>
+        </table>
+    </div>
+    @include('admin.partials.entity.partials.paginator')
+@endsection

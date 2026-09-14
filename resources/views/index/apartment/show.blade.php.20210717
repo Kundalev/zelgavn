@@ -1,0 +1,187 @@
+@extends('index.root')
+
+@section('pageTitle', $apartment->showTitle)
+
+@section('content')
+	<section class="content-wrap content-wrap_pb">
+		<div class="container">
+			
+			<a href="{{ route('index.house.type.floor.show', ['type_slug' => $houseType->slug, 'floor_slug' => $floor->slug]) }}" class="b-custom-link b-custom-link_lg">
+				<img class="b-custom-link__arrow" src="/img/arr-back.svg"/>
+				@if($floor->entrance_number && $floor->floor_number)
+					<span>{{ $floor->entrance_number }} подъезд, {{ $floor->floor_number }} этаж</span>
+				@else
+					<span>{{ $floor->title }}</span>
+				@endif
+			</a>
+			<div class="s-room">
+				<h1 class="title"> {{ $apartment->showTitle }}</h1>
+				<div class="room-block">
+					<div class="room-block__col">
+						@if($apartment->image)
+							@auth
+								@if($apartment->compareImage)
+									<div class="js-compare-slider">
+										<img src="{{ optional($apartment->image)->getUrl('index') }}"/>
+										<img src="{{ optional($apartment->compareImage)->getUrl('index') }}"/>
+									</div>
+								@else
+									<a href="{{ optional($apartment->image)->getUrl('full') }}" data-fancybox class="room-block__img-wrap">
+										<img src="{{ optional($apartment->image)->getUrl('index') }}"/>
+									</a>
+								@endif
+							@endauth
+						
+							@guest
+								<a href="{{ optional($apartment->image)->getUrl('full') }}" data-fancybox class="room-block__img-wrap">
+									<img src="{{ optional($apartment->image)->getUrl('index') }}"/>
+								</a>
+							@endguest
+							
+						
+							<div class="room-block__bottom room-block__bottom_between">
+								<a href="{{ optional($apartment->image)->getUrl('index') }}" class="b-btn b-btn_transparent b-btn_md b-btn_sm-pad-mob b-btn_green-text" download>
+									<img class="b-btn__icon b-btn__icon_mob-no-marg" src="/img/download.svg">
+									<span class="d-none-mob">скачать планировку квартиры</span>
+								</a>
+								
+{{--								<a href="#" class="b-btn b-btn_transparent b-btn_md b-btn_green-text">Подробнее</a>--}}
+							</div>
+						@endif
+					</div>
+					<div class="room-block__col">
+						<h3 class="room-block__title">{{ $apartment->title }}</h3>
+						<div class="room-block__top-wrap">
+							<div class="room-item__btns-wrap">
+{{--								<span class="b-custom-btn b-custom-btn_white room-item__btn" data-tooltip="<span class='custom-tooltip__title custom-tooltip__title_sm'>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod</span>" data-tooltip-class="custom-tooltip custom-tooltip_sm" data-position="default">--}}
+{{--									<span class="b-custom-btn__text">Квартира с отделкой</span>--}}
+{{--									<span class="b-hint">?</span>--}}
+{{--								</span>--}}
+								@if($apartment->statusData())
+									<span class="b-custom-btn {{ $apartment->statusData()->btn_class }} room-item__btn">
+										<span class="b-custom-btn__text">{{ $apartment->statusData()->title }}</span>
+									</span>
+								@endif
+							</div>
+						</div>
+						<div class="room-descriptions room-block__description">
+							@if($apartment->square_value)
+								<div class="room-descriptions__item">
+									<span class="room-descriptions__title">площадь</span>
+									<p class="room-descriptions__text">{{ $apartment->square_value }} м²</p>
+								</div>
+							@endif
+							@if($apartment->rooms)
+								<div class="room-descriptions__item">
+									<span class="room-descriptions__title">комнат</span>
+									<p class="room-descriptions__text">{{ $apartment->rooms }}</p>
+								</div>
+							@endif
+							@if(!empty($houseType->custom_attributes->building_type))
+								<div class="room-descriptions__item">
+									<span class="room-descriptions__title">тип дома</span>
+									<p class="room-descriptions__text">{{ $houseType->custom_attributes->building_type }}</p>
+								</div>
+							@endif
+							<div class="room-descriptions__item">
+								<span class="room-descriptions__title">дом</span>
+								<p class="room-descriptions__text">{{ $houseType->title }}</p>
+							</div>
+							@if($floor->entrance_number)
+								<div class="room-descriptions__item">
+									<span class="room-descriptions__title">подъезд</span>
+									<p class="room-descriptions__text">{{ $floor->entrance_number }}</p>
+								</div>
+							@endif
+							@if($floor->floor_number)
+								<div class="room-descriptions__item">
+									<span class="room-descriptions__title">этаж</span>
+									<p class="room-descriptions__text">{{ $floor->floor_number }}</p>
+								</div>
+							@endif
+							@if($floor->image)
+								<div class="room-descriptions__item room-descriptions__item_full">
+									<div class="room-descriptions__col">
+										<span class="room-descriptions__title">план этажа</span>
+										@if(!empty($apartment->custom_attributes->plan_text))
+										<p class="room-descriptions__text">{{ $apartment->custom_attributes->plan_text }}</p>
+										@endif
+									</div>
+									<div class="room-descriptions__img-wrap">
+										<img class="room-descriptions__img" src="{{ optional($floor->image)->getUrl('plan') }}"/>
+									</div>
+									<div class="room-descriptions__content">
+										<a href="{{ route('index.house.type.floor.show', ['type_slug' => $houseType->slug, 'floor_slug' => $floor->slug]) }}" class="b-btn b-btn_transparent b-btn_md room-descriptions__btn">план этажа</a>
+									</div>
+								</div>
+							@endif
+						</div>
+						<div class="room-block__bottom">
+							<div class="room-block__btns-wrap">
+								<a href="#" data-toggle="modal" data-target="#modal-call" class="btn-green">
+									Узнать стоимость
+								</a>
+{{--								<a href="{{ route('index.pages.show',['slug' => 'online-consult']) }}" class="b-btn b-btn_transparent b-btn_lg">консультация</a>--}}
+							</div>
+							<div class="room-block__bottom-text">
+								<p>После того, как вы отправите заявку с вами свяжется менеджер и проконсультирует вас по стоимости квартиры</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			@include('index.components.features')
+			
+			@if($apartment->custom_attributes->tur_3d)
+				<h2 class="title">{{ $apartment->custom_attributes->title_tur_3d ?? '3D Тур' }}</h2>
+				<p>Для полного погружения в атмосферу «Зелёной гавани» рекомендуем смотреть в полноэкранном режиме (Full screen).</p>
+				<div class="tour-3d">
+					{!! $apartment->custom_attributes->tur_3d !!}
+				</div>
+			@endif
+		</div>
+	</section>
+	@include('index.components.forms.form-excursion')
+	<section class="purchase-terms purchase-terms_realty">
+		<div class="container mb-60">
+			<div class="purchase-terms__top">
+				<h2 class="title">Условия покупки </h2>
+				<a href="{{ route('index.purchase.terms.index') }}" class="more-link">
+					Узнать больше
+				</a>
+			</div>
+			@include('index.components.purchase-terms')
+		</div>
+		@if(!$sameApartments->isEmpty())
+			<div class="container">
+				<h1 class="title">Похожие квартиры </h1>
+				<div class="more-apartments">
+					@foreach($sameApartments as $sameApartment)
+						@php($sFloor = $sameApartment->getFloor())
+						@php($sHousType = $sameApartment->getHousType())
+						<a href="{{ $sameApartment->getHref() }}" class="apartment-item more-apartments__item">
+							<img class="apartment-item__img" src="{{ optional($sameApartment->image)->getUrl('sameCard') }}">
+							<div class="apartment-item__text-wrap">
+								@if($sHousType)
+									<span class="apartment-item__text-item">{{ $sHousType->title }}</span>
+								@endif
+								@if($sFloor)
+									@if($sFloor->entrance_number)
+										<span class="apartment-item__text-item">{{ $sFloor->entrance_number }} подъезд</span>
+									@endif
+									@if($sFloor->floor_number)
+										<span class="apartment-item__text-item">{{ $sFloor->floor_number }} этаж</span>
+									@endif
+								@endif
+							</div>
+							<h3 class="apartment-item__title">{{ $sameApartment->showTitle }}</h3>
+						</a>
+					@endforeach
+				</div>
+			</div>
+		@endif
+		
+	</section>
+	@include('index.components.forms.form-name-phone')
+@endsection

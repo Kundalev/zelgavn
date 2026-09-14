@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, shrink-to-fit=no">
+
+    <title>Зеленая гавань</title>
+    <link rel="stylesheet" href="../assets/index/css/style.css">
+
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="header__inner">
+            <div class="header__logo">
+                <a href="#">
+                    <svg>
+                        <use xlink:href="../assets/index/img/vector.svg#logo"></use>
+                    </svg>
+                </a>
+            </div>
+            <div class="header__menu">
+                <div class="header__menu-item">
+                    <a href="#" class="header__menu-link">
+                        Выбрать апартаменты
+                    </a>
+                </div>
+                <div class="header__menu-item">
+                    <a href="#" class="header__menu-link">
+                        Стройка 360°
+                    </a>
+                </div>
+                <div class="header__menu-item">
+                    <a href="#" data-toggle="modal" data-target="#modal" class="header__menu-link">
+                        Заказать звонок
+                    </a>
+                </div>
+            </div>
+            <div class="header__tel">
+                <a href="tel:+375 (29) 380 70 90" class="header__tel-link">+375 (29) 380 70 90</a>
+            </div>
+            <div class="header__nav">
+                <a href="#" data-toggle="modal" data-target="#modal-menu" class="header__nav-toggler">
+                    <svg>
+                        <use xlink:href="../assets/index/img/vector.svg#burger"></use>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="purchase-terms">
+    <div class="container">
+        <h2 class="title">
+            Условия покупки
+        </h2>
+        <div class="purchase-terms__inner">
+            <div class="purchase-terms__item item">
+                <div class="item__top">
+                    <div class="item__icon">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#purchase1"></use>
+                        </svg>
+                    </div>
+                    <a href="#" class="arrow-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#arrow-link"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="item__bottom">
+                    <div class="item__conditions">
+                        от 0% годовых
+                    </div>
+                    <div class="item__name">
+                        Рассрочка
+                    </div>
+                    <div class="item__desc">
+                        Это, пожалуй, самый простой способ приобретения недвижимости. Сегодня в «Зеленой гавани»
+                        доступна рассрочка на 12 месяцев....
+                    </div>
+                </div>
+            </div>
+            <div class="purchase-terms__item item">
+                <div class="item__top">
+                    <div class="item__icon">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#purchase2"></use>
+                        </svg>
+                    </div>
+                    <a href="#" class="arrow-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#arrow-link"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="item__bottom">
+                    <div class="item__conditions">
+                        от 4% годовых
+                    </div>
+                    <div class="item__name">
+                        Возвратный лизинг
+                    </div>
+                    <div class="item__desc">
+                        Это, пожалуй, самый простой способ приобретения недвижимости. Сегодня в «Зеленой гавани»
+                        доступна рассрочка на 12 месяцев....
+                    </div>
+                </div>
+            </div>
+            <div class="purchase-terms__item item">
+                <div class="item__top">
+                    <div class="item__icon">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#purchase3"></use>
+                        </svg>
+                    </div>
+                    <a href="#" class="arrow-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#arrow-link"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="item__bottom">
+                    <div class="item__conditions">
+                        от 4% годовых
+                    </div>
+                    <div class="item__name">
+                        Кредит
+                    </div>
+                    <div class="item__desc">
+                        Это, пожалуй, самый простой способ приобретения недвижимости. Сегодня в «Зеленой гавани»
+                        доступна рассрочка на 12 месяцев....
+                    </div>
+                </div>
+            </div>
+            <div class="purchase-terms__item item">
+                <div class="item__top">
+                    <div class="item__icon">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#purchase4"></use>
+                        </svg>
+                    </div>
+                    <a href="#" class="arrow-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#arrow-link"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="item__bottom">
+                    <div class="item__conditions">
+                        от 4% годовых
+                    </div>
+                    <div class="item__name">
+                        Trade In
+                    </div>
+                    <div class="item__desc">
+                        Это, пожалуй, самый простой способ приобретения недвижимости. Сегодня в «Зеленой гавани»
+                        доступна рассрочка на 12 месяцев....
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bank-offers">
+    <div class="container">
+        <h2 class="title">
+            Предложения банков
+        </h2>
+        <div class="accordion" id="offers">
+            <div class="accordion__item item">
+                <div class="item__head collapsed" id="heading1" data-toggle="collapse" data-target="#offer1"
+                     aria-expanded="true" aria-controls="offer1">
+                    <div class="item__bank">
+                        <img src="../assets/index/img/bank.svg" alt="">
+                        Сбербанк
+                    </div>
+                    <div class="item__term">
+                        <div class="item__subtitle">Срок</div>
+                        до 20 лет
+                    </div>
+                    <div class="item__rate">
+                        <div class="item__subtitle">Ставка</div>
+                        от 10%
+                    </div>
+                    <div class="item__site">
+                        <div class="item__subtitle">Сайт банка</div>
+                        <a href="https://www.bps-sberbank.by/" target="_blank">www.bps-sberbank.by</a>
+                    </div>
+                </div>
+                <div id="offer1" class="collapse item__content" aria-labelledby="heading1" data-parent="#offers">
+                    <table class="item__table">
+                        <tr>
+                            <td>Сумма кредита</td>
+                            <td>Рассчитывается исходя из кредитоспособности заявителя и платежеспособности поручителя(ей)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Процентная ставка</td>
+                            <td>1,34 ставки овернайт (15,4%)</td>
+                        </tr>
+                        <tr>
+                            <td>Срок кредита</td>
+                            <td>До 20 лет</td>
+                        </tr>
+                        <tr>
+                            <td>Первоначальный взнос</td>
+                            <td>От 10% стоимости квартиры</td>
+                        </tr>
+                        <tr>
+                            <td>Требования к заёмщикам</td>
+                            <td>Стаж работы не менее 3 месяцев на текущем месте работы</td>
+                        </tr>
+                        <tr>
+                            <td>Валюта кредита</td>
+                            <td>Белорусские рубли</td>
+                        </tr>
+                        <tr>
+                            <td>Обеспечение</td>
+                            <td>Поручительство физического(их) лица (лиц)</td>
+                        </tr>
+                        <tr>
+                            <td>Время рассмотрения заявки</td>
+                            <td>От 3 до 5 дней</td>
+                        </tr>
+                        <tr>
+                            <td>Погашение</td>
+                            <td>---</td>
+                        </tr>
+                        <tr>
+                             <td colspan="2">
+                                <a href="#" data-toggle="modal" data-target="#modal" class="btn-green">
+                                    Оставить заявку
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="accordion__item item">
+                <div class="item__head collapsed" id="heading2" data-toggle="collapse" data-target="#offer2"
+                     aria-expanded="true" aria-controls="offer1">
+                    <div class="item__bank">
+                        <img src="../assets/index/img/bank.svg" alt="">
+                        Сбербанк
+                    </div>
+                    <div class="item__term">
+                        <div class="item__subtitle">Срок</div>
+                        до 20 лет
+                    </div>
+                    <div class="item__rate">
+                        <div class="item__subtitle">Ставка</div>
+                        от 10%
+                    </div>
+                    <div class="item__site">
+                        <div class="item__subtitle">Сайт банка</div>
+                        <a href="https://www.bps-sberbank.by/" target="_blank">www.bps-sberbank.by</a>
+                    </div>
+                </div>
+                <div id="offer2" class="collapse item__content" aria-labelledby="heading2" data-parent="#offers">
+                    <table class="item__table">
+                        <tr>
+                            <td>Сумма кредита</td>
+                            <td>Рассчитывается исходя из кредитоспособности заявителя и платежеспособности поручителя(ей)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Процентная ставка</td>
+                            <td>1,34 ставки овернайт (15,4%)</td>
+                        </tr>
+                        <tr>
+                            <td>Срок кредита</td>
+                            <td>До 20 лет</td>
+                        </tr>
+                        <tr>
+                            <td>Первоначальный взнос</td>
+                            <td>От 10% стоимости квартиры</td>
+                        </tr>
+                        <tr>
+                            <td>Требования к заёмщикам</td>
+                            <td>Стаж работы не менее 3 месяцев на текущем месте работы</td>
+                        </tr>
+                        <tr>
+                            <td>Валюта кредита</td>
+                            <td>Белорусские рубли</td>
+                        </tr>
+                        <tr>
+                            <td>Обеспечение</td>
+                            <td>Поручительство физического(их) лица (лиц)</td>
+                        </tr>
+                        <tr>
+                            <td>Время рассмотрения заявки</td>
+                            <td>От 3 до 5 дней</td>
+                        </tr>
+                        <tr>
+                            <td>Погашение</td>
+                            <td>---</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <a href="#" data-toggle="modal" data-target="#modal" class="btn-green">
+                                    Оставить заявку
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="accordion__item item">
+                <div class="item__head collapsed" id="heading3" data-toggle="collapse" data-target="#offer3"
+                     aria-expanded="true" aria-controls="offer1">
+                    <div class="item__bank">
+                        <img src="../assets/index/img/bank.svg" alt="">
+                        Сбербанк
+                    </div>
+                    <div class="item__term">
+                        <div class="item__subtitle">Срок</div>
+                        до 20 лет
+                    </div>
+                    <div class="item__rate">
+                        <div class="item__subtitle">Ставка</div>
+                        от 10%
+                    </div>
+                    <div class="item__site">
+                        <div class="item__subtitle">Сайт банка</div>
+                        <a href="https://www.bps-sberbank.by/" target="_blank">www.bps-sberbank.by</a>
+                    </div>
+                </div>
+                <div id="offer3" class="collapse item__content" aria-labelledby="heading3" data-parent="#offers">
+                    <table class="item__table">
+                        <tr>
+                            <td>Сумма кредита</td>
+                            <td>Рассчитывается исходя из кредитоспособности заявителя и платежеспособности поручителя(ей)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Процентная ставка</td>
+                            <td>1,34 ставки овернайт (15,4%)</td>
+                        </tr>
+                        <tr>
+                            <td>Срок кредита</td>
+                            <td>До 20 лет</td>
+                        </tr>
+                        <tr>
+                            <td>Первоначальный взнос</td>
+                            <td>От 10% стоимости квартиры</td>
+                        </tr>
+                        <tr>
+                            <td>Требования к заёмщикам</td>
+                            <td>Стаж работы не менее 3 месяцев на текущем месте работы</td>
+                        </tr>
+                        <tr>
+                            <td>Валюта кредита</td>
+                            <td>Белорусские рубли</td>
+                        </tr>
+                        <tr>
+                            <td>Обеспечение</td>
+                            <td>Поручительство физического(их) лица (лиц)</td>
+                        </tr>
+                        <tr>
+                            <td>Время рассмотрения заявки</td>
+                            <td>От 3 до 5 дней</td>
+                        </tr>
+                        <tr>
+                            <td>Погашение</td>
+                            <td>---</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <a href="#" data-toggle="modal" data-target="#modal" class="btn-green">
+                                    Оставить заявку
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="form-block">
+    <div class="container">
+        <h2 class="title">
+            Оставьте заявку
+        </h2>
+        <div class="form-block__subtitle">
+            В ближайшее время с вами свяжется наш менеджер и ответит на все ваши вопросы.
+        </div>
+        <form action="">
+            <input type="text" placeholder="Ваше имя" name="name">
+            <input type="tel" placeholder="Ваше телефон" name="phone">
+            <input class="btn-green" type="submit" value="Оставить заявку">
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__top">
+        <div class="container">
+            <div class="footer__left">
+                <div class="footer__logo">
+                    <a href="#">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#logo"></use>
+                        </svg>
+                    </a>
+                </div>
+                <div class="footer__contacts">
+                    <a class="footer__contacts-link" href="tel:+375 (29) 380 70 90">+375 (29) 380 70 90</a>
+                    <a class="footer__contacts-link" href="mailto:info@zelgavan.com">info@zelgavan.com</a>
+                </div>
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#vk"></use>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#facebook"></use>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer__social-link">
+                        <svg>
+                            <use xlink:href="../assets/index/img/vector.svg#instagram"></use>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer__nav">
+                <div class="footer__nav-inner">
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">Главная</a>
+                    </div>
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">Недвижимость</a>
+                    </div>
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">Ход строительства</a>
+                    </div>
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">Условия покупки</a>
+                    </div>
+                </div>
+                <div class="footer__nav-inner">
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">О застройщике</a>
+                    </div>
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">О квартале</a>
+                    </div>
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">Новости</a>
+                    </div>
+                    <div class="footer__nav-item">
+                        <a href="#" class="footer__nav-link">Контакты</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <div class="container">
+            <div class="footer__conditions">
+                <a href="#" class="footer__conditions-link">Политика конфиденциальности</a>
+                <a href="#" class="footer__conditions-link">Условия использования сайта</a>
+            </div>
+            <div class="footer__dev">
+                <a href="#" class="footer__dev-link">© 2019 WebSecret</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="modal fade" id="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <svg>
+                    <use xlink:href="../assets/index/img/vector.svg#close"></use>
+                </svg>
+            </button>
+            <div class="modal__title">
+                Заказать звонок
+            </div>
+            <div class="modal__subtitle">
+                В ближайшее время с вами свяжется наш менеджер и ответит на все ваши вопросы.
+            </div>
+            <form action="">
+                <input type="text" placeholder="Ваше имя" name="name">
+                <input type="tel" placeholder="Ваше телефон" name="phone">
+                <input type="email" placeholder="Ваш e-mail" name="email">
+                <input class="btn-green" type="submit" value="Оставить заявку">
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-menu" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal__top">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg>
+                        <use xlink:href="../assets/index/img/vector.svg#close"></use>
+                    </svg>
+                </button>
+                <div class="modal__logo">
+                    <svg>
+                        <use xlink:href="../assets/index/img/vector.svg#logo"></use>
+                    </svg>
+                </div>
+            </div>
+            <div class="modal__nav">
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>01</span>
+                        Главная
+                    </a>
+                </div>
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>02</span>
+                        Генплан
+                    </a>
+                </div>
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>03</span>
+                        Условия покупки
+                    </a>
+                </div>
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>04</span>
+                        Ход строительства
+                    </a>
+                </div>
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>05</span>
+                        О застройщике
+                    </a>
+                </div>
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>06</span>
+                        О квартале
+                    </a>
+                </div>
+                <div class="modal__nav-item">
+                    <a href="#" class="modal__nav-link">
+                        <span>07</span>
+                        Новости
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../assets/index/js/app.js"></script>
+
+</body>
+</html>
