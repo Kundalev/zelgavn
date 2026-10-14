@@ -11,13 +11,13 @@
 @section('content')
     <div class="l-common-wrap">
       <section class="b-fs b-fs_rf">
-        <video class="b-fs__video" 
+        <video class="b-fs__video"
                @if($videoUrl) src="{{ $videoUrl }}" @endif
-               autoplay="autoplay" 
-               muted="muted" 
-               playsinline="playsinline" 
-               loop="loop" 
-               type="video/mp4" 
+               autoplay="autoplay"
+               muted="muted"
+               playsinline="playsinline"
+               loop="loop"
+               type="video/mp4"
                preload="auto">
         </video>
         <header class="l-header b-fs__header">
@@ -100,19 +100,19 @@
                     <div class="b-tab-content" data-tab-content="on_map">
                       <div class="b-quarter-layout" data-sun-container="true">
                         <div class="b-quarter-map" id="premium-map" data-map-lat="{{ $apartment->houseType->map_lat }}" data-map-lng="{{ $apartment->houseType->map_lng }}" data-img-path="/assets/map">
-                          
-                        </div>  
+
+                        </div>
                       </div>
                     </div>
                     <div class="b-quarter__flex" data-js-hide-block-on-map="true">
                       <div class="b-sun-slider"><img class="b-sun-slider__icon" src="{{ asset('assets/index2024/img/sunrise.svg') }}" alt="" role="presentation"/>
                         <div class="b-sun-slider__slider-wrapper">
-                          <div class="slider-frame-wrapper sun-slider" 
-                            data-slider-min="240" 
-                            data-slider-max="1260" 
-                            data-slider-start="240" 
-                            data-slider-step="1" 
-                            data-slider-type="time" 
+                          <div class="slider-frame-wrapper sun-slider"
+                            data-slider-min="240"
+                            data-slider-max="1260"
+                            data-slider-start="240"
+                            data-slider-step="1"
+                            data-slider-type="time"
                             data-sun-slider="auto"
                             data-sun-slider-summer-start="48"
                             data-sun-slider-summer-end="309"
@@ -157,9 +157,9 @@
 
                     @if($apartment->compassImage)
                       <img class="b-quarter__compass" src="{{ optional($apartment->compassImage)->getUrl('compass') }}"> @elseif( $floor->compassImage)
-                      <img class="b-quarter__compass" src="{{ optional($floor->compassImage)->getUrl('compass') }}"> 
+                      <img class="b-quarter__compass" src="{{ optional($floor->compassImage)->getUrl('compass') }}">
                     @endif
-                  
+
                   </div>
                 </div>
               </div>
@@ -269,12 +269,12 @@
                     @if(!$apartment->apartmentTypes->isEmpty())
                     <div class="b-quarter__params-item" data-js-show-item-id="7">
                       <span class="b-quarter__params-name">Особенности</span>
-                      @foreach($apartment->apartmentTypes as $apartmentType) 
+                      @foreach($apartment->apartmentTypes as $apartmentType)
                         <span class="b-quarter__params-value text-green">{{ $apartmentType->title }}</span>
                       @endforeach
                     </div>
                     @endif
-                    
+
                   <button class="b-quarter__show-more-btn" data-js-show-button="params">Показать еще
                   </button>
                 </div>
@@ -405,18 +405,18 @@
       </div>
       <div class="b-bg-darkgreen">
         <section class="b-s-presintation mb-none cut-line-top-left">
-          <div class="b-s-presintation__slider-wrap"> 
+          <div class="b-s-presintation__slider-wrap">
             <div class="b-quantity b-s-presintation__quantity" data-quantity-presintation="true"> <span class="b-quantity__current" data-current="true"> </span><span class="b-quantity__total" data-total="true"> </span>
             </div>
-            <div class="b-nav-slider" data-presintation-nav="true"> 
+            <div class="b-nav-slider" data-presintation-nav="true">
               <button class="b-btn b-btn_beige b-btn_lg b-s-presintation__nav-btn"><img class="b-btn__icon" src="{{ asset('assets/index2024/img/arr-l-dust.svg') }}" alt="" role="presentation"/>
               </button>
               <button class="b-btn b-btn_beige b-btn_lg b-s-presintation__nav-btn"><img class="b-btn__icon" src="{{ asset('assets/index2024/img/arr-r-dust.svg') }}" alt="" role="presentation"/>
               </button>
             </div>
-            <div class="b-s-presintation__slider" data-presintation-slider="true" data-timeout="7000" data-slider-autoplay="false"> 
+            <div class="b-s-presintation__slider" data-presintation-slider="true" data-timeout="7000" data-slider-autoplay="false">
             @foreach ($houseType->sliderTopImages as $img)
-              <div> 
+              <div>
                 <div class="b-s-presintation__img-wrap">
                   <img class="b-s-presintation__img b-s-presintation__img_center" src="{{ $img->getUrl('') }}" alt="" role="presentation"/>
                     <a class="b-s-presintation__mob-loupe im-popup-link" data-id="parking_gallery" data-to-slide="0">
@@ -457,15 +457,15 @@
               </div>
           </div>
         </section>
-        <section class="b-s-comfortable-territory b-s-comfortable-territory_premium overflow-h"> 
-          <div class="b-s-comfortable-territory__top-content"> 
+        <section class="b-s-comfortable-territory b-s-comfortable-territory_premium overflow-h">
+          <div class="b-s-comfortable-territory__top-content">
             <div class="l-container-fix">
               <span class="b-label-title b-label-title_light-green">
                 <img class="b-label-title__icon" src="{{ asset('assets/index2024/img/flower.svg') }}" alt="" role="presentation"/>
                 <span>Сценарии жизни</span>
               </span>
               <span class="b-title-2 b-title-2_content-md">{!! $apartment->houseType->realityTypes->first()->scenario_title !!}</span></span>
-              <div class="b-s-comfortable-territory__text"> 
+              <div class="b-s-comfortable-territory__text">
                 <p>{{ $apartment->houseType->realityTypes->first()->scenario_description }}</p>
               </div>
               <div class="b-s-comfortable-territory__btn-row">
@@ -483,7 +483,7 @@
                     <div class="b-custom-card__inner-top"><span class="b-custom-card__label">{{ $scenario->title }}</span><span class="b-custom-card__title">{{ $scenario->description }}</span>
                     </div>
                     <div class="b-custom-card__inner-bottom">
-                      <!--<img class="b-custom-card__icon" src="{{ $scenario->iconImage->getUrl() }}" alt="" role="presentation"/>-->
+                      {{-- <img class="b-custom-card__icon" src="{{ $scenario->iconImage->getUrl() }}" alt="" role="presentation"/> --}}
                     </div>
                   </article>
                 </div>
@@ -495,9 +495,9 @@
         </section>
       </div>
       <section class="b-s-comfortable-territory b-s-comfortable-territory_custom overflow-h">
-        <div class="b-s-comfortable-territory__top-content" style="background-image: url({{ optional($houseType->quarters()->first()->images->first())->getUrl() ?? '' }})"> 
+        <div class="b-s-comfortable-territory__top-content" style="background-image: url({{ optional($houseType->quarters()->first()->images->first())->getUrl() ?? '' }})">
           <div class="l-container-fix"><span class="b-label-title b-label-title_light-green"><img class="b-label-title__icon" src="{{ asset('assets/index2024/img/ico-flower-beige.svg') }}" alt="" role="presentation"/><span>{{ $houseType->quarters()->first()->title }}</span></span><span class="b-title-2 b-title-2_content-md">{{ $houseType->quarters()->first()->desc_title }}</span>
-            <div class="b-s-comfortable-territory__text"> 
+            <div class="b-s-comfortable-territory__text">
               {!! $houseType->quarters()->first()->desc_content !!}
             </div>
             @if($houseType->quarters()->first()->button_text && $houseType->quarters()->first()->button_href)
@@ -516,7 +516,7 @@
           preg_match('/src="([^"]+)"/', $html, $matches);
           $imageUrl = $matches[1] ?? null;
         @endphp
-        
+
         <section class="b-premium-finishing bg-white">
           <div class="l-container-fix"><span class="b-label-title b-label-title_beige"><img class="b-label-title__icon" src="{{ asset('assets/index2024/img/flower.svg') }}" alt="" role="presentation"/><span>Отделка</span></span>
             <div class="b-premium-finishing__title-wrap">
@@ -592,11 +592,11 @@
                   @endif
                 </span>
                 <span class="b-house-item__title">{{ $apartment->formatted_rooms }} ({{ $apartment->formatted_area }})</span>
-                <span class="b-house-item__labels-bottom"> 
+                <span class="b-house-item__labels-bottom">
                   <span class="b-label-title b-label-title_dark-gray b-label-title_sm b-house-item__label-title">{{ $apartment->statusData()->title }}</span>
                 </span>
               </span>
-              <span class="b-btn b-btn_lg b-btn_transparent b-house-item__btn"> 
+              <span class="b-btn b-btn_lg b-btn_transparent b-house-item__btn">
                 <span>Подробнее </span>
                 <img class="b-btn__icon" src="{{ asset('assets/index2024/img/arr-r-dust.svg') }}">
               </span>

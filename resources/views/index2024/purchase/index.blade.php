@@ -3,7 +3,7 @@
 @section('content')
       <div class="l-container-fix-r"> 
         {{ Breadcrumbs::render('purchase-terms.index') }}
-        <div class="b-top-group"><span class="b-title-big-2 b-title-big-2_inner-item text-dust">Выгодные <br/><span class="text-dark-gray">условия покупки</span></span>
+        <div class="b-top-group"><h1 class="b-title-big-2 b-title-big-2_inner-item text-dust">Выгодные <br/><span class="text-dark-gray">условия покупки</span></h1>
         </div>
         <div class="b-buying-conditions">
           <div class="b-conditions-item">

@@ -1,5 +1,26 @@
 @isset($apartment)
+    @php
+        $favorites = session()->get('favorites', []);
+        $isFavorite = in_array($apartment->id, $favorites);
+
+        $compare = session()->get('compare', []);
+        $isCompare = in_array($apartment->id, $compare);
+    @endphp
     <article class="b-property-card">
+		<div class="b-property-card__abs-wrap">
+		    <a class="b-mini-btn b-mini-btn_favorite {{ $isFavorite ? 'act' : '' }}" data-js-add-fav="true" data-apartment-id="{{ $apartment->id }}">
+				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path
+						d="M15.696 4C18.871 4 21 6.98 21 9.755C21 15.388 12.161 20 12 20C11.839 20 3 15.388 3 9.755C3 6.98 5.129 4 8.304 4C10.119 4 11.311 4.905 12 5.711C12.689 4.905 13.881 4 15.696 4Z"
+						stroke="#8E9C74"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					/>
+				</svg>
+			</a>
+			<a class="b-mini-btn b-mini-btn_comparison {{ $isCompare ? 'act' : '' }}" data-js-add-comparison="true" data-apartment-id="{{ $apartment->id }}"><img class="b-mini-btn__icon" src="{{ asset('assets/index2024/img/comparison-green.svg') }}" alt="" role="presentation" /></a>
+		</div>
         <div class="b-property-card__labels">
             <div class="b-realt-item b-realt-item_green b-property-card__label">
                 <img class="b-realt-item__icon" style="max-width: 24px; max-height: 24px; height:100%" src="{{ optional($apartment->houseType->image)->getUrl('label', $apartment->houseType) }}" alt="" role="presentation"/>
@@ -48,8 +69,8 @@
         <div class="b-property-card__content">
             @if($apartment->show_price)
                 <div class="b-property-card__head">
-                    <span class="b-property-card__price" 
-                          data-price-usd="{{ number_format($apartment->price, 0, '.', ' ') }}" 
+                    <span class="b-property-card__price"
+                          data-price-usd="{{ number_format($apartment->price, 0, '.', ' ') }}"
                           data-price-byn="{{ number_format($apartment->price_byn, 0, '.', ' ') }}">
                         {{ number_format($apartment->price_byn, 0, '.', ' ') }}
                     </span>
@@ -63,20 +84,20 @@
                             </span>
                         </div>
                         <div class="b-dropdown__container">
-                            <a class="b-dropdown__link" 
-                               data-dropdown-link="true" 
+                            <a class="b-dropdown__link"
+                               data-dropdown-link="true"
                                data-value="byn"
                                data-price-byn="{{ number_format($apartment->price_byn, 0, '.', ' ') }}">
                                 <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M15.9998 14.116C15.9998 10.8678 13.2161 8.23477 9.78203 8.23477H4.99671V2.22222H13.799V0H2.79725V12.9928H-0.00198364V15.2195H2.79725V20H4.99494L9.78247 19.9969C13.2143 19.9969 15.998 17.3638 15.998 14.116H15.9998ZM4.99804 12.9915V10.4539C6.59019 10.4539 8.20763 10.457 9.78336 10.457C12.0015 10.457 13.8008 12.0954 13.8008 14.116C13.8008 16.1366 12.0023 17.7751 9.78336 17.7764H4.99804V15.2182H9.99763V12.9915H4.99804Z" fill="#504D4F"/>
                                 </svg>
                             </a>
-                            <a class="b-dropdown__link" 
-                               data-dropdown-link="true" 
+                            <a class="b-dropdown__link"
+                               data-dropdown-link="true"
                                data-value="usd"
                                data-price-usd="{{ number_format($apartment->price, 0, '.', ' ') }}">$</a>
-                            <a class="b-dropdown__link" 
-                                data-dropdown-link="true" 
+                            <a class="b-dropdown__link"
+                                data-dropdown-link="true"
                                 data-value="rub"
                                 data-price-rub="{{ number_format($apartment->price_rub, 0, '.', ' ') }}">
                                 <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -113,10 +134,30 @@
         <a class="b-property-card__link" href="{{ $apartment->href }}"></a>
     </article>
 @else
-
-{{-- ГЛАВНАЯ СТРАНА ФИЛЬТРА --}}
+    @php
+        $favorites = session()->get('favorites', []);
+        $compare = session()->get('compare', []);
+    @endphp
     @foreach($apartments as $apartment)
+        @php
+            $isFavorite = in_array($apartment->id, $favorites);
+            $isCompare = in_array($apartment->id, $compare);
+        @endphp
         <article class="b-property-card">
+            <div class="b-property-card__abs-wrap">
+    			<a class="b-mini-btn b-mini-btn_favorite {{ $isFavorite ? 'act' : '' }}" data-js-add-fav="true" data-apartment-id="{{ $apartment->id }}">
+    				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    					<path
+    						d="M15.696 4C18.871 4 21 6.98 21 9.755C21 15.388 12.161 20 12 20C11.839 20 3 15.388 3 9.755C3 6.98 5.129 4 8.304 4C10.119 4 11.311 4.905 12 5.711C12.689 4.905 13.881 4 15.696 4Z"
+    						stroke="#8E9C74"
+    						stroke-width="1.5"
+    						stroke-linecap="round"
+    						stroke-linejoin="round"
+    					/>
+    				</svg>
+    			</a>
+    			<a class="b-mini-btn b-mini-btn_comparison {{ $isCompare ? 'act' : '' }}" data-js-add-comparison="true" data-apartment-id="{{ $apartment->id }}" ><img class="b-mini-btn__icon" src="{{ asset('assets/index2024/img/comparison-green.svg') }}" alt="" role="presentation" /></a>
+    		</div>
             <div class="b-property-card__labels">
                 <div class="b-realt-item b-realt-item_green b-property-card__label">
                     <img class="b-realt-item__icon" style="max-width: 24px; max-height: 24px; height:100%" src="{{ optional($apartment->houseType->image)->getUrl('label', $apartment->houseType) }}" alt="" role="presentation"/>
@@ -165,8 +206,8 @@
             <div class="b-property-card__content">
                 @if($apartment->show_price)
                     <div class="b-property-card__head">
-                        <span class="b-property-card__price" 
-                              data-price-usd="{{ number_format($apartment->price, 0, '.', ' ') }}" 
+                        <span class="b-property-card__price"
+                              data-price-usd="{{ number_format($apartment->price, 0, '.', ' ') }}"
                               data-price-byn="{{ number_format($apartment->price_byn, 0, '.', ' ') }}"
                               data-price-rub="{{ number_format($apartment->price_rub, 0, '.', ' ') }}">
                             {{ number_format($apartment->price_byn, 0, '.', ' ') }}
@@ -181,20 +222,20 @@
                                 </span>
                             </div>
                             <div class="b-dropdown__container">
-                                <a class="b-dropdown__link" 
-                                   data-dropdown-link="true" 
+                                <a class="b-dropdown__link"
+                                   data-dropdown-link="true"
                                    data-value="byn"
                                    data-price-byn="{{ number_format($apartment->price_byn, 0, '.', ' ') }}">
                                     <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M15.9998 14.116C15.9998 10.8678 13.2161 8.23477 9.78203 8.23477H4.99671V2.22222H13.799V0H2.79725V12.9928H-0.00198364V15.2195H2.79725V20H4.99494L9.78247 19.9969C13.2143 19.9969 15.998 17.3638 15.998 14.116H15.9998ZM4.99804 12.9915V10.4539C6.59019 10.4539 8.20763 10.457 9.78336 10.457C12.0015 10.457 13.8008 12.0954 13.8008 14.116C13.8008 16.1366 12.0023 17.7751 9.78336 17.7764H4.99804V15.2182H9.99763V12.9915H4.99804Z" fill="#504D4F"/>
                                     </svg>
                                 </a>
-                                <a class="b-dropdown__link" 
-                                   data-dropdown-link="true" 
+                                <a class="b-dropdown__link"
+                                   data-dropdown-link="true"
                                    data-value="usd"
                                    data-price-usd="{{ number_format($apartment->price, 0, '.', ' ') }}">$</a>
-                                <a class="b-dropdown__link" 
-                                   data-dropdown-link="true" 
+                                <a class="b-dropdown__link"
+                                   data-dropdown-link="true"
                                    data-value="rub"
                                    data-price-rub="{{ number_format($apartment->price_rub, 0, '.', ' ') }}">
                                     <svg width="11" height="14" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg">

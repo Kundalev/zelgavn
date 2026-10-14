@@ -2,18 +2,15 @@
 
 @section('content')
       <div class="l-container-fix-r">
-        <nav class="b-breadcrumbs">
-          <a class="b-breadcrumbs__item" href="/">Главная</a>
-          <span class="b-breadcrumbs__item b-breadcrumbs__item_current">Инвестиции</span>
-        </nav>
-        <div class="b-investments__head"><span class="b-title-2 b-title-2_content-md text-dust-beige">Доходность в цифрах: <br> <span class="text-dust">Инвестиции <br> в Зеленую Гавань</span></span>
+        {{ Breadcrumbs::render('investments') }}
+        <div class="b-investments__head"><span class="b-title-2 b-title-2_content-md text-dust-beige">Доходность в цифрах: <br> <span class="text-dust">Инвестиции <br> в Зеленую гавань</span></span>
         </div>
         <p class="b-investments__text b-investments__text_darkgray b-investments__text_64-28 b-investments__text_text-24">Преумножить сбережения проще, чем кажется, – достаточно выбрать актив, который стабильно дорожает. Данные о стоимости квартир на вторичном рынке и реальном покупательском спросе.
         </p><a class="b-btn b-btn_lg b-btn_brand mb-120" href="/realty-search">Выбрать квартиру</a>
       </div>
       <section class="b-investments-calculation">
         <div class="l-container-fix-c"><span class="b-label-title b-label-title_white-brand b-label-title_text-green"><img class="b-label-title__icon" src="../img/ico-flower_green.svg" alt="" role="presentation"/><span>ДОХОДНОСТЬ ОТ КВАРТИРЫ</span></span>
-          <div class="b-investments-calculation__title-wrap"><span class="b-title-2 b-title-2_content-md text-l-green">Расчет доходности <br> от квартиры <br> <span class="text-dark-green">в Зеленой Гавани</span></span>
+          <div class="b-investments-calculation__title-wrap"><span class="b-title-2 b-title-2_content-md text-l-green">Расчет доходности <br> от квартиры <br> <span class="text-dark-green">в Зеленой гавани</span></span>
           </div><span class="b-investments__text b-investments__text_dust b-investments__text_40-20">Посчитаем прибыль от недвижимости на примере.</span>
           <div class="b-info-blk">
             <div class="b-info-blk__top">
@@ -35,7 +32,7 @@
         <div class="l-container-fix-c"><span class="b-label-title b-label-title_white-brand"><img class="b-label-title__icon" src="../img/ico-flower.svg" alt="" role="presentation"/><span>ДОХОД В ЦИФРАХ</span></span>
           <div class="b-investments-graphs__title-wrap"><span class="b-title-2 b-title-2_content-md text-dust-beige">Динамика <br> <span class="text-dust">показателей</span></span>
           </div><span class="b-investments-graphs__subtitle">Ликвидность в цифрах</span>
-          <p class="b-investments__text b-investments__text_40-20">Спрос на квартиры на вторичном рынке в Зеленой Гавани
+          <p class="b-investments__text b-investments__text_40-20">Спрос на квартиры на вторичном рынке в Зеленой гавани
           </p>
           <div class="b-line-graph" data-line-graph-container="data-line-graph-container" data-graph-data="{&quot;labels&quot;: [&quot;Q3 2023&quot;, &quot;Q4 2023&quot;, &quot;Q1 2024&quot;, &quot;Q2 2024&quot;, &quot;Q3 2024&quot;, &quot;Q4 2024&quot;, &quot;Q1 2025&quot;], &quot;values&quot;: [15, 28, 22, 35, 38, 40, 39], &quot;trendLineColor&quot;: &quot;#C1BFBE&quot;, &quot;trendLineWidth&quot;: 2, &quot;trendLineDash&quot;: [5, 5]}">
           </div><span class="b-investments-graphs__subtitle">Выше рынка</span>

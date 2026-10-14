@@ -345,22 +345,26 @@
                 <div class="b-s-property-listings__sort-wrap">
                     <div class="b-s-property-listings__sort-left">
                         <div class="b-dropdown b-dropdown_sort" data-dropdown="true" data-sort-by>
-                            <input type="hidden" value="{{ request()->input('sort_value', '0') }}">
+                            <input type="hidden" value="{{ request()->input('sort_value') }}">
                             <div class="b-dropdown__input" data-dropdown-input="true">
                                 <span class="b-dropdown__input-text" data-dropdown-input-text="true">
                                     @php
-                                        $sortField = request()->input('sort_field', 'id');
-                                        $sortOrder = request()->input('sort_order', 'desc');
                                         $sortText = 'Сортировать';
                                         
-                                        if ($sortField == 'price' && $sortOrder == 'asc') {
-                                            $sortText = 'Сначала дешевле';
-                                        } elseif ($sortField == 'price' && $sortOrder == 'desc') {
-                                            $sortText = 'Сначала дороже';
-                                        } elseif ($sortField == 'square_value' && $sortOrder == 'asc') {
-                                            $sortText = 'Сначала с меньшей площадью';
-                                        } elseif ($sortField == 'square_value' && $sortOrder == 'desc') {
-                                            $sortText = 'Сначала с большей площадью';
+                                        // Проверяем, есть ли параметры сортировки в URL
+                                        if (request()->has('sort_field') && request()->has('sort_order')) {
+                                            $sortField = request()->input('sort_field');
+                                            $sortOrder = request()->input('sort_order');
+                                            
+                                            if ($sortField == 'price' && $sortOrder == 'asc') {
+                                                $sortText = 'Сначала дешевле';
+                                            } elseif ($sortField == 'price' && $sortOrder == 'desc') {
+                                                $sortText = 'Сначала дороже';
+                                            } elseif ($sortField == 'square_value' && $sortOrder == 'asc') {
+                                                $sortText = 'Сначала с меньшей площадью';
+                                            } elseif ($sortField == 'square_value' && $sortOrder == 'desc') {
+                                                $sortText = 'Сначала с большей площадью';
+                                            }
                                         }
                                     @endphp
                                     {{ $sortText }}
@@ -609,245 +613,402 @@
             </div>
         </div>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                var sortLinks = document.querySelectorAll('.b-dropdown_sort .b-dropdown__link[data-field]');
-                var sortDropdownText = document.querySelector('.b-dropdown_sort [data-dropdown-input-text="true"]');
-                var sortHiddenInput = document.querySelector('.b-dropdown_sort input[type="hidden"]');
-                
-                var sortTextMap = {
-                    'price_asc': 'Сначала дешевле',
-                    'price_desc': 'Сначала дороже',
-                    'square_value_asc': 'Сначала с меньшей площадью',
-                    'square_value_desc': 'Сначала с большей площадью'
-                };
-                
-                sortLinks.forEach(function(link) {
-                    link.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        
-                        var field = this.getAttribute('data-field');
-                        var sort = this.getAttribute('data-sort');
-                        var value = this.getAttribute('data-value');
-                        
-                        var key = field + '_' + sort;
-                        if (sortDropdownText) {
-                            sortDropdownText.textContent = sortTextMap[key] || 'Сортировать';
-                        }
-                        
-                        if (sortHiddenInput) {
-                            sortHiddenInput.value = value;
-                        }
-                        
-                        sortLinks.forEach(function(el) {
-                            el.classList.remove('is-active');
-                        });
-                        
-                        this.classList.add('is-active');
-                        
-                        var url = new URL(window.location.href);
-                        url.searchParams.set('sort_field', field);
-                        url.searchParams.set('sort_order', sort);
-                        url.searchParams.set('sort_value', value);
-                        url.searchParams.delete('page');
-                        
-                        window.location.href = url.toString();
-                    });
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var sortLinks = document.querySelectorAll('.b-dropdown_sort .b-dropdown__link[data-field]');
+    var sortDropdownText = document.querySelector('.b-dropdown_sort [data-dropdown-input-text="true"]');
+    var sortHiddenInput = document.querySelector('.b-dropdown_sort input[type="hidden"]');
+    
+    var sortTextMap = {
+        'price_asc': 'Сначала дешевле',
+        'price_desc': 'Сначала дороже',
+        'square_value_asc': 'Сначала с меньшей площадью',
+        'square_value_desc': 'Сначала с большей площадью'
+    };
+    
+    sortLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            var field = this.getAttribute('data-field');
+            var sort = this.getAttribute('data-sort');
+            var value = this.getAttribute('data-value');
+            
+            var key = field + '_' + sort;
+            if (sortDropdownText) {
+                sortDropdownText.textContent = sortTextMap[key] || 'Сортировать';
+            }
+            
+            if (sortHiddenInput) {
+                sortHiddenInput.value = value;
+            }
+            
+            sortLinks.forEach(function(el) {
+                el.classList.remove('is-active');
+            });
+            
+            this.classList.add('is-active');
+            
+            var url = new URL(window.location.href);
+            url.searchParams.set('sort_field', field);
+            url.searchParams.set('sort_order', sort);
+            url.searchParams.set('sort_value', value);
+            url.searchParams.delete('page');
+            
+            window.location.href = url.toString();
+        });
+    });
+                    
+    var readyCheckbox = document.getElementById('ready-apartments');
+    if (readyCheckbox) {
+        readyCheckbox.addEventListener('change', function() {
+            var url = new URL(window.location.href);
+            if (this.checked) {
+                url.searchParams.set('is_finished', '1');
+            } else {
+                url.searchParams.delete('is_finished');
+            }
+            url.searchParams.delete('page');
+            window.location.href = url.toString();
+        });
+    }
+});
+
+function getBYNSVG() {
+    return '<svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.9998 14.116C15.9998 10.8678 13.2161 8.23477 9.78203 8.23477H4.99671V2.22222H13.799V0H2.79725V12.9928H-0.00198364V15.2195H2.79725V20H4.99494L9.78247 19.9969C13.2143 19.9969 15.998 17.3638 15.998 14.116H15.9998ZM4.99804 12.9915V10.4539C6.59019 10.4539 8.20763 10.457 9.78336 10.457C12.0015 10.457 13.8008 12.0954 13.8008 14.116C13.8008 16.1366 12.0023 17.7751 9.78336 17.7764H4.99804V15.2182H9.99763V12.9915H4.99804Z" fill="#504D4F"/></svg>';
+}
+
+function initNewCards() {
+    const globalCurrencyInput = document.querySelector('.b-property-filter input[name="currency"]');
+    let currentCurrency = 'usd';
+    
+    if (globalCurrencyInput && globalCurrencyInput.value) {
+        currentCurrency = globalCurrencyInput.value;
+    } else {
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlCurrency = urlParams.get("currency");
+        if (urlCurrency === "usd" || urlCurrency === "byn" || urlCurrency === "rub") {
+            currentCurrency = urlCurrency;
+        }
+    }
+    
+    document.querySelectorAll('.b-property-card__price').forEach(priceElement => {
+        const dropdown = priceElement.closest('.b-property-card__head')?.querySelector('.b-dropdown');
+        if (!dropdown) return;
+        
+        const dropdownText = dropdown.querySelector('[data-dropdown-input-text="true"]');
+        if (!dropdownText) return;
+
+        if (currentCurrency === 'byn') {
+            const priceBYN = priceElement.getAttribute('data-price-byn');
+            if (priceBYN) {
+                priceElement.textContent = priceBYN;
+            }
+            dropdownText.innerHTML = getBYNSVG();
+            const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+            if (hiddenInput) hiddenInput.value = '1';
+        } else {
+            const priceUSD = priceElement.getAttribute('data-price-usd');
+            if (priceUSD) {
+                priceElement.textContent = priceUSD;
+            }
+            dropdownText.innerHTML = '$';
+            const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+            if (hiddenInput) hiddenInput.value = '0';
+        }
+    });
+    
+    if (typeof window.initFavAndCompareHandlers === 'function') {
+        window.initFavAndCompareHandlers();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    let nextPageUrl = '{{ $showResults ? $apartments->nextPageUrl() : '' }}';
+    let loading = false;
+    let hasMorePages = !!nextPageUrl;
+    let scrollThrottleTimeout;
+    let loadedApartmentIds = new Set();
+    let loadingTimeout = null;
+
+    const loadingElement = document.getElementById('loading');
+    
+    if (loadingElement) {
+        loadingElement.style.display = 'none';
+    }
+
+    function collectExistingIds() {
+        document.querySelectorAll('[data-apartment-id]').forEach(el => {
+            const id = el.getAttribute('data-apartment-id');
+            if (id) loadedApartmentIds.add(id);
+        });
+    }
+    collectExistingIds();
+
+    function getPageNumber(url) {
+        try {
+            const u = new URL(url);
+            const page = u.searchParams.get('page');
+            return page ? parseInt(page, 10) : 1;
+        } catch (e) {
+            return 1;
+        }
+    }
+
+    function setPageNumber(url, page) {
+        const u = new URL(url);
+        u.searchParams.set('page', page);
+        return u.toString();
+    }
+
+    if (nextPageUrl) {
+        const initialPage = getPageNumber(nextPageUrl);
+        if (initialPage < 2) {
+            nextPageUrl = setPageNumber(nextPageUrl, 2);
+        }
+    }
+
+    function scheduleShowLoading() {
+        if (!loadingElement) return;
+        if (loadingTimeout) clearTimeout(loadingTimeout);
+        loadingTimeout = setTimeout(() => {
+            loadingElement.style.display = 'block';
+        }, 250);
+    }
+
+    function cancelShowLoading() {
+        if (loadingTimeout) {
+            clearTimeout(loadingTimeout);
+            loadingTimeout = null;
+        }
+        if (loadingElement) {
+            loadingElement.style.display = 'none';
+        }
+    }
+
+    async function loadMoreContent() {
+        if (loading || !hasMorePages) return;
+
+        loading = true;
+        scheduleShowLoading();
+
+        try {
+            const url = new URL(nextPageUrl);
+            const formElement = document.querySelector('.b-property-filter');
+
+            if (formElement) {
+                const formData = new FormData(formElement);
+                new URLSearchParams(formData).forEach((value, key) => {
+                    url.searchParams.append(key, value);
                 });
-                                
-                var readyCheckbox = document.getElementById('ready-apartments');
-                if (readyCheckbox) {
-                    readyCheckbox.addEventListener('change', function() {
-                        var url = new URL(window.location.href);
-                        if (this.checked) {
-                            url.searchParams.set('is_finished', '1');
-                        } else {
-                            url.searchParams.delete('is_finished');
-                        }
-                        url.searchParams.delete('page');
-                        window.location.href = url.toString();
-                    });
+            }
+
+            const currentUrlParams = new URLSearchParams(window.location.search);
+            const housTypeId = currentUrlParams.get('hous_type_id');
+            if (housTypeId) {
+                url.searchParams.set('hous_type_id', housTypeId);
+            }
+
+            url.searchParams.set('sort_field', currentUrlParams.get('sort_field') || 'id');
+            url.searchParams.set('sort_order', currentUrlParams.get('sort_order') || 'desc');
+            url.searchParams.set('booked', currentUrlParams.get('booked') || '0');
+
+            const response = await fetch(url.toString(), {
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
                 }
             });
-        </script>
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-            let nextPageUrl = '{{ $showResults ? $apartments->nextPageUrl() : '' }}';
-            let loading = false;
-            let hasMorePages = !!nextPageUrl;
-            let scrollThrottleTimeout;
-
-            async function loadMoreContent() {
-                if (loading || !hasMorePages) return;
-
-                loading = true;
-                document.getElementById('loading').style.display = 'block';
-
-                try {
-                    const url = new URL(nextPageUrl);
-                    const formElement = document.querySelector('.b-property-filter');
-
-                    if (formElement) {
-                        const formData = new FormData(formElement);
-                        new URLSearchParams(formData).forEach((value, key) => {
-                            url.searchParams.append(key, value);
-                        });
-                    }
-
-                    const currentUrlParams = new URLSearchParams(window.location.search);
-                    const housTypeId = currentUrlParams.get('hous_type_id');
-                    if (housTypeId) {
-                        url.searchParams.set('hous_type_id', housTypeId);
-                    }
-
-                    url.searchParams.set('sort_field', currentUrlParams.get('sort_field') || 'id');
-                    url.searchParams.set('sort_order', currentUrlParams.get('sort_order') || 'desc');
-                    url.searchParams.set('booked', currentUrlParams.get('booked') || '0');
-
-                    const response = await fetch(url.toString(), {
-                        headers: {
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                            'X-Requested-With': 'XMLHttpRequest',
-                            'Accept': 'application/json'
-                        }
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
-                    const data = await response.json();
-
-                    if (data.html && data.html.trim() !== '') {
-                        const parser = new DOMParser();
-                        const doc = parser.parseFromString(data.html, 'text/html');
-                        const newElements = doc.body.children;
-
-                        const listingsContainer = document.querySelector('.b-property-listings');
-                        Array.from(newElements).forEach(element => {
-                            listingsContainer.appendChild(element);
-                        });
-
-                        nextPageUrl = data.next_page_url;
-                        hasMorePages = !!nextPageUrl;
-
-                        if (!hasMorePages) {
-                            window.removeEventListener('scroll', checkScroll);
-                        }
-                    }
-                } catch (error) {
-                    console.error('Ошибка при загрузке:', error);
-                    const errorElement = document.getElementById('feedback-success') ||
-                        document.getElementById('loading');
-                    if (errorElement) {
-                        errorElement.textContent = 'Ошибка загрузки данных';
-                        errorElement.style.display = 'block';
-                    }
-                } finally {
-                    loading = false;
-                    document.getElementById('loading').style.display = 'none';
-
-                    if (typeof loadImageSwitcher === 'function') {
-                        loadImageSwitcher();
-                        updateCurrencyForNewCards();
-                    }
-                }
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
             }
 
-            function checkScroll() {
-                if (scrollThrottleTimeout) {
-                    return;
-                }
+            const data = await response.json();
 
-                scrollThrottleTimeout = setTimeout(() => {
-                    scrollThrottleTimeout = null;
+            if (data.html && data.html.trim() !== '') {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data.html, 'text/html');
+                const newElements = doc.body.children;
 
-                    const listingsContainer = document.querySelector('.b-property-listings');
-                    if (!listingsContainer) return;
+                const listingsContainer = document.querySelector('.b-property-listings');
+                let hasNewCards = false;
 
-                    const containerRect = listingsContainer.getBoundingClientRect();
-                    const containerBottom = containerRect.bottom;
-                    const viewportHeight = window.innerHeight;
-
-                    if (containerBottom <= viewportHeight + 300) {
-                        loadMoreContent();
+                Array.from(newElements).forEach(element => {
+                    const apartmentId = element.querySelector('[data-apartment-id]')?.getAttribute('data-apartment-id');
+                    
+                    if (apartmentId && loadedApartmentIds.has(apartmentId)) {
+                        return;
                     }
-                }, 200);
-            }
-
-            if (hasMorePages) {
-                window.addEventListener('scroll', checkScroll);
-                checkScroll();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const initialCurrency = urlParams.get('currency') || 'usd';
-
-            function initCurrencyDropdowns() {
-                const dropdowns = document.querySelectorAll('.b-dropdown[data-dropdown="true"]:not([data-initialized])');
-
-                dropdowns.forEach(dropdown => {
-                    const dropdownLinks = dropdown.querySelectorAll('[data-dropdown-link="true"]');
-                    const dropdownInputText = dropdown.querySelector('[data-dropdown-input-text="true"]');
-                    const cardContent = dropdown.closest('.b-property-card__content');
-
-                    if (!cardContent) return;
-
-                    const priceElement = cardContent.querySelector('.b-property-card__price');
-                    if (!priceElement) return;
-
-                    const priceUSD = priceElement.getAttribute('data-price-usd');
-                    const priceBYN = priceElement.getAttribute('data-price-byn');
-
-                    dropdownLinks.forEach(link => {
-                        link.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            const value = this.getAttribute('data-value');
-
-                            if (value === '0') {
-                                priceElement.textContent = priceUSD;
-                                dropdownInputText.textContent = '$';
-                                dropdown.querySelector('input[type="hidden"]').value = '0';
-                            } else if (value === '1') {
-                                priceElement.textContent = priceBYN;
-                                dropdownInputText.textContent = 'BYN';
-                                dropdown.querySelector('input[type="hidden"]').value = '1';
-                            }
-                        });
-                    });
-
-                    dropdown.setAttribute('data-initialized', 'true');
+                    
+                    if (apartmentId) {
+                        loadedApartmentIds.add(apartmentId);
+                    }
+                    
+                    listingsContainer.appendChild(element);
+                    hasNewCards = true;
                 });
+
+                if (hasNewCards) {
+                    initNewCards();
+                }
+
+                nextPageUrl = data.next_page_url;
+                hasMorePages = !!nextPageUrl;
+
+                if (!hasMorePages) {
+                    window.removeEventListener('scroll', checkScroll);
+                }
             }
+        } catch (error) {
+            console.error('Ошибка при загрузке:', error);
+        } finally {
+            loading = false;
+            cancelShowLoading();
 
-            function setInitialCurrency() {
-                document.querySelectorAll('.b-property-card__price').forEach(priceElement => {
-                    const dropdown = priceElement.closest('.b-property-card__head').querySelector('.b-dropdown');
-                    const dropdownText = dropdown.querySelector('[data-dropdown-input-text="true"]');
+            if (typeof loadImageSwitcher === 'function') {
+                loadImageSwitcher();
+                updateCurrencyForNewCards();
+            }
+        }
+    }
 
-                    if (initialCurrency === 'byn') {
-                        priceElement.textContent = priceElement.getAttribute('data-price-byn');
-                        dropdownText.textContent = 'BYN';
-                        dropdown.querySelector('input[type="hidden"]').value = '1';
-                    } else {
-                        priceElement.textContent = priceElement.getAttribute('data-price-usd');
-                        dropdownText.textContent = '$';
+    function checkScroll() {
+        if (scrollThrottleTimeout) {
+            return;
+        }
+
+        scrollThrottleTimeout = setTimeout(() => {
+            scrollThrottleTimeout = null;
+
+            const listingsContainer = document.querySelector('.b-property-listings');
+            if (!listingsContainer) return;
+
+            const containerRect = listingsContainer.getBoundingClientRect();
+            const containerBottom = containerRect.bottom;
+            const viewportHeight = window.innerHeight;
+
+            if (containerBottom <= viewportHeight + 300) {
+                loadMoreContent();
+            }
+        }, 200);
+    }
+
+    function initScrollLoad() {
+        if (!hasMorePages) return;
+        
+        const listingsContainer = document.querySelector('.b-property-listings');
+        if (!listingsContainer) return;
+
+        setTimeout(() => {
+            window.addEventListener('scroll', checkScroll, { passive: true });
+            
+            const containerRect = listingsContainer.getBoundingClientRect();
+            const containerBottom = containerRect.bottom;
+            const viewportHeight = window.innerHeight;
+            
+            if (containerBottom < viewportHeight) {
+                loadMoreContent();
+            }
+        }, 500);
+    }
+
+    initScrollLoad();
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCurrency = urlParams.get('currency') || 'usd';
+
+    function getBYNSVG() {
+        return '<svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.9998 14.116C15.9998 10.8678 13.2161 8.23477 9.78203 8.23477H4.99671V2.22222H13.799V0H2.79725V12.9928H-0.00198364V15.2195H2.79725V20H4.99494L9.78247 19.9969C13.2143 19.9969 15.998 17.3638 15.998 14.116H15.9998ZM4.99804 12.9915V10.4539C6.59019 10.4539 8.20763 10.457 9.78336 10.457C12.0015 10.457 13.8008 12.0954 13.8008 14.116C13.8008 16.1366 12.0023 17.7751 9.78336 17.7764H4.99804V15.2182H9.99763V12.9915H4.99804Z" fill="#504D4F"/></svg>';
+    }
+
+    function initCurrencyDropdowns() {
+        const dropdowns = document.querySelectorAll('.b-dropdown[data-dropdown="true"]:not([data-initialized])');
+
+        dropdowns.forEach(dropdown => {
+            const dropdownLinks = dropdown.querySelectorAll('[data-dropdown-link="true"]');
+            const dropdownInputText = dropdown.querySelector('[data-dropdown-input-text="true"]');
+            const cardContent = dropdown.closest('.b-property-card__content');
+
+            if (!cardContent) return;
+
+            const priceElement = cardContent.querySelector('.b-property-card__price');
+            if (!priceElement) return;
+
+            const priceUSD = priceElement.getAttribute('data-price-usd');
+            const priceBYN = priceElement.getAttribute('data-price-byn');
+
+            dropdownLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const value = this.getAttribute('data-value');
+
+                    if (value === '0') {
+                        priceElement.textContent = priceUSD;
+                        dropdownInputText.innerHTML = '$';
                         dropdown.querySelector('input[type="hidden"]').value = '0';
+                    } else if (value === '1') {
+                        priceElement.textContent = priceBYN;
+                        dropdownInputText.innerHTML = getBYNSVG();
+                        dropdown.querySelector('input[type="hidden"]').value = '1';
                     }
                 });
-            }
+            });
 
-            setInitialCurrency();
-            initCurrencyDropdowns();
-
-            window.updateCurrencyForNewCards = function() {
-                setInitialCurrency();
-                initCurrencyDropdowns();
-            };
+            dropdown.setAttribute('data-initialized', 'true');
         });
-        </script>
+    }
+
+    function setInitialCurrency() {
+        document.querySelectorAll('.b-property-card__price').forEach(priceElement => {
+            const head = priceElement.closest('.b-property-card__head');
+            if (!head) return;
+            
+            const dropdown = head.querySelector('.b-dropdown');
+            if (!dropdown) return;
+            
+            const dropdownText = dropdown.querySelector('[data-dropdown-input-text="true"]');
+            if (!dropdownText) return;
+
+            if (initialCurrency === 'byn') {
+                const priceBYN = priceElement.getAttribute('data-price-byn');
+                if (priceBYN) {
+                    priceElement.textContent = priceBYN;
+                }
+                dropdownText.innerHTML = getBYNSVG();
+                const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+                if (hiddenInput) hiddenInput.value = '1';
+            } else {
+                const priceUSD = priceElement.getAttribute('data-price-usd');
+                if (priceUSD) {
+                    priceElement.textContent = priceUSD;
+                }
+                dropdownText.innerHTML = '$';
+                const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+                if (hiddenInput) hiddenInput.value = '0';
+            }
+        });
+    }
+
+    setInitialCurrency();
+    initCurrencyDropdowns();
+
+    window.updateCurrencyForNewCards = function() {
+        setInitialCurrency();
+        initCurrencyDropdowns();
+    };
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => {
+        if (typeof initNewCards === 'function') {
+            initNewCards();
+        }
+    }, 100);
+});
+</script>
 @endsection

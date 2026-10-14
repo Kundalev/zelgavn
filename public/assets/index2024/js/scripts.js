@@ -1656,11 +1656,45 @@ function fallbackCopy(text) {
 }
 
 // ==================== Избранное и сравнение ====================
-// ==================== Избранное и сравнение ====================
 document.addEventListener("DOMContentLoaded", function () {
     const csrfToken = document
         .querySelector('meta[name="csrf-token"]')
         .getAttribute("content");
+
+    function updateCounter(selector, value) {
+        document.querySelectorAll(selector).forEach((el) => {
+            el.textContent = value;
+			el.style.display = Number(value) > 0 ? "" : "none";
+
+            if (Number(value) > 0) {
+                el.classList.add("is-updated");
+                setTimeout(() => el.classList.remove("is-updated"), 600);
+            } else {
+                el.classList.remove("is-updated");
+            }
+        });
+    }
+
+    function updateCountersFromResponse(data, context) {
+        if (typeof data.favorite_count !== "undefined") {
+            updateCounter("[data-js-fav-count]", data.favorite_count);
+        }
+        if (typeof data.compare_count !== "undefined") {
+            updateCounter("[data-js-compare-count]", data.compare_count);
+        }
+
+        if (
+            typeof data.favorite_count === "undefined" &&
+            typeof data.compare_count === "undefined" &&
+            typeof data.count !== "undefined"
+        ) {
+            if (context === "favorite") {
+                updateCounter("[data-js-fav-count]", data.count);
+            } else if (context === "compare") {
+                updateCounter("[data-js-compare-count]", data.count);
+            }
+        }
+    }
 
     function toggleAction(url, element) {
         fetch(url, {
@@ -1676,9 +1710,13 @@ document.addEventListener("DOMContentLoaded", function () {
             .then((data) => {
                 element.classList.toggle("act");
 
-                // Проверяем, что это кнопка сравнения
                 const isComparison = element.hasAttribute(
                     "data-js-add-comparison",
+                );
+
+                updateCountersFromResponse(
+                    data,
+                    isComparison ? "compare" : "favorite",
                 );
 
                 if (isComparison) {
@@ -1687,10 +1725,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         ? 'Квартира добавлена в сравнение. <a href="/compare" style="color: #4CAF50; text-decoration: underline; font-weight: bold;">Перейти</a>'
                         : 'Квартира удалена из сравнения. <a href="/compare" style="color: #f44336; text-decoration: underline; font-weight: bold;">Перейти</a>';
 
-                    // Создаем уведомление с HTML
                     showCustomNotification(message);
                 } else {
-                    // Для избранного
                     if (data.message) {
                         alertSuccess.show(data.message);
                     } else {
@@ -1709,7 +1745,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
-    // Функция для кастомного уведомления с HTML
     function showCustomNotification(html) {
         var alertArea = document.querySelector("#alert-area");
         var alertBox = document.createElement("DIV");
@@ -1813,6 +1848,8 @@ document.addEventListener("DOMContentLoaded", function () {
         })
             .then((response) => response.json())
             .then((data) => {
+                updateCountersFromResponse(data, "compare");
+
                 if (data.message) {
                     showCustomNotification(
                         data.message +

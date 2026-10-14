@@ -21,6 +21,21 @@ Route::namespace('\App\Http\Controllers\Admin')->prefix('admin')->name('admin.')
 		Route::get('/', 'HomeController@index')->name('home.index');
 		Route::get('new-counts', 'HomeController@newCounts')->name('home.new-counts');
 
+		Route::prefix('window-orientation-lab')
+			->as('window-orientation-lab.')
+			->middleware(\App\Http\Middleware\EnsureWindowOrientationLabEnabled::class)
+			->group(function () {
+				Route::get('houses/{house}', 'WindowOrientationLabController@dashboard')->name('dashboard');
+				Route::post('houses/{house}/compasses', 'WindowOrientationLabController@storeCompasses')->name('compasses.store');
+				Route::post('houses/{house}/layout', 'WindowOrientationLabController@storeHouseLayout')->name('layout.store');
+				Route::post('houses/{house}/visibility', 'WindowOrientationLabController@storeVisibility')->name('visibility.store');
+				Route::get('houses/{house}/floors/{floor}', 'WindowOrientationLabController@editor')->name('floors.editor');
+				Route::get('houses/{house}/floors/{floor}/geometry', 'WindowOrientationLabController@geometry')->name('floors.geometry');
+				Route::post('houses/{house}/floors/{floor}/marks', 'WindowOrientationLabController@storeMarks')->name('floors.marks.store');
+				Route::post('houses/{house}/floors/{floor}/calculate', 'WindowOrientationLabController@calculate')->name('floors.calculate');
+				Route::delete('houses/{house}/floors/{floor}', 'WindowOrientationLabController@resetFloor')->name('floors.reset');
+			});
+
 		Route::group(['prefix' => 'page-component', 'as' => 'page-components.'], function () {
 			Route::get('{slug}/edit', 'PageComponentController@edit')->name('edit');
 			Route::post('{slug}/store', 'PageComponentController@store')->name('store');
@@ -146,9 +161,9 @@ Route::namespace('\App\Http\Controllers\Admin')->prefix('admin')->name('admin.')
 //			Route::post('/quarters', 'MapController@storeQuarters');
 		});
 
-		Route::get('realty-types/{id}/add-scenario', [RealtyTypeController::class, 'addScenario'])
+		Route::get('realty-types/{id}/add-scenario', [App\Http\Controllers\Admin\RealtyTypeController::class, 'addScenario'])
         ->name('realty-types.add-scenario');
-        Route::get('realty-types/{id}/delete-scenario/{scenarioId}', [RealtyTypeController::class, 'deleteScenario'])
+        Route::get('realty-types/{id}/delete-scenario/{scenarioId}', [App\Http\Controllers\Admin\RealtyTypeController::class, 'deleteScenario'])
             ->name('realty-types.delete-scenario');
     	});
 });

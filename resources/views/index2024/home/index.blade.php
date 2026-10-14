@@ -5,6 +5,9 @@
     $currentMonthDay = $today->format('m-d');
     $start = '12-01';
     $end = '01-31';
+
+    $favorite_count = count(session('favorites', []));
+    $compare_count = count(session('compare', []));
 @endphp
 
 @section('content')
@@ -33,6 +36,14 @@
 					</a>
 					@include('index2024.partials.callback_btn_dropdown', ['formName' => 'Форма заказать звонок (моб версия)'])
 				</div>
+				<a class="b-btn-icon d-md-none" href="{{ route('favorites.index') }}">
+					<img class="b-btn-icon__icon" src="/assets/index2024/img/heart.svg" alt="" role="presentation"/>
+					<span class="b-btn-icon__value" data-js-fav-count="1" style="{{ $favorite_count > 0 ? '' : 'display:none' }}">{{ $favorite_count }}</span>
+				</a>
+				<a class="b-btn-icon d-md-none" href="{{ route('compare.index') }}" aria-label="Сравнение объектов">
+					<img class="b-btn-icon__icon b-btn-icon__icon_custom-size" src="/assets/index2024/img/comparison-green.svg" alt="" role="presentation"/>
+					<span class="b-btn-icon__value" data-js-compare-count="1" style="{{ $compare_count > 0 ? '' : 'display:none' }}">{{ $compare_count }}</span>
+				</a>
 				<a class="b-burger" href="#" data-modal-open="burger-menu">
 					<span></span>
 					<span></span>
@@ -66,6 +77,14 @@
 					</a>
 					@include('index2024.partials.callback_btn_dropdown', ['formName' => 'Заявка из меню сайта'])
 				</div>
+				<a class="b-btn-icon" href="{{ route('favorites.index') }}">
+					<img class="b-btn-icon__icon" src="/assets/index2024/img/heart.svg" alt="" role="presentation"/>
+					<span class="b-btn-icon__value" data-js-fav-count="1" style="{{ $favorite_count > 0 ? '' : 'display:none' }}">{{ $favorite_count }}</span>
+				</a>
+				<a class="b-btn-icon" href="{{ route('compare.index') }}">
+					<img class="b-btn-icon__icon b-btn-icon__icon_custom-size" src="/assets/index2024/img/comparison-green.svg" alt="" role="presentation"/>
+					<span class="b-btn-icon__value" data-js-compare-count="1" style="{{ $compare_count > 0 ? '' : 'display:none' }}">{{ $compare_count }}</span>
+				</a>
 {{--				@if(setting('sales_phone'))--}}
 {{--					<div class="b-contact-item">--}}
 {{--						<span class="b-contact-item__title">офис продаж</span>--}}
@@ -124,7 +143,7 @@
 			<span class="b-s-territory__clouds"></span>
 			<div class="b-map-ter" style="background-image: url(/assets/index2024/img/index-map.jpg)"></div>
 		</div>
-        
+
 {{--		<div class="b-s-territory__bg">--}}
 {{--			<span class="b-s-territory__clouds"></span>--}}
 {{--			<div class="b-map-ter" id="map-main" data-img-path="/assets/map"></div>--}}
@@ -141,7 +160,7 @@
 				<div class="b-s-territory__top-btn-wrap">
 					<a class="b-btn b-btn_lg b-btn_lg-pad b-btn_brand snow-bg snow-top-first" href="{{ route('index.map.index') }}">Смотреть генплан</a>
 				</div>
-            
+
 {{--				<a class="b-label-title b-label-title_green" href="{{ route('index.map.index') }}">--}}
 {{--					<img class="b-label-title__icon" src="/assets/index2024/img/flower.svg" alt="" role="presentation"/>--}}
 {{--					<span>Генплан</span>--}}
@@ -206,7 +225,7 @@
 		</div>
 	</section>
 	<section class="b-s-content">
-		<div class="b-s-content__bg-wrap" 
+		<div class="b-s-content__bg-wrap"
 		@if(optional($variants->image)->getUrl('index'))
 			style="background-image: url({{ optional($variants->image)->getUrl('index') }})"
 		@endif
@@ -267,9 +286,9 @@
 			</div>
 		</div>
 	</section>
-	
+
 	@include('index2024.partials.callback')
-	
+
 	@if($story)
 		<section class="b-s-about" style="background-image: url({{ optional($story->image)->getUrl('index') }})">
 			<div class="b-s-about__bg" style="background-image: url({{ optional($story->image)->getUrl('index') }})"></div>
@@ -307,8 +326,8 @@
 			</div>
 		</section>
 	@endif
-	
-	
+
+
 	<section class="b-s-developer" style="background-image: url(/assets/index2024/img/developer.png)">
 		<div class="l-container-base">
 			@if($service)

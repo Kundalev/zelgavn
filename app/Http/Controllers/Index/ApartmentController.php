@@ -9,10 +9,15 @@ use App\Models\Apartment;
 use App\Models\PurchaseTerm;
 use App\Models\Credit;
 use App\Models\PremiumAdvantages;
+use App\Services\WindowOrientation\WindowOrientationPublicViewService;
 
 
 class ApartmentController extends Controller
 {
+    public function __construct(private readonly WindowOrientationPublicViewService $windowOrientationPublicView)
+    {
+    }
+
     public function show($type_slug, $floor_slug, $apartment_slug)
     {
         $houseType = HousType::where([['slug', $type_slug], ['is_disabled', 0]])
@@ -49,7 +54,13 @@ class ApartmentController extends Controller
 
         $credits = Credit::with('bank')->orderBy('order', 'asc')->get();
 
-        return $this->view('index2024.apartments.show', compact('houseType', 'floor', 'apartment', 'purchaseTerms', 'sameApartments', 'seoDescription', 'credits'));
+        $windowOrientationView = $this->windowOrientationPublicView->forApartment($houseType, $floor, $apartment);
+
+        $viewData = compact('houseType', 'floor', 'apartment', 'purchaseTerms', 'sameApartments', 'seoDescription', 'credits', 'windowOrientationView');
+        if (str_starts_with($houseType->slug, 'sitihaus-') && $apartment->getSeoTitle()) {
+            $viewData = ['apartment' => $apartment] + $viewData;
+        }
+        return $this->view('index2024.apartments.show', $viewData);
     }
 
         public function premium_show($type_slug, $floor_slug, $apartment_slug)

@@ -5,12 +5,26 @@ namespace App\Http\Controllers\Index;
 use App\Http\Controllers\Controller;
 use App\Models\Finishing;
 use App\Models\Apartment;
+use App\Models\RealtyType;
+use App\Models\PurchaseTerm;
 use App\Models\Image\Image;
+use Illuminate\Http\Request;
 use App\Services\PageComponents;
 
 class FinishingsController extends Controller
 {
     protected $perPage = 6;
+
+   	public function index(PageComponents $pageComponents)
+	{
+		$pageComponents->loadKeys([PageComponents::SLUG_FINISHINGS_TEXT, PageComponents::SLUG_FINISHINGS_APARTMENT_TYPES]);
+		$finishingsText = $pageComponents->getComponents(PageComponents::SLUG_FINISHINGS_TEXT);
+		$finishings = Finishing::active()->get();
+
+		$purchaseTerms = PurchaseTerm::active()->get();
+
+		return $this->view('index2024.finishings.index', compact('finishings', 'finishingsText','purchaseTerms'));
+	}
 
     public function show($slug)
     {

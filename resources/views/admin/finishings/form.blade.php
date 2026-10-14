@@ -122,6 +122,29 @@
 					<div class="col-12">
 						{{ Form::adminText("custom_attributes[triggers_title]", optional($model->custom_attributes)->triggers_title, [], 'Заголовок') }}
 					</div>
+
+					<div class="col-12">
+					<label class="form-label js-form__input-label">Позиции</label>
+					<div class="row">
+                        @for ($i = 0; $i < 3; $i++)
+                            <div class="col-4">
+                                <div class="row">
+                                    <div class="col-4">
+                                        {{ Form::adminText("custom_attributes[stats][{$i}][value]", optional(optional($model->custom_attributes)->stats)[$i]['value'] ?? null, [], 'Значение №' . ($i + 1)) }}
+                                    </div>
+                                    <div class="col-8">
+                                        {{ Form::adminText("custom_attributes[stats][{$i}][title]", optional(optional($model->custom_attributes)->stats)[$i]['title'] ?? null, [], 'Заголовок №' . ($i + 1)) }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        {{ Form::adminTextarea("custom_attributes[stats][{$i}][text]", optional(optional($model->custom_attributes)->stats)[$i]['text'] ?? null, [], 'Текст №' . ($i + 1)) }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endfor
+					</div>
+					</div>
 				</div>
 
 			@endslot

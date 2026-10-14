@@ -18,8 +18,14 @@ Route::get('/generate_pdf', [App\Http\Controllers\Index\GeneratePdfController::c
 Route::get('/test_pdf', [App\Http\Controllers\Index\GeneratePdfController::class, 'test'])->name('test-pdf');
 
 Route::get('/investments', function () {
-          return view('index2024.pages.investments');
-        });
+    $seoService = resolve(\App\Services\SeoService::class);
+
+    return view('index2024.pages.investments', [
+        'seo_view' => $seoService
+            ->setOnlyUrl(true)
+            ->seoView([]),
+    ]);
+});
 
 Route::get('/consultation', function () {
           return view('index2024.static_form.consultation');
@@ -155,6 +161,14 @@ Route::name('index.')->middleware(['analytics.tracker'])->group(function ($route
 Route::get('/setting-cookie', [App\Http\Controllers\Index\SettingCookiesController::class, 'create']);
 Route::post('/setting-cookie', [App\Http\Controllers\Index\SettingCookiesController::class, 'settingCookies'])->name('setting.cookie');
 
+Route::get('favorites', [App\Http\Controllers\Index\FavoriteController::class, 'index'])->name('favorites.index');
+Route::post('/favorites/{apartment}/toggle', [App\Http\Controllers\Index\FavoriteController::class, 'toggle'])
+    ->name('favorites.toggle');
+
+Route::get('compare', [App\Http\Controllers\Index\CompareController::class, 'index', 'index'])->name('compare.index');
+Route::post('/compare/{apartment}/toggle', [App\Http\Controllers\Index\CompareController::class, 'toggle'])
+    ->name('compare.toggle');
+
 Route::get('/_dev/sync', [App\Http\Controllers\DevController::class, 'sync']);
 //Route::get('/_dev/test', function () {
 //Route::get('/_dev/test', function () {
@@ -173,6 +187,10 @@ Route::prefix('api')->group(function () {
         Route::post('/{slug}/filter', [App\Http\Controllers\API\ParkingController::class, 'filter']);
         Route::get('/{slug}/floor/{floor}', [App\Http\Controllers\API\ParkingController::class, 'floor']);
     });
+});
+
+Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
 });
 
 require __DIR__.'/admin.php';

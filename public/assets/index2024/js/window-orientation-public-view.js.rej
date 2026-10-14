@@ -1,0 +1,8 @@
+--- public/assets/index2024/js/window-orientation-public-view.js
++++ public/assets/index2024/js/window-orientation-public-view.js
+@@ -1,2 +1,3 @@
+-            anchorY: anchorY,
+-            html: '<div class="wopv-overlay"
++            anchorY: anchorY,
++            hasOccludedApartment: hasOccludedApartment,
++            html: '<div class="wopv-overlay"

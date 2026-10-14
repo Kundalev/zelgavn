@@ -92,7 +92,7 @@
 					<div class="b-tags__list">
 						<a class="b-tag b-tags__tag sorts-selector js-apartments-sort" data-field="price" data-sort="asc">Цене</a>
 						<a class="b-tag b-tags__tag sorts-selector js-apartments-sort" data-field="square" data-sort="asc">Площади</a>
-						<a class="b-tag b-tags__tag js-special-sort-filter">Спец. предложению</a>
+						{{--<a class="b-tag b-tags__tag js-special-sort-filter">Спец. предложению</a>--}}
 					</div>
 				</div>
 

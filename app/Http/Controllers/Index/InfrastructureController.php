@@ -20,12 +20,12 @@ class InfrastructureController extends Controller
     {
         $article = $pageComponents->getComponents(PageComponents::SLUG_INFRASTRUCTURE);
         if (!$article) abort(404);
-        
+
         $categories = InfrastructureCategory::with('infrastructure')->with('mainImage')->orderBy('order', 'ASC')->get();
 
         $groups = InfrastructureGroup::with('infrastructures')->get();
-        
-        $mapPoints = MapPoint::whereHas('objectable')->with('objectable')->get(); 
+
+        $mapPoints = MapPoint::whereHas('objectable')->with('objectable')->get();
 
         $realtyTypes = RealtyType::active()->orderBy('order', 'ASC')->get();
         $realtyFilters = [];
@@ -48,10 +48,10 @@ class InfrastructureController extends Controller
                 ];
             }
         }
-        
+
         $allFilters = array_merge($realtyFilters, $infrastructureFilters);
         $filtersJson = json_encode($allFilters);
-        
+
         $mapPointsData = [];
         if($mapPoints->isNotEmpty()){
             foreach ($mapPoints as $key => $it) {
@@ -61,13 +61,13 @@ class InfrastructureController extends Controller
                     'type_id' => 0,
                     'type_title' => '',
                 ];
-                
+
                 $obj = $it->objectable;
-                
+
                 if($obj instanceof HousType){
                     $quarter = $obj->getQuarter();
                     if($quarter) $quarterId = $quarter->id;
-                    
+
                     $realtyType = $obj->getRealityType();
                     if($realtyType){
                         $type = [
@@ -81,6 +81,7 @@ class InfrastructureController extends Controller
                         'type' => 'Infrastructure',
                         'infrastructure_category_id' => $obj->infrastructure_category_id,
                         'status' => $obj->getStatusText(),
+                        'url' => $it->url,
                         'infrastructure_id' => $obj->id ?? 0,
                     ];
                 }elseif($obj instanceof InfrastructureGroup){
@@ -105,28 +106,27 @@ class InfrastructureController extends Controller
                         }),
                     ];
                 }
-                
+
                 $data = $it->getPointData();
                 $data['quarter_id'] = $quarterId;
                 $data['type'] = $type;
-                
+
                 $mapPointsData[] = $data;
             }
         }
 
-        
         $mapPointsDataJson = json_encode($mapPointsData);
 
         $categoriesJson = $categories->map(function ($category) {
             $imageBase64 = null;
             if ($category->mainImage) {
                 $s3Path = $category->mainImage->path;
-                
+
                 if (Storage::disk('images')->exists($s3Path)) {
                     $file = Storage::disk('images')->get($s3Path);
                     $imageBase64 = 'data:image/svg+xml;base64,' . base64_encode($file);
                 }
-            } 
+            }
             return [
                 'id' => $category->id,
                 'title' => $category->title,
@@ -153,10 +153,10 @@ class InfrastructureController extends Controller
         $categoriesJson = json_encode($categoriesJson);
 
         return $this->view('index2024.pages.infrastructure', compact(
-            'article', 
+            'article',
             'categories',
-            'categoriesJson', 
-            'mapPointsDataJson', 
+            'categoriesJson',
+            'mapPointsDataJson',
             'filtersJson'
         ));
     }

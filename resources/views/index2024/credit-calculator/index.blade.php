@@ -2,10 +2,9 @@
 
 @section('content')
       <div class="l-container-fix-r"> 
-        <nav class="b-breadcrumbs"><a class="b-breadcrumbs__item" href="/">Главная</a><span class="b-breadcrumbs__item b-breadcrumbs__item_current">Кредитный калькулятор</span>
-        </nav>
+        {{ Breadcrumbs::render('credit-calculator') }}
         <div class="b-section-calculator" data-scroll-to="data-scroll-to">
-          <div class="b-top-group"><span class="b-title-big-2 b-title-big-2_inner-item text-dust">Кредитный  <br><span class="text-dark-gray">калькулятор</span></span>
+          <div class="b-top-group"><h1 class="b-title-big-2 b-title-big-2_inner-item text-dust">Кредитный  <br><span class="text-dark-gray">калькулятор</span></h1>
           </div>
           <div class="b-grid-list">
             <div class="b-grid-list__left">

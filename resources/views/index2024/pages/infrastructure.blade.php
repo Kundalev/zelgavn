@@ -4,7 +4,7 @@
 	<div class="l-container-fix-r mb-24">
 		{{ Breadcrumbs::render('pages.infrastructure') }}
 		<div class="b-top-group">
-			<span class="b-title-big-2 b-title-big-2_inner-item text-dust" style="hyphens: auto;">{!! $article->custom_attributes->title !!}</span>
+			<h1 class="b-title-big-2 b-title-big-2_inner-item text-dust" style="hyphens: auto;">{!! $article->custom_attributes->title !!}</h1>
 		</div>
 
 	</div>
@@ -15,16 +15,16 @@
           </div>
           <div class="b-btns-nav__mobile">
 						<!-- Дропдаун категорий -->
-						<div class="b-dropdown" data-dropdown="categories">
-								<div class="b-dropdown__input" data-dropdown-input="true">
-										<span class="b-dropdown__input-text" 
-													data-dropdown-input-text="true" 
-													data-value="all" 
-													data-count="215">Все заведения ()</span>
-								</div>
-								<div class="b-dropdown__container">
-									
-								</div>
+						<div class="b-dropdown" data-infra-dropdown="categories">
+							<div class="b-dropdown__input" data-infra-dropdown-input="true">
+								<span class="b-dropdown__input-text"
+											data-infra-dropdown-text="true"
+											data-value="all"
+											data-count="215">Все заведения (215)</span>
+							</div>
+							<div class="b-dropdown__container" data-infra-dropdown-container="true">
+
+							</div>
 						</div>
 						
 						<!--<div class="b-dropdown" data-dropdown="status">

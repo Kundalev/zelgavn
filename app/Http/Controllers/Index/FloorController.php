@@ -46,6 +46,10 @@ class FloorController extends Controller
 		$purchaseTerms = collect();
 		$realtyType = $houseType->getRealityType();
 		if($realtyType) $purchaseTerms = $realtyType->purchaseTerms()->active()->get();
-		return $this->view('index2024.floors.show', compact('houseType', 'floor' ,'typeFloorsByFloorNumber', 'typeFloorsByEntranceNumber', 'apartments', 'apartmentsAll', 'purchaseTerms'));
+		$viewData = compact('houseType', 'floor', 'typeFloorsByFloorNumber', 'typeFloorsByEntranceNumber', 'apartments', 'apartmentsAll', 'purchaseTerms');
+		if (str_starts_with($houseType->slug, 'sitihaus-') && $floor->getSeoTitle()) {
+			$viewData = ['floor' => $floor] + $viewData;
+		}
+		return $this->view('index2024.floors.show', $viewData);
 	}
 }

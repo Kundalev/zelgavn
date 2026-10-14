@@ -15,9 +15,13 @@
             </div>
             <div class="card-body">
                 <div class="mb-5">
+                    @php($houseTabs = ['Основное', 'Контент', 'Схема жилья', 'Планировки 3D', 'Этажи', 'SEO', 'Забота о комфорте', 'Паркинг', 'Описание в табах'])
+                    @if(config('window_orientation_lab.enabled') && $model->exists)
+                        @php($houseTabs[] = 'Ориентация окон — TEST')
+                    @endif
                     @component('admin.partials.components.tabs')
 {{--                        @slot('header', ['Основное', 'Схема жилья', 'Общие характеристики', 'Планировки 3D', 'Этажи', "SEO", "Забота о комфорте", 'Паркинг'])--}}
-                        @slot('header', ['Основное', 'Контент', 'Схема жилья', 'Планировки 3D', 'Этажи', "SEO", "Забота о комфорте", 'Паркинг', 'Описание в табах'])
+                        @slot('header', $houseTabs)
                         @slot('tab0')
                             <div class="row">
                                 <div class="col">
@@ -681,6 +685,9 @@
                                     </div>
                                 @endfor
 							</div>
+                        @endslot
+                        @slot('tab9')
+                            @include('admin.hous-types.partials.window_orientation_lab', ['model' => $model])
                         @endslot
                     @endcomponent
                 </div>

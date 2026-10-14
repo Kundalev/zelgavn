@@ -23,7 +23,10 @@
      @push('styles')
     	<link href="{{ timed_asset('/assets/admin/css/app.css') }}" rel="stylesheet" />
     	<link href="{{ timed_asset('/assets/admin/css/autoComplete.css') }}" rel="stylesheet" />
-    	<link href="{{ timed_asset('/assets/admin/css/custom.css') }}" rel="stylesheet" />
+	<link href="{{ timed_asset('/assets/admin/css/custom.css') }}" rel="stylesheet" />
+	@if(config('window_orientation_lab.enabled'))
+		<link href="{{ timed_asset('/assets/admin/css/window-orientation-lab-house-svg.css') }}" rel="stylesheet" />
+	@endif
 	@endpush
     @stack('styles')
     <style>
@@ -51,6 +54,9 @@
 	<script src="{{ timed_asset('assets/admin/js/app.js') }}"></script>
 	<script src="{{ timed_asset('assets/admin/js/autoComplete.min.js') }}"></script>
 	<script src="{{ timed_asset('assets/admin/js/custom.js') }}"></script>
+	@if(config('window_orientation_lab.enabled'))
+		<script src="{{ timed_asset('assets/admin/js/window-orientation-lab-house-svg.js') }}"></script>
+	@endif
 @endpush
 @stack('scripts')
 

@@ -2,7 +2,7 @@
 	<div class="l-container-fix-r">
 		<div class="b-faq-list">
 			<div class="b-faq" data-accordion="parent">
-				<button class="b-btn b-faq__btn" data-accordion="button"><div>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repudiandae, nulla.</div></button>
+				<button class="b-btn b-faq__btn" data-accordion="button">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repudiandae, nulla.</button>
 				<div class="b-faq__content" data-accordion="content">
 					<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut assumenda eos voluptatibus quam provident, cumque explicabo ullam ex fugit necessitatibus recusandae aliquam reprehenderit. Porro error distinctio repudiandae asperiores neque et. </p>
 					<div class="b-faq-grid">

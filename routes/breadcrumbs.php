@@ -158,6 +158,32 @@ Breadcrumbs::for('apartments.rooms', function (BreadcrumbTrail $trail, $rooms) {
 });
 
 
+Breadcrumbs::for('investments', function (BreadcrumbTrail $trail) {
+    $trail->parent('index');
+    $trail->push('Инвестиции', '/investments');
+});
+
+Breadcrumbs::for('harbor-excursion', function (BreadcrumbTrail $trail) {
+    $trail->parent('index');
+    $trail->push('Экскурсия', route('index.harbor.excursion.index'));
+});
+
+Breadcrumbs::for('credit-calculator', function (BreadcrumbTrail $trail) {
+    $trail->parent('index');
+    $trail->push('Кредитный калькулятор', route('credit-calculator'));
+});
+
+Breadcrumbs::for('favorites', function (BreadcrumbTrail $trail) {
+    $trail->parent('index');
+    $trail->push('Избранное', route('favorites.index'));
+});
+
+Breadcrumbs::for('compare', function (BreadcrumbTrail $trail) {
+    $trail->parent('index');
+    $trail->push('Сравнить квартиры', route('compare.index'));
+});
+
+
 //Breadcrumbs::for('news', function (BreadcrumbTrail $trail) {
 //    $trail->parent('index');
 //    $trail->push('Новости', route('news.index'));

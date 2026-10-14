@@ -23,7 +23,8 @@ if (! function_exists('plural')) {
 if (! function_exists('timed_asset')) {
 	function timed_asset($path) {
 		try{
-			$mtime = filemtime(public_path().'/'.$path);
+			// filectime, not filemtime: uploads keep the old modification date, ctime changes on every write
+			$mtime = filectime(public_path().'/'.$path);
 		}catch(\Exception $e){
 			return $path;
 		}

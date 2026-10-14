@@ -1,22 +1,20 @@
 User-agent: *
-Allow: /
+
 Disallow: /admin/
-Disallow: /include/
-Disallow: /search/
-Disallow: *?amp*
-Disallow: */pages/otdelka-white-box
-Disallow: *currency=*
-Disallow: *tag_id=*
-Disallow: *min_square=*
-Disallow: *gad_source=*
-Disallow: *p=*
-Disallow: *yandex-source=*
-Disallow: *=google_metr*
-Disallow: *ref=*
-Disallow: *utm_id=*
-Disallow: *roistat=google*
-Disallow: *roistat=direct2*
-Disallow: *clckid=*
-Clean-param: ctime&etext&ttclid&utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&roistat&ref&clckid /
+Disallow: /exportcrm/
+Disallow: /_dev/
+Disallow: /generate_pdf
+Disallow: /test_pdf
+Disallow: /setting-cookie
+Disallow: /forms/
+Disallow: /popups/
+Disallow: /favorites
+Disallow: /compare
+Disallow: /realty-search?
+Disallow: /credit-calculator?
+Disallow: /map?
+Disallow: /news?tag_id=
+
+Clean-param: ctime&etext&ttclid&utm_source&utm_medium&utm_campaign&utm_content&utm_term&utm_id&yclid&ysclid&gad_source&gclid&gbraid&wbraid&fbclid&roistat&ref&clckid&yandex-source /
 
 Sitemap: https://zelgavan.by/sitemap.xml

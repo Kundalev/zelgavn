@@ -1,0 +1,97 @@
+.b-territory-amenities {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.b-territory-amenities__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 16px;
+    text-align: center;
+    border-right: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.b-territory-amenities__item:nth-child(4n) {
+    border-right: 0;
+}
+
+.b-territory-amenities__icon {
+    position: relative;
+    display: block;
+    flex: none;
+    width: clamp(96px, 12vw, 184px);
+    max-width: 100%;
+    aspect-ratio: 1;
+}
+
+.b-territory-amenities__crop {
+    position: absolute;
+    display: block;
+    left: 50%;
+    top: 50%;
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+}
+
+.b-territory-amenities__image {
+    position: absolute;
+    display: block;
+    max-width: none;
+    height: auto;
+}
+
+.b-territory-amenities__label {
+    display: block;
+    max-width: 260px;
+    color: #fff;
+    font-size: clamp(14px, 1.25vw, 20px);
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .b-territory-amenities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 32px;
+    }
+
+    .b-territory-amenities__item {
+        gap: 14px;
+        padding: 0 8px;
+    }
+
+    .b-territory-amenities__item:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .b-territory-amenities__icon {
+        width: 112px;
+    }
+
+    .b-territory-amenities__label {
+        font-size: clamp(14px, 3.8vw, 16px);
+    }
+}
+
+@media (max-width: 359px) {
+    .b-territory-amenities__item {
+        padding: 0 4px;
+    }
+
+    .b-territory-amenities__icon {
+        width: 96px;
+    }
+
+    .b-territory-amenities__label {
+        font-size: 14px;
+    }
+}

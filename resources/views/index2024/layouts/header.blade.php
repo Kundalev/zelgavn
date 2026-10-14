@@ -3,6 +3,9 @@
     $currentMonthDay = $today->format('m-d');
     $start = '12-01';
     $end = '01-31';
+
+    $favorite_count = count(session('favorites', []));
+    $compare_count = count(session('compare', []));
 @endphp
 
 <header class="l-header__wrap" data-scroll-header="true">
@@ -18,6 +21,14 @@
 				</a>
 				@include('index2024.partials.callback_btn_dropdown', ['formName' => 'Форма заказать звонок (моб версия)'])
 			</div>
+			<a class="b-btn-icon d-md-none" href="{{ route('favorites.index') }}">
+				<img class="b-btn-icon__icon" src="/assets/index2024/img/heart.svg" alt="" role="presentation"/>
+				<span class="b-btn-icon__value" data-js-fav-count="1" style="{{ $favorite_count > 0 ? '' : 'display:none' }}">{{ $favorite_count }}</span>
+			</a>
+			<a class="b-btn-icon d-md-none" href="{{ route('compare.index') }}" aria-label="Сравнение объектов">
+				<img class="b-btn-icon__icon b-btn-icon__icon_custom-size" src="/assets/index2024/img/comparison-green.svg" alt="" role="presentation"/>
+				<span class="b-btn-icon__value" data-js-compare-count="1" style="{{ $compare_count > 0 ? '' : 'display:none' }}">{{ $compare_count }}</span>
+			</a>
 			<a class="b-burger" href="#" data-modal-open="burger-menu">
 				<span></span>
 				<span></span>
@@ -49,6 +60,14 @@
 				</a>
 				@include('index2024.partials.callback_btn_dropdown', ['formName' => 'Форма заказать звонок'])
 			</div>
+			<a class="b-btn-icon" href="{{ route('favorites.index') }}">
+				<img class="b-btn-icon__icon" src="/assets/index2024/img/heart.svg" alt="" role="presentation"/>
+				<span class="b-btn-icon__value" data-js-fav-count="1" style="{{ $favorite_count > 0 ? '' : 'display:none' }}">{{ $favorite_count }}</span>
+			</a>
+			<a class="b-btn-icon" href="{{ route('compare.index') }}">
+				<img class="b-btn-icon__icon b-btn-icon__icon_custom-size" src="/assets/index2024/img/comparison-green.svg" alt="" role="presentation"/>
+				<span class="b-btn-icon__value" data-js-compare-count="1" style="{{ $compare_count > 0 ? '' : 'display:none' }}">{{ $compare_count }}</span>
+			</a>
 			<a class="b-btn-icon" href="/360">
 				<img class="b-btn-icon__icon" src="/assets/index2024/img/360.svg" alt="" role="presentation"/>
 			</a>

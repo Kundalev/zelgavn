@@ -1,0 +1,1506 @@
+.wol-root {
+    --wol-green: #526b43;
+    --wol-olive: #8fa171;
+    --wol-line: #dfe4d8;
+    --wol-bg: #f6f7f3;
+    --wol-text: #2f382b;
+    color: var(--wol-text);
+    font-size: 14px;
+}
+
+.wol-root * {
+    box-sizing: border-box;
+}
+
+.wol-root .wol-heading {
+    align-items: flex-start;
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.wol-root .wol-kicker {
+    color: var(--wol-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.wol-root .wol-title {
+    color: #30362d;
+    font-size: 26px;
+    line-height: 1.15;
+    margin: 0 0 8px;
+}
+
+.wol-root .wol-lead {
+    color: #6e756a;
+    margin: 0;
+    max-width: 760px;
+}
+
+.wol-root .wol-badge {
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 7px 10px;
+    white-space: nowrap;
+}
+
+.wol-root .wol-badge--test,
+.wol-root .wol-badge--done {
+    background: #e6eedb;
+    color: #48603b;
+}
+
+.wol-root .wol-badge--warning {
+    background: #fff1cc;
+    color: #8a6414;
+}
+
+.wol-root .wol-badge--error {
+    background: #fee2e2;
+    color: #a52a2a;
+}
+
+.wol-root .wol-steps {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+.wol-root .wol-step {
+    align-items: center;
+    background: #f0f1ee;
+    border: 1px solid #e1e3de;
+    border-radius: 8px;
+    color: #8c9189;
+    display: flex;
+    font-size: 12px;
+    gap: 7px;
+    min-height: 46px;
+    padding: 8px 10px;
+}
+
+.wol-root .wol-step span {
+    align-items: center;
+    background: #fff;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: inline-flex;
+    flex: 0 0 24px;
+    height: 24px;
+    justify-content: center;
+}
+
+.wol-root .wol-step--current {
+    background: #eef4e8;
+    border-color: var(--wol-olive);
+    color: var(--wol-green);
+    font-weight: 600;
+}
+
+.wol-root .wol-step--done {
+    background: var(--wol-green);
+    border-color: var(--wol-green);
+    color: #fff;
+}
+
+.wol-root .wol-step--locked {
+    opacity: .62;
+}
+
+.wol-root .wol-status,
+.wol-root .wol-error {
+    background: #f1f4ed;
+    border-left: 4px solid var(--wol-olive);
+    border-radius: 6px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+}
+
+.wol-root .wol-status:empty {
+    display: none;
+}
+
+.wol-root .wol-status--error,
+.wol-root .wol-error {
+    background: #fff0f0;
+    border-left-color: #c54b4b;
+    color: #912d2d;
+}
+
+.wol-root .wol-section {
+    margin: 22px 0;
+}
+
+.wol-root .wol-section__title {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.wol-root .wol-public-visibility {
+    align-items: center;
+    background: #f1f5ec;
+    border: 1px solid #cfd9c5;
+    border-left: 5px solid var(--wol-green);
+    border-radius: 10px;
+    display: grid;
+    gap: 12px 24px;
+    grid-template-columns: minmax(260px, 1fr) auto;
+    padding: 18px 20px;
+}
+
+.wol-root .wol-public-visibility__copy .wol-section__title {
+    margin-bottom: 5px;
+}
+
+.wol-root .wol-public-visibility__copy p {
+    color: #6e756a;
+    margin: 0;
+}
+
+.wol-root .wol-public-visibility__control {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+}
+
+.wol-root .wol-public-visibility__option {
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+}
+
+.wol-root .wol-public-visibility__option input {
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.wol-root .wol-public-visibility__option span {
+    align-items: center;
+    border-radius: 6px;
+    color: #677061;
+    display: flex;
+    font-weight: 600;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 68px;
+    padding: 8px 16px;
+}
+
+.wol-root .wol-public-visibility__option input:checked + span {
+    background: var(--wol-green);
+    color: #fff;
+}
+
+.wol-root .wol-public-visibility__option input:focus-visible + span {
+    box-shadow: 0 0 0 3px rgba(82, 107, 67, .22);
+}
+
+.wol-root .wol-public-visibility__option input:disabled + span {
+    cursor: wait;
+    opacity: .62;
+}
+
+.wol-root .wol-public-visibility__status {
+    color: #607255;
+    font-size: 12px;
+    grid-column: 1 / -1;
+    min-height: 17px;
+}
+
+.wol-root .wol-public-visibility__status--error {
+    color: #a52a2a;
+}
+
+.wol-root .wol-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.wol-root .wol-panel,
+.wol-root .wol-card {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(47, 56, 43, .05);
+    padding: 16px;
+}
+
+.wol-root .wol-card__head {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.wol-root .wol-card__title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.wol-root .wol-card__meta {
+    color: #747b70;
+    display: grid;
+    gap: 4px;
+    margin: 10px 0;
+}
+
+.wol-root .wol-compass-row {
+    align-items: center;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 124px 1fr;
+}
+
+.wol-root .wol-compass-control {
+    cursor: grab;
+    height: 120px;
+    margin: 0 auto;
+    touch-action: none;
+    width: 120px;
+}
+
+.wol-root .wol-compass-control:active {
+    cursor: grabbing;
+}
+
+.wol-root .wol-compass-control img {
+    display: block;
+    height: 100%;
+    transform-origin: 50% 50%;
+    width: 100%;
+}
+
+.wol-root .wol-angle-controls {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 88px;
+}
+
+.wol-root .wol-angle-controls input[type="range"] {
+    width: 100%;
+}
+
+.wol-root .wol-angle-controls input[type="number"] {
+    border: 1px solid #ccd1c7;
+    border-radius: 5px;
+    padding: 6px 8px;
+    width: 100%;
+}
+
+.wol-root .wol-references {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.wol-root .wol-reference {
+    border: 1px solid var(--wol-line);
+    border-radius: 6px;
+    padding: 5px;
+    text-align: center;
+    width: 74px;
+}
+
+.wol-root .wol-reference img {
+    display: block;
+    height: 52px;
+    margin: auto;
+    object-fit: contain;
+    width: 52px;
+}
+
+.wol-root .wol-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.wol-root .wol-floor-card {
+    border-left: 4px solid var(--wol-olive);
+    color: inherit;
+    display: block;
+    text-decoration: none;
+}
+
+.wol-root .wol-floor-card:hover {
+    border-color: var(--wol-green);
+    box-shadow: 0 7px 20px rgba(47, 56, 43, .11);
+    color: inherit;
+    text-decoration: none;
+}
+
+.wol-root .wol-layout-card--ready {
+    background: #f3f8ed;
+    border-color: #86a369;
+}
+
+.wol-root .wol-layout-card--draft {
+    background: #fff9e8;
+    border-color: #d8aa43;
+}
+
+.wol-root .wol-layout-card--new {
+    background: #fff;
+    border-color: #b8bdb3;
+}
+
+.wol-root .wol-layout-card--stale {
+    background: #fff3f3;
+    border-color: #c95b5b;
+}
+
+.wol-root .wol-floor-stack {
+    border-left: 2px dashed #cbd3c1;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 7px;
+    margin: 12px 0 0 10px;
+    padding-left: 14px;
+}
+
+.wol-root .wol-floor-stack__item {
+    align-items: center;
+    background: var(--wol-bg);
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 9px;
+}
+
+.wol-root .wol-house-assembly-section {
+    background: #f3f6ef;
+    border: 1px solid var(--wol-line);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.wol-root .wol-horizontal-plan {
+    background: #f3f6ef;
+    border: 2px solid var(--wol-green);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.wol-root .wol-horizontal-plan__heading {
+    align-items: flex-start;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.wol-root .wol-horizontal-plan__layout {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    margin-top: 16px;
+}
+
+.wol-root .wol-horizontal-plan__sidebar {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.wol-root .wol-horizontal-plan__sources {
+    display: grid;
+    gap: 7px;
+}
+
+.wol-root .wol-horizontal-plan__source {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 7px;
+    color: #384632;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 10px;
+    text-align: left;
+}
+
+.wol-root .wol-horizontal-plan__source span {
+    color: #747b70;
+    font-size: 12px;
+}
+
+.wol-root .wol-horizontal-plan__source.is-active {
+    background: #eef3e8;
+    border-color: var(--wol-green);
+    box-shadow: 0 0 0 1px var(--wol-green);
+}
+
+.wol-root .wol-horizontal-plan__controls {
+    border-top: 1px solid var(--wol-line);
+    display: grid;
+    gap: 9px;
+    margin-top: 13px;
+    padding-top: 13px;
+}
+
+.wol-root .wol-horizontal-plan__controls label {
+    color: #596153;
+    display: grid;
+    font-size: 12px;
+    gap: 4px;
+}
+
+.wol-root .wol-horizontal-plan__controls input[type="number"] {
+    border: 1px solid var(--wol-line);
+    border-radius: 6px;
+    min-height: 36px;
+    padding: 6px 8px;
+    width: 100%;
+}
+
+.wol-root .wol-horizontal-plan__controls .wol-horizontal-plan__check {
+    align-items: center;
+    display: flex;
+    gap: 7px;
+}
+
+.wol-root .wol-horizontal-plan__actions {
+    display: grid;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.wol-root .wol-horizontal-plan__status {
+    color: #586251;
+    font-size: 12px;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+.wol-root .wol-horizontal-plan__status.is-error {
+    color: #a52a2a;
+}
+
+.wol-root .wol-horizontal-plan__workspace {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 42%);
+    min-width: 0;
+}
+
+.wol-root .wol-horizontal-plan__reference {
+    align-content: start;
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.wol-root .wol-horizontal-plan__viewport {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    min-height: 620px;
+    overflow: auto;
+    position: relative;
+}
+
+.wol-root .wol-horizontal-plan__map {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    min-height: 620px;
+    overflow: hidden;
+    position: relative;
+}
+
+.wol-root .wol-horizontal-plan__map-heading {
+    align-items: flex-start;
+    background: rgba(255, 255, 255, .92);
+    border-radius: 7px;
+    box-shadow: 0 2px 10px rgba(45, 58, 39, .14);
+    display: flex;
+    flex-direction: column;
+    left: 12px;
+    padding: 8px 10px;
+    position: absolute;
+    top: 12px;
+    z-index: 700;
+}
+
+.wol-root .wol-horizontal-plan__map-heading span {
+    color: #697064;
+    font-size: 11px;
+}
+
+.wol-root .wol-horizontal-plan__map-canvas {
+    height: 100%;
+    min-height: 620px;
+    width: 100%;
+}
+
+.wol-root .wol-horizontal-plan__map-north {
+    background: #3f5735;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(45, 58, 39, .2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    height: 45px;
+    line-height: 39px;
+    position: absolute;
+    right: 12px;
+    text-align: center;
+    top: 12px;
+    width: 45px;
+    z-index: 700;
+}
+
+.wol-root .wol-horizontal-plan__map--empty {
+    align-items: center;
+    color: #697064;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.wol-root .wol-horizontal-plan__map-error {
+    align-items: center;
+    color: #a52a2a;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    min-height: 620px;
+    padding: 24px;
+    text-align: center;
+}
+
+.wol-root .wol-horizontal-plan__house-photo {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    margin: 0;
+    overflow: hidden;
+}
+
+.wol-root .wol-horizontal-plan__house-photo figcaption,
+.wol-root .wol-horizontal-plan__house-photo--empty strong {
+    display: block;
+    font-size: 14px;
+    padding: 12px 14px;
+}
+
+.wol-root .wol-horizontal-plan__house-photo-image {
+    background: #f4f5f2;
+    display: block;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    width: 100%;
+}
+
+.wol-root .wol-horizontal-plan__house-photo--empty {
+    color: #697064;
+    padding-bottom: 12px;
+}
+
+.wol-root .wol-horizontal-plan__house-photo--empty p {
+    margin: 0;
+    padding: 0 14px;
+}
+
+.wol-root .wol-horizontal-plan__canvas {
+    background-image: linear-gradient(rgba(109, 126, 96, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(109, 126, 96, .08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    display: block;
+    height: auto;
+    min-width: 920px;
+    touch-action: none;
+    width: 100%;
+}
+
+@media (min-width: 1501px) {
+    .wol-root .wol-horizontal-plan__layout {
+        align-items: start;
+    }
+
+    .wol-root .wol-horizontal-plan__workspace {
+        align-items: stretch;
+        height: clamp(680px, calc(100vh - 170px), 820px);
+    }
+
+    .wol-root .wol-horizontal-plan__viewport,
+    .wol-root .wol-horizontal-plan__reference {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .wol-root .wol-horizontal-plan__reference {
+        grid-template-rows: minmax(360px, 1fr) auto;
+    }
+
+    .wol-root .wol-horizontal-plan__map,
+    .wol-root .wol-horizontal-plan__map-canvas,
+    .wol-root .wol-horizontal-plan__map-error {
+        height: 100%;
+        min-height: 0;
+    }
+
+    .wol-root .wol-horizontal-plan__house-photo-image {
+        max-height: 250px;
+        object-fit: contain;
+    }
+
+    .wol-root .wol-horizontal-plan__canvas {
+        height: 100%;
+    }
+}
+
+.wol-root .wol-horizontal-plan__layer {
+    cursor: grab;
+    opacity: .72;
+}
+
+.wol-root .wol-horizontal-plan__layer:active {
+    cursor: grabbing;
+}
+
+.wol-root .wol-horizontal-plan__layer.is-active {
+    opacity: 1;
+}
+
+.wol-root .wol-horizontal-plan__background {
+    opacity: .72;
+    pointer-events: none;
+}
+
+.wol-root .wol-horizontal-plan__apartment {
+    fill: rgba(143, 161, 113, .2);
+    stroke: #687860;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-horizontal-plan__layer.is-active .wol-horizontal-plan__apartment {
+    fill: rgba(224, 155, 38, .16);
+    stroke: #d18d20;
+    stroke-width: 3;
+}
+
+.wol-root .wol-horizontal-plan__apartment-label {
+    fill: #35412f;
+    font-size: 18px;
+    font-weight: 700;
+    paint-order: stroke;
+    pointer-events: none;
+    stroke: #fff;
+    stroke-width: 5px;
+    text-anchor: middle;
+}
+
+.wol-root .wol-horizontal-plan__north path {
+    fill: none;
+    stroke: #3f5735;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-horizontal-plan__north text {
+    fill: #3f5735;
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+@media (max-width: 1500px) {
+    .wol-root .wol-horizontal-plan__workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .wol-root .wol-house-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .wol-root .wol-horizontal-plan__map,
+    .wol-root .wol-horizontal-plan__map-canvas {
+        min-height: 520px;
+    }
+}
+
+.wol-root .wol-house-outline {
+    background: #f3f6ef;
+    border: 2px solid var(--wol-green);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.wol-root .wol-house-outline__viewport {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    overflow-x: auto;
+    padding: 12px;
+}
+
+.wol-root .wol-house-preview {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(620px, 1.15fr) minmax(420px, .85fr);
+    margin-top: 14px;
+}
+
+.wol-root .wol-house-preview__map {
+    background: #fff;
+    border: 1px solid var(--wol-line);
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    min-height: 560px;
+    overflow: hidden;
+    position: relative;
+}
+
+.wol-root .wol-house-preview__heading {
+    align-items: flex-start;
+    background: rgba(255, 255, 255, .94);
+    border-radius: 7px;
+    box-shadow: 0 2px 10px rgba(45, 58, 39, .14);
+    display: flex;
+    flex-direction: column;
+    margin: 12px 12px 0;
+    max-width: none;
+    order: 0;
+    padding: 8px 10px;
+    position: static;
+    z-index: 700;
+}
+
+.wol-root .wol-house-preview__heading span {
+    color: #697064;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.wol-root .wol-house-preview__map-canvas {
+    flex: 0 0 560px;
+    height: 560px;
+    min-height: 560px;
+    order: 2;
+    width: 100%;
+}
+
+.wol-root .wol-house-preview__north {
+    background: #3f5735;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(45, 58, 39, .2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    height: 45px;
+    line-height: 39px;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    text-align: center;
+    top: auto;
+    width: 45px;
+    z-index: 700;
+}
+
+.wol-root .wol-house-preview__placement {
+    background: rgba(255, 255, 255, .94);
+    border-radius: 7px;
+    bottom: auto;
+    box-shadow: 0 2px 10px rgba(45, 58, 39, .14);
+    display: grid;
+    gap: 7px;
+    margin: 8px 12px 12px;
+    order: 1;
+    padding: 10px;
+    position: static;
+    top: auto;
+    width: auto;
+    z-index: 700;
+}
+
+.wol-root .wol-house-preview__placement > span,
+.wol-root .wol-house-preview__placement small {
+    color: #697064;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.wol-root .wol-house-preview__placement label {
+    color: #596153;
+    display: grid;
+    font-size: 11px;
+    gap: 3px;
+}
+
+.wol-root .wol-house-preview__placement input[type="number"] {
+    border: 1px solid var(--wol-line);
+    border-radius: 5px;
+    min-height: 32px;
+    padding: 4px 7px;
+    width: 100%;
+}
+
+.wol-root .wol-house-preview__map--empty {
+    align-items: center;
+    color: #697064;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.wol-root .wol-house-outline__svg {
+    display: block;
+    height: auto;
+    min-width: 760px;
+    width: 100%;
+}
+
+.wol-root .wol-house-outline__shape {
+    fill: #eef3e8;
+    stroke: #3f5735;
+    stroke-linejoin: round;
+    stroke-width: 5;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-house-outline__floor {
+    cursor: pointer;
+}
+
+.wol-root .wol-house-outline__floor-bg {
+    fill: rgba(255, 255, 255, .72);
+    stroke: #7f8d76;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-house-outline__floor:hover .wol-house-outline__floor-bg {
+    fill: #fff8dd;
+    stroke: #d18d20;
+    stroke-width: 2;
+}
+
+.wol-root .wol-house-outline__floor--ready .wol-house-outline__floor-bg {
+    fill: rgba(229, 240, 218, .88);
+}
+
+.wol-root .wol-house-outline__floor--draft .wol-house-outline__floor-bg,
+.wol-root .wol-house-outline__floor--marked .wol-house-outline__floor-bg {
+    fill: rgba(255, 240, 200, .88);
+}
+
+.wol-root .wol-house-outline__floor--stale .wol-house-outline__floor-bg {
+    fill: rgba(254, 226, 226, .9);
+}
+
+.wol-root .wol-house-outline__unit {
+    fill: transparent;
+    stroke: #aab4a4;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-house-outline__apartment-unit {
+    cursor: crosshair;
+}
+
+.wol-root .wol-house-outline__apartment-unit:hover .wol-house-outline__unit,
+.wol-root .wol-house-outline__apartment-unit.is-hovered .wol-house-outline__unit {
+    fill: #f7d573;
+    stroke: #b97813;
+    stroke-width: 3;
+}
+
+.wol-root .wol-house-outline__floor-number,
+.wol-root .wol-house-outline__apartment,
+.wol-root .wol-house-outline__direction,
+.wol-root .wol-house-outline__entrance-label,
+.wol-root .wol-house-outline__north text {
+    fill: #35412f;
+    font-weight: 700;
+    pointer-events: none;
+    text-anchor: middle;
+}
+
+.wol-root .wol-house-outline__floor-number {
+    font-size: 15px;
+}
+
+.wol-root .wol-house-outline__apartment {
+    font-size: 13px;
+}
+
+.wol-root .wol-house-outline__direction {
+    fill: #a76112;
+    font-size: 11px;
+}
+
+.wol-root .wol-house-outline__entrance-label {
+    font-size: 15px;
+}
+
+.wol-root .wol-house-outline__entrance-divider,
+.wol-root .wol-house-outline__ground {
+    stroke: #3f5735;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-house-outline__north path {
+    fill: none;
+    stroke: #3f5735;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.wol-root .wol-house-outline__north text {
+    font-size: 12px;
+    text-anchor: start;
+}
+
+.wol-root .wol-house-map-preview__marker {
+    background: transparent;
+    border: 0;
+    cursor: move;
+    pointer-events: auto;
+}
+
+.wol-root .wol-house-map-preview__plane {
+    height: 220px;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
+    width: 340px;
+    will-change: transform;
+}
+
+.wol-root .wol-house-map-preview__corner-icon {
+    background: transparent;
+    border: 0;
+}
+
+.wol-root .wol-house-map-preview__corner-icon span {
+    align-items: center;
+    background: #f0bd34;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(45, 58, 39, .38);
+    color: #3f5735;
+    cursor: grab;
+    display: flex;
+    font-size: 12px;
+    font-weight: 800;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+
+.wol-root .wol-house-map-preview__corner-icon.leaflet-drag-target span {
+    cursor: grabbing;
+}
+
+.wol-root .wol-house-map-preview__height-point-icon {
+    background: transparent;
+    border: 0;
+}
+
+.wol-root .wol-house-map-preview__height-point-icon span {
+    align-items: center;
+    background: #6f9635;
+    border: 2px solid #fff;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(45, 58, 39, .38);
+    color: #fff;
+    cursor: grab;
+    display: flex;
+    font-size: 11px;
+    font-weight: 700;
+    height: 28px;
+    justify-content: center;
+    white-space: nowrap;
+    width: 58px;
+}
+
+.wol-root .wol-house-map-preview__height-point-icon--bottom span {
+    background: #486b2e;
+}
+
+.wol-root .wol-house-map-preview__height-point-icon.leaflet-drag-target span {
+    cursor: grabbing;
+}
+
+.wol-root .wol-house-map-preview__scale {
+    height: 220px;
+    position: relative;
+    transform-origin: 0 0;
+    width: 340px;
+}
+
+.wol-root .wol-house-map-preview {
+    height: 220px;
+    position: relative;
+    width: 340px;
+}
+
+.wol-root .wol-house-map-preview__rotated {
+    height: 100%;
+    position: absolute;
+    transform-origin: 50% 50%;
+    width: 100%;
+}
+
+.wol-root .wol-house-map-preview__house {
+    filter: drop-shadow(0 3px 5px rgba(35, 45, 31, .34));
+    height: 150px;
+    left: 20px;
+    overflow: visible;
+    position: absolute;
+    top: 35px;
+    width: 300px;
+}
+
+.wol-root .wol-house-map-preview__house .wol-horizontal-plan__layer {
+    opacity: 1;
+}
+
+.wol-root .wol-house-map-preview__house .wol-horizontal-plan__apartment {
+    fill: rgba(143, 161, 113, .72);
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.wol-root .wol-house-map-preview__house .wol-horizontal-plan__apartment.is-previewed {
+    fill: #f0bd34;
+    stroke: #8a580d;
+    stroke-width: 5;
+}
+
+.wol-root .wol-house-map-preview__directions {
+    height: 110px;
+    overflow: visible;
+    position: absolute;
+    width: 110px;
+}
+
+.wol-root .wol-house-map-preview__direction {
+    stroke: #e09b22;
+    stroke-linecap: round;
+    stroke-width: 4;
+}
+
+.wol-root .wol-house-map-preview__directions marker path {
+    fill: #e09b22;
+}
+
+.wol-root .wol-house-map-preview__direction-label {
+    fill: #5b3b08;
+    font-size: 11px;
+    font-weight: 800;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 4px;
+    text-anchor: middle;
+}
+
+.wol-root .wol-house-map-preview__view-cones {
+    height: 1px;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 1px;
+}
+
+.wol-root .wol-house-map-preview__floor-layer {
+    height: 1px;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 1px;
+}
+
+.wol-root .wol-house-map-preview__floor-apartment {
+    fill: rgba(240, 189, 52, .82);
+    filter: drop-shadow(0 2px 3px rgba(52, 58, 42, .35));
+    stroke: #fff;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.wol-root .wol-house-map-preview__view-cone {
+    stroke: rgba(84, 122, 44, .78);
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.wol-root .wol-house-map-preview__view-cone--hidden {
+    stroke: #5f7f34;
+    stroke-width: 3.5;
+}
+
+.wol-root .wol-house-map-preview__view-origin {
+    fill: #6f9635;
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+.wol-root .wol-house-map-preview__missing {
+    align-items: center;
+    background: rgba(255, 255, 255, .9);
+    border-radius: 7px;
+    color: #697064;
+    display: flex;
+    font-size: 12px;
+    inset: 65px 35px;
+    justify-content: center;
+    padding: 10px;
+    position: absolute;
+    text-align: center;
+}
+
+.wol-root .wol-house-assembly {
+    margin-top: 18px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.wol-root .wol-house-assembly__svg {
+    display: block;
+    height: auto;
+    min-width: 720px;
+    width: 100%;
+}
+
+.wol-root .wol-house-assembly__entrance-title {
+    color: var(--wol-green);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-anchor: middle;
+}
+
+.wol-root .wol-house-floor {
+    color: inherit;
+    cursor: pointer;
+}
+
+.wol-root .wol-house-floor__frame {
+    fill: #fff;
+    stroke: #cfd6c8;
+    stroke-width: 1;
+}
+
+.wol-root .wol-house-floor:hover .wol-house-floor__frame {
+    fill: #f7faF3;
+    stroke: var(--wol-green);
+    stroke-width: 2;
+}
+
+.wol-root .wol-house-floor--ready .wol-house-floor__frame {
+    stroke: #759555;
+}
+
+.wol-root .wol-house-floor--draft .wol-house-floor__frame,
+.wol-root .wol-house-floor--marked .wol-house-floor__frame {
+    stroke: #d8aa43;
+}
+
+.wol-root .wol-house-floor--stale .wol-house-floor__frame,
+.wol-root .wol-house-floor--error .wol-house-floor__frame {
+    stroke: #c95b5b;
+    stroke-width: 2;
+}
+
+.wol-root .wol-house-floor__title {
+    fill: #596153;
+    color: #737a6f;
+    font-size: 11px;
+}
+
+.wol-root .wol-house-floor__svg {
+    overflow: hidden;
+}
+
+.wol-root .wol-house-floor__apartment {
+    fill: rgba(143, 161, 113, .16);
+    stroke: #87937f;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-house-floor__apartment-label,
+.wol-root .wol-house-floor__direction {
+    fill: #384632;
+    font-size: 16px;
+    font-weight: 700;
+    paint-order: stroke;
+    pointer-events: none;
+    stroke: #fff;
+    stroke-width: 4px;
+    text-anchor: middle;
+}
+
+.wol-root .wol-house-floor__direction {
+    fill: #a76112;
+    font-size: 13px;
+}
+
+.wol-root .wol-house-floor__marked-wall {
+    stroke: #e09b26;
+    stroke-linecap: round;
+    stroke-width: 5;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-house-floor__error {
+    color: #a52a2a;
+}
+
+.wol-root .wol-house-floor__empty {
+    fill: #a52a2a;
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+.wol-root .wol-breadcrumbs {
+    color: #747b70;
+    margin-bottom: 20px;
+}
+
+.wol-root .wol-editor__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.wol-root .wol-editor__grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.wol-root .wol-editor__canvas-panel {
+    min-width: 0;
+}
+
+.wol-root .wol-editor__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: 12px;
+}
+
+.wol-root .wol-editor__toolbar label {
+    cursor: pointer;
+    margin: 0;
+}
+
+.wol-root .wol-editor__viewport {
+    background: #f2f3ef;
+    border: 1px solid var(--wol-line);
+    border-radius: 8px;
+    min-height: 600px;
+    overflow: auto;
+    position: relative;
+}
+
+.wol-root .wol-editor__svg {
+    display: block;
+    min-height: 600px;
+    width: 100%;
+}
+
+.wol-root .wol-apartment-shape {
+    fill: rgba(143, 161, 113, .12);
+    stroke: rgba(82, 107, 67, .28);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-apartment-label {
+    fill: #384632;
+    font-size: 22px;
+    font-weight: 700;
+    paint-order: stroke;
+    pointer-events: none;
+    stroke: #fff;
+    stroke-width: 5px;
+    text-anchor: middle;
+}
+
+.wol-root .wol-wall {
+    fill: none;
+    stroke: #6f7b66;
+    stroke-width: 2.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-wall--shared {
+    opacity: .14;
+}
+
+.wol-root .wol-wall--selected {
+    stroke: #e09b26;
+    stroke-width: 5;
+}
+
+.wol-root .wol-wall-hit {
+    cursor: pointer;
+    fill: none;
+    opacity: 0;
+    stroke: #000;
+    stroke-width: 16;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-wall-hit--disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.wol-root .wol-segment-number {
+    fill: #a24b17;
+    font-size: 13px;
+    font-weight: 700;
+    pointer-events: none;
+    text-anchor: middle;
+}
+
+.wol-root .wol-debug-point {
+    fill: #c74444;
+    pointer-events: none;
+}
+
+.wol-root .wol-debug-bbox {
+    fill: none;
+    stroke: #6a4bb8;
+    stroke-dasharray: 5 4;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-normal {
+    stroke: #1685a8;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+.wol-root .wol-editor__sidebar {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.wol-root .wol-editor__sidebar h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.wol-root .wol-diagnostics pre {
+    background: #f4f5f1;
+    border-radius: 6px;
+    font-size: 11px;
+    max-height: 340px;
+    overflow: auto;
+    padding: 10px;
+    white-space: pre-wrap;
+}
+
+.wol-root .wol-results__table {
+    max-height: 360px;
+    overflow: auto;
+}
+
+.wol-root .wol-result-row {
+    border-bottom: 1px solid var(--wol-line);
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr auto;
+    padding: 8px 0;
+}
+
+.wol-root .wol-reset-confirm {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 1100px) {
+    .wol-root .wol-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .wol-root .wol-editor__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .wol-root .wol-heading,
+    .wol-root .wol-compass-row {
+        display: block;
+    }
+
+    .wol-root .wol-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .wol-root .wol-public-visibility {
+        grid-template-columns: 1fr;
+    }
+
+    .wol-root .wol-public-visibility__control {
+        justify-self: start;
+    }
+
+    .wol-root .wol-editor__actions {
+        justify-content: flex-start;
+        margin-top: 14px;
+    }
+
+    .wol-root .wol-house-assembly__svg { min-width: 680px; }
+    .wol-root .wol-house-outline__svg { min-width: 720px; }
+    .wol-root .wol-horizontal-plan__heading { display: block; }
+    .wol-root .wol-horizontal-plan__layout { grid-template-columns: 1fr; }
+    .wol-root .wol-horizontal-plan__viewport { min-height: 480px; }
+    .wol-root .wol-horizontal-plan__canvas { min-width: 820px; }
+    .wol-root .wol-horizontal-plan__map,
+    .wol-root .wol-horizontal-plan__map-canvas { min-height: 420px; }
+    .wol-root .wol-house-preview__map,
+    .wol-root .wol-house-preview__map-canvas { min-height: 420px; }
+}

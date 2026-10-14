@@ -3,8 +3,7 @@
 @section('content')
 
     <div class="l-container-fix-r"> 
-        <nav class="b-breadcrumbs"><a class="b-breadcrumbs__item" href="/">Главная</a><span class="b-breadcrumbs__item b-breadcrumbs__item_current">Экскурсия</span>
-        </nav><span class="b-title-big-2 b-title-big-2_content text-dark-gray"><span class="text-dust">Экскурсия</span> в <br />Зеленую гавань</span>
+        {{ Breadcrumbs::render('harbor-excursion') }}<span class="b-title-big-2 b-title-big-2_content text-dark-gray"><span class="text-dust">Экскурсия</span> в <br />Зеленую гавань</span>
       </div>
       <section class="b-s-presintation cut-line-top mb-120 b-art-c">
         <div class="b-btn-circle b-btn-circle_md b-btn-circle_white b-s-presintation__btn-circle">

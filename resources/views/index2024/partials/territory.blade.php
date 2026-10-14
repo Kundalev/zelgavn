@@ -15,7 +15,19 @@
 					@endif
 				</span>
 				<div class="b-s-comfortable-territory__text">
-					{!! optional($entity->custom_attributes)->life_content !!}
+					@php
+						$amenities = \App\Services\TerritoryAmenitiesPresenter::itemsFor($entity->slug ?? null, optional($entity->custom_attributes)->life_content);
+					@endphp
+					@if($amenities)
+						@include('index2024.partials.territory-amenities', ['amenities' => $amenities])
+					@else
+						@if(strpos(optional($entity->custom_attributes)->life_content, 'data-territory-amenities') !== false)
+							@push('styles')
+								<link rel="stylesheet" href="/assets/index2024/css/territory-amenities.css?v={{ filemtime(public_path('assets/index2024/css/territory-amenities.css')) }}">
+							@endpush
+						@endif
+						{!! optional($entity->custom_attributes)->life_content !!}
+					@endif
 				</div>
 				<div class="b-s-comfortable-territory__btn-row">
 					<a class="b-btn b-btn_brand b-btn_lg im-popup-link snow-bg snow-top-first" data-href="/popups/callback" data-form_name="Экскурсия со страницы дома">Записаться на экскурсию</a>

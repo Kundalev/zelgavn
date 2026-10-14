@@ -12,6 +12,12 @@ class CreditCalculatorController extends Controller
 	public function index()
 	{
 		$credits = Credit::with('bank')->orderBy('order', 'asc')->get();
-		return view('index2024.credit-calculator.index', compact('credits'));
+
+		return $this->view(
+			'index2024.credit-calculator.index',
+			compact('credits'),
+			[],
+			true
+		);
 	}
 }

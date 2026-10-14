@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Компас, север направлен вверх</title>
+  <circle cx="60" cy="60" r="55" fill="#fff" stroke="#6b7b52" stroke-width="4"/>
+  <circle cx="60" cy="60" r="42" fill="#f5f6f2" stroke="#d7dccf" stroke-width="2"/>
+  <path d="M60 17 L72 62 L60 55 L48 62 Z" fill="#526b43"/>
+  <path d="M60 103 L48 58 L60 65 L72 58 Z" fill="#c7cabe"/>
+  <circle cx="60" cy="60" r="5" fill="#fff" stroke="#526b43" stroke-width="3"/>
+  <text x="60" y="14" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#37472e">N</text>
+</svg>

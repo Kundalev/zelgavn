@@ -1,3 +1,180 @@
-.b-faq-list .b-faq [data-accordion="content"]{
-	display: block;!important;
+/*
+ * Стили ТОЛЬКО для холста конструктора.
+ *
+ * Файл подключается единственным местом — списком canvas.styles
+ * в resources/views/admin/partials/components/grape_composite.blade.php.
+ * На публичный сайт он не попадает, поэтому здесь можно менять вид блоков
+ * так, как удобно для сборки, не трогая то, что видит посетитель.
+ */
+
+/* Аккордеон «Вопрос-ответ» держим раскрытым, иначе текст ответа не отредактировать.
+   Раньше здесь было «display: block;!important;» — точка с запятой перед !important
+   делала правило обычным. Смысл не изменился, запись исправлена. */
+.b-faq-list .b-faq [data-accordion="content"] {
+	display: block !important;
+}
+
+/*
+ * Запас сверху.
+ *
+ * Панель кнопок выделенного элемента (вверх / перенести / копия / удалить)
+ * рисуется НАД ним. У самого верхнего блока она уходила за край холста,
+ * и выглядело это так, будто у блока кнопок нет вовсе.
+ *
+ * Отступ обязан быть у #wrapper, а НЕ у body. На body он создаёт полосу,
+ * которая не принадлежит ни одному компоненту: подсказка о вставке там
+ * рисуется, а бросок не срабатывает — блок просто не добавляется.
+ * Проверено: с отступом на body слайдер к самому верху не бросался.
+ *
+ * По той же причине #wrapper растянут на всю высоту холста и имеет запас
+ * снизу: иначе пустое место под последним блоком принадлежит body,
+ * и блок туда не бросить — зелёная полоса не встаёт ниже текста.
+ */
+#wrapper {
+	padding-top: 46px !important;
+	padding-bottom: 60px !important;
+	/* высоту #wrapper библиотека уже задаёт сама (min-height: 100%),
+	   поэтому нам остаётся только убрать отступы из этой высоты */
+	box-sizing: border-box !important;
+}
+
+/*
+ * Слайдер: в холсте не работает карусельный скрипт сайта, поэтому все пять
+ * слайдов раскладывались стопкой и блок занимал 2920 px — почти три экрана,
+ * из-за чего мимо него было тяжело протащить другой блок.
+ *
+ * Показываем слайды лентой в одну строку. Ширину делят поровну, внутренней
+ * прокрутки нет намеренно: вложенная прокручиваемая область мешала бы
+ * перетаскиванию блоков.
+ *
+ * Замерено: 2920 px -> 120 px.
+ */
+.b-s-presintation__slider {
+	display: flex !important;
+	gap: 6px !important;
+}
+
+.b-s-presintation__slider > div {
+	flex: 1 1 0 !important;
+	min-width: 0 !important;
+}
+
+.b-s-presintation__img {
+	height: 120px !important;
+	width: 100% !important;
+	object-fit: cover !important;
+}
+
+/*
+ * Пустой слайд.
+ *
+ * Если удалить не слайд целиком, а картинку внутри него, остаётся
+ * «<div><div class="b-s-presintation__img-wrap"></div></div>» — на сайте
+ * карусель считает это слайдом и листает пустой кадр. В редакторе такой
+ * слайд выглядел просто как пустое место, и заметить его было нечем.
+ */
+[data-empty-slide="1"] {
+	display: block !important;
+	min-height: 120px !important;
+	border: 2px dashed #c0392b !important;
+	background: rgba(192, 57, 43, .07) !important;
+	position: relative !important;
+}
+
+[data-empty-slide="1"]::after {
+	content: "Пустой слайд. Удалите слайд целиком, а не картинку внутри";
+	position: absolute;
+	left: 6px;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	font: 500 11px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: #c0392b;
+	text-align: center;
+	white-space: normal;
+}
+
+/*
+ * Счётчик слайдов «1 / 5» на сайте заполняет скрипт карусели.
+ * В холсте он всегда пуст и показывается маленькой серой коробочкой
+ * с подписью «Box» — сбивает с толку и мешает попасть в нужный элемент.
+ */
+.b-quantity {
+	display: none !important;
+}
+
+/*
+ * Блок «Ссылка»: на сайте под фоновую картинку отведено 292 px сверху.
+ * В холсте это экран пустоты над единственной строкой текста.
+ */
+.b-s-tour-more {
+	padding-top: 72px !important;
+	padding-bottom: 40px !important;
+}
+
+/*
+ * Остальные картинки тоже уменьшаем, чтобы блок целиком помещался на экран.
+ * Здесь важно писать height, а не max-height: файл сайта
+ * /assets/index2024/css/debug.css задаёт для этих изображений
+ * «max-height: none !important» и перебивает его.
+ *
+ * Замерено: галерея 1350 px -> 432 px.
+ */
+.b-gallery__img {
+	height: 110px !important;
+	object-fit: cover !important;
+}
+
+.b-s-viewport__img,
+.b-faq-grid__img {
+	height: 150px !important;
+	object-fit: cover !important;
+}
+
+/*
+ * Подсказка курсором: над текстом, который правится двойным щелчком,
+ * курсор становится текстовым. Метку data-editable-hint расставляет
+ * скрипт конструктора по элементам холста; в сохраняемый HTML она
+ * не попадает, потому что сохраняется модель, а не разметка холста.
+ */
+[data-editable-hint="1"] {
+	cursor: text !important;
+}
+
+/*
+ * Картинки-заглушки.
+ *
+ * В блоках они ведут на placehold.co — чужой сервис. Заглушка выглядит
+ * как обычная серая картинка, и её легко не заметить: статья уходит
+ * на сайт с картинкой с чужого домена. Помечаем прямо в холсте;
+ * метки data-placeholder-* расставляет скрипт конструктора по элементам
+ * холста и в сохраняемый HTML они не попадают.
+ */
+[data-placeholder-image="1"] {
+	outline: 2px dashed #c0392b !important;
+	outline-offset: -2px;
+	opacity: .75;
+}
+
+[data-placeholder-hint="1"] {
+	position: relative !important;
+}
+
+/*
+ * Подпись цепляем к ВЕРХНЕМУ краю обёртки, а не к нижнему: обёртка бывает
+ * выше самой картинки (в блоке «Вопрос-ответ с фото» так и есть),
+ * и подпись у нижнего края отрывалась от заглушки и висела под ней.
+ */
+[data-placeholder-hint="1"]::after {
+	content: "Замените картинку";
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 2;
+	padding: 2px 6px;
+	background: #c0392b;
+	color: #fff;
+	font: 11px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+	letter-spacing: normal;
+	pointer-events: none;
 }

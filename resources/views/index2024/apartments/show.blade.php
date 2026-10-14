@@ -1,5 +1,14 @@
 @extends('index2024.layouts.layout', ['body_class' => 'p-housing-types p-apartment-'.$apartment->id])
 
+@if(!empty($windowOrientationView))
+  @push('styles')
+    <link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/window-orientation-public-view.css') }}">
+  @endpush
+  @push('scripts')
+    <script defer src="{{ timed_asset('/assets/index2024/js/window-orientation-public-view.js') }}"></script>
+  @endpush
+@endif
+
 @section('content')
 	<div class="l-container-fix-r">
 
@@ -12,6 +21,10 @@
               <a class="b-tab-button js-act" data-tab-link="unfurnished">Без мебели</a>
               <span class="b-dots"></span>
               <a class="b-tab-button" data-tab-link="with_furniture">С мебелью</a>
+              @if(!empty($windowOrientationView))
+                <span class="b-dots"></span>
+                <a class="b-tab-button" data-tab-link="window_view">Вид из окон</a>
+              @endif
               @if($apartment->cellarImage)
                 <span class="b-dots"></span>
                 <a class="b-tab-button" data-tab-link="bonus_floor">Бонус этаж</a>
@@ -39,6 +52,15 @@
                     </a>
                 </div>
             </div>
+            @if(!empty($windowOrientationView))
+            <div class="b-tab-content" data-tab-content="window_view">
+                <section class="b-window-view" data-window-orientation-public-view>
+                    <div class="b-window-view__map" data-window-orientation-map role="region" aria-label="Вид из окон {{ $apartment->title }}"></div>
+                    <div class="b-window-view__status" data-window-orientation-status>Загружаем карту…</div>
+                    <script type="application/json" data-window-orientation-payload>{!! json_encode($windowOrientationView, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
+                </section>
+            </div>
+            @endif
             @if($apartment->cellarImage)
             <div class="b-tab-content" data-tab-content="bonus_floor">
                 <div class="b-product-layout"><img class="b-product-layout__img" src="{{ optional($apartment->cellarImage)->getUrl('') }}" alt="" role="presentation">
@@ -61,7 +83,7 @@
             <table class="b-product-table">
                 <tbody>
                     <tr>
-                        <td> <span class="b-title-table">{{ $apartment->title }}</span></td>
+                        <td> <h1 class="b-title-table" style="color: #504d4f;">{{ $apartment->title }}</h1></td>
                         @if($apartment->statusData())
                         <td><span class="b-label-title b-label-title_dark-gray b-label-title_md b-product__table">{{ $apartment->statusData()->title }}</span></td>
                         @endif
@@ -140,6 +162,16 @@
                             <span class="b-title-4 text-dark-gray">{{ optional($apartment->custom_attributes)->pantry }} м²</span>
                         </td>
                     </tr>
+                    @if($apartment->windowView)
+                    <tr>
+                        <td>
+                            <span>Вид из окон</span>
+                        </td>
+                        <td>
+                            <span class="b-title-4 text-dark-gray">{{ $apartment->windowView->display_name }}</span>
+                        </td>
+                    </tr>
+                    @endif
                     @endif @if($apartment->apartmentDecorations->isNotEmpty())
                     <tr>
                         <td>
@@ -606,7 +638,7 @@
             <div class="l-container-fix">
               <div class="b-s-presintation__hightlight-wrap">
                 <span class="b-s-presintation__title">Отделка <br class="b-new-line_mobile"> {{ $apartment->apartmentDecorations->first()->title }}</span>
-                <a class="b-s-presintation__link" href="{{ route('index.finishings.show', ['slug' => Str::slug('otdelka-' . $apartment->apartmentDecorations->first()->parent->title)]) }}"><span>Подробнее </span>
+                <a class="b-s-presintation__link" href="{{ route('index.finishings.show', ['slug' =>'otdelka-' .  Str::slug($apartment->apartmentDecorations->first()->parent->title)]) }}"><span>Подробнее </span>
                 <img src="/assets/index2024/img/arr-r.svg"></a>
               </div>
             </div>
@@ -639,7 +671,7 @@
             <div class="l-container-fix">
               <div class="b-s-presintation__hightlight-wrap">
                 <span class="b-s-presintation__title">Отделка <br class="b-new-line_mobile"> {{ $apartment->apartmentDecorations->first()->title }}</span>
-                <a class="b-s-presintation__link" href="{{ route('index.finishings.show', ['slug' => Str::slug('otdelka-'. $apartment->apartmentDecorations->first()->title)]) }}"><span>Подробнее </span>
+                <a class="b-s-presintation__link" href="{{ route('index.finishings.show', ['slug' =>'otdelka-' . Str::slug($apartment->apartmentDecorations->first()->title)]) }}"><span>Подробнее </span>
                 <img src="/assets/index2024/img/arr-r.svg"></a>
               </div>
             </div>
@@ -657,19 +689,26 @@
             @foreach($apartment->apartmentExtras as $extra)
             <article class="b-card-offer b-card-offer_second">
               <div class="b-card-offer__bg" style="background-image: url({{ optional($extra->mainImage)->getUrl('card') }});">
-              </div><span class="b-card-offer__status">не входит в стоимость квартиры</span><a class="b-card-offer__layout-link" href="#"></a>
+              </div><span class="b-card-offer__status">не входит в стоимость квартиры</span><a class="b-card-offer__layout-link" @if($extra->id === 3) href="/realty-type/parkings-lots" @endif></a>
               <div class="b-card-offer__content">
                 <div class="b-card-offer__bottom"><span class="b-title-2 b-card-offer__title b-card-offer__title b-card-offer__title_lg">{{ $extra->title }}</span>
                   <div class="b-card-offer__text">
                     @if($extra->short_content)
-											<p>{{ $extra->short_content }}</p>
-										@endif
+						<p>{{ $extra->short_content }}</p>
+					@endif
                     <span class="b-card-offer__label">
                     <svg class="icon icon-warning ">
                       <use xlink:href="img/sprite.svg#warning"></use>
                     </svg>
                     <span>Обязательная покупка при приобретении квартиры</span>
-                  </span>
+                    @if($extra->id === 3)
+                        <div class="b-conditions-card__btn">
+                            <img class="btn-icon loaded tns-complete"
+                                src="{{ asset('assets/index2024/img/arr-r-dust.svg') }}"
+                                style="filter: brightness(0) invert(1);">
+                        </div>
+                    @endif
+                    </span>
                   </div>
                 </div>
               </div>

@@ -22,6 +22,6 @@ class HarborExcursionController extends Controller
         
         $article = $pageComponents->getComponents(PageComponents::SLUG_HARBOR_EXCURSION_TEXT);
 
-        return $this->view('index2024.pages.harbor_excursion', compact('slides', 'cards', 'offers', 'icons', 'article', 'singlePhotoSliders'));
+        return $this->view('index2024.pages.harbor_excursion', compact('slides', 'cards', 'offers', 'icons', 'article', 'singlePhotoSliders'), [], true);
     }
 }
