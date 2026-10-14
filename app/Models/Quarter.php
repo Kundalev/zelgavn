@@ -7,6 +7,7 @@ use App\Models\Image\Image;
 use App\Models\Image\ImageableTrait;
 use App\Models\CustomAttributes\CustomAttributableInterface;
 use App\Models\CustomAttributes\CustomAttributableTrait;
+use Illuminate\Support\Facades\DB;
 
 class Quarter extends SeoTagSable implements CustomAttributableInterface
 {
@@ -29,6 +30,76 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
         return $this->belongsToMany(HousType::class);
     }
 
+    public static function mapSummaries($quarterIds)
+    {
+        $quarterIds = collect($quarterIds)->unique()->values();
+
+        $summaries = $quarterIds->mapWithKeys(function ($id) {
+            return [$id => [
+                'min_price' => null,
+                'houses_count' => 0,
+                'parkings_count' => 0,
+            ]];
+        })->all();
+
+        if (empty($summaries)) return collect();
+
+        $apartments = static::mapSummariesBaseQuery($quarterIds)
+            ->whereNotIn('hous_types.id', static::mapSummariesParkingHouseIds())
+            ->whereNotIn('apartments.status', [2, 4])
+            ->where('apartments.price', '>', 0)
+            ->groupBy('hous_type_quarter.quarter_id')
+            ->select([
+                'hous_type_quarter.quarter_id as quarter_id',
+                DB::raw('MIN(apartments.price) as min_price'),
+                DB::raw('COUNT(DISTINCT hous_types.id) as houses_count'),
+            ])
+            ->get();
+
+        foreach ($apartments as $row) {
+            if (!isset($summaries[$row->quarter_id])) continue;
+            $summaries[$row->quarter_id]['min_price'] = $row->min_price !== null ? (float) $row->min_price : null;
+            $summaries[$row->quarter_id]['houses_count'] = (int) $row->houses_count;
+        }
+
+        $parkings = static::mapSummariesBaseQuery($quarterIds)
+            ->join('hous_type_realty_type', 'hous_type_realty_type.hous_type_id', '=', 'hous_types.id')
+            ->where('hous_type_realty_type.realty_type_id', 16)
+            ->whereNotIn('apartments.status', [2, 4])
+            ->groupBy('hous_type_quarter.quarter_id')
+            ->select([
+                'hous_type_quarter.quarter_id as quarter_id',
+                DB::raw('COUNT(DISTINCT hous_types.id) as parkings_count'),
+            ])
+            ->get();
+
+        foreach ($parkings as $row) {
+            if (!isset($summaries[$row->quarter_id])) continue;
+            $summaries[$row->quarter_id]['parkings_count'] = (int) $row->parkings_count;
+        }
+
+        return collect($summaries);
+    }
+
+    private static function mapSummariesBaseQuery($quarterIds)
+    {
+        return Apartment::query()
+            ->from('apartments')
+            ->join('floors', 'floors.id', '=', 'apartments.floor_id')
+            ->join('hous_types', 'hous_types.id', '=', 'floors.hous_type_id')
+            ->join('hous_type_quarter', 'hous_type_quarter.hous_type_id', '=', 'hous_types.id')
+            ->whereIn('hous_type_quarter.quarter_id', $quarterIds)
+            ->where('apartments.is_disabled', 0)
+            ->where('hous_types.is_disabled', false);
+    }
+
+    private static function mapSummariesParkingHouseIds()
+    {
+        return DB::table('hous_type_realty_type')
+            ->where('realty_type_id', 16)
+            ->select('hous_type_id');
+    }
+
     public function image()
     {
         return $this->morphOne(Image::class, 'imageable')->where('type', 'desc');
@@ -37,6 +108,11 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
     public function images()
     {
         return $this->morphMany(Image::class, 'imageable');
+    }
+
+    public function mapImage()
+    {
+        return $this->morphOne(Image::class, 'imageable')->where('type', 'map');
     }
 
     public function imagesConfig()
@@ -61,6 +137,15 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
                     'width' => 200,
                     'height' => 150,
                     'quality' => 80,
+                    'resizing_type' => 'fill',
+                    'gravity' => 'sm',
+                ],
+            ],
+            'map' => [
+                'preview' => [
+                    'width' => 140,
+                    'height' => 205,
+                    'quality' => 90,
                     'resizing_type' => 'fill',
                     'gravity' => 'sm',
                 ],

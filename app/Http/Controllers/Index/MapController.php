@@ -18,7 +18,8 @@ class MapController extends Controller
     public function index(PageComponents $pageComponents){
         $article = $pageComponents->getComponents(PageComponents::SLUG_MAP);
 
-        $quarters = Quarter::active()->whereNotNull('polygon_json')->get();
+        $quarters = Quarter::active()->whereNotNull('polygon_json')->with('mapImage')->get();
+        $quartersSummaries = Quarter::mapSummaries($quarters->pluck('id'));
         $quartersData = [];
         if($quarters->isNotEmpty()){
             foreach ($quarters as $key => $quarter) {
@@ -30,7 +31,9 @@ class MapController extends Controller
                     'properties' => [
                         'id' => $quarter->id,
                         'name' => $quarter->title,
-                        'caption' => $quarter->type_title
+                        'caption' => $quarter->type_title,
+                        'summary' => $quartersSummaries[$quarter->id] ?? null,
+                        'image_url' => optional($quarter->mapImage)->getUrl('preview', $quarter),
                     ],
                     'geometry' => [
                         'type' => 'Polygon',

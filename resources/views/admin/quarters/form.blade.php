@@ -26,6 +26,11 @@
 					{{ Form::adminSelectMultiple('houseTypes[]', $houseTypes, $model->houseTypes, null, 'Дома которые относятся к этому кварталу') }}
 				</div>
 			</div>
+			<div class="row mb-5">
+				<div class="col-12">
+					{{ Form::adminImages('images', collect([$quarter->mapImage])->filter(), false, 'map', null, 'Изображение квартала для карты') }}
+				</div>
+			</div>
 			<input type="hidden" class="js-polygon-json-input" name="polygon_json" value="{{ $model->polygon_json }}">
             @endslot
 			@slot('tab1')
