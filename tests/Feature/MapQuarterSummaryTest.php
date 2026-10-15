@@ -121,8 +121,132 @@ class MapQuarterSummaryTest extends TestCase
         $summary = Quarter::mapSummaries([$quarter->id])->get($quarter->id);
 
         $this->assertSame($expected['min_price'], $summary['min_price']);
+        $this->assertSame($expected['price_label'], $summary['price_label']);
         $this->assertSame($expected['houses_count'], $summary['houses_count']);
         $this->assertSame($expected['parkings_count'], $summary['parkings_count']);
+    }
+
+    public function test_quarter_with_only_apartment_less_houses_gets_individual_project_label(): void
+    {
+        $quarter = $this->quarterWithOnlyApartmentLessHouses();
+        if (!$quarter) {
+            $this->markTestSkipped('Нет квартала, состоящего только из домов без квартир.');
+        }
+
+        $summary = Quarter::mapSummaries([$quarter->id])->get($quarter->id);
+
+        $this->assertGreaterThan(0, $summary['houses_count']);
+        $this->assertNull($summary['min_price']);
+        $this->assertSame('Индивидуальный проект', $summary['price_label']);
+        $this->assertSame(
+            $summary['houses_count'],
+            $this->noApartmentsHousesCount($quarter->id)
+        );
+    }
+
+    public function test_numeric_price_wins_over_individual_project_label(): void
+    {
+        $quarterId = null;
+
+        foreach ($this->noApartmentsHousesQuery()->pluck('quarter_id') as $candidate) {
+            if ($this->apartmentsBaseQuery()
+                ->where('hous_type_quarter.quarter_id', $candidate)
+                ->whereNotIn('hous_types.id', $this->parkingHouseIds())
+                ->whereNotIn('apartments.status', [2, 4])
+                ->where('apartments.price', '>', 0)
+                ->exists()) {
+                $quarterId = $candidate;
+                break;
+            }
+        }
+
+        if ($quarterId === null) {
+            $this->markTestSkipped('Нет квартала одновременно с квартирами и домами без квартир.');
+        }
+
+        $summary = Quarter::mapSummaries([$quarterId])->get($quarterId);
+
+        $this->assertIsFloat($summary['min_price']);
+        $this->assertGreaterThan(0, $summary['min_price']);
+        $this->assertNull($summary['price_label']);
+    }
+
+    public function test_zero_priced_apartments_do_not_trigger_individual_project_label(): void
+    {
+        $quarter = $this->quarterWithSellingApartments();
+
+        $summary = Quarter::mapSummaries([$quarter->id])->get($quarter->id);
+
+        if ($summary['min_price'] !== null) {
+            $this->markTestSkipped('У всех квартир в продаже указана цена.');
+        }
+
+        $this->assertSame(0, $this->noApartmentsHousesCount($quarter->id));
+        $this->assertNull($summary['price_label']);
+    }
+
+    public function test_parking_houses_are_never_counted_as_houses(): void
+    {
+        $quarterId = DB::table('hous_type_quarter')
+            ->whereIn('hous_type_id', $this->parkingHouseIds())
+            ->value('quarter_id');
+
+        $this->assertNotNull($quarterId, 'В базе нет паркинга, привязанного к кварталу.');
+
+        $expected = $this->expected($quarterId);
+        $summary = Quarter::mapSummaries([$quarterId])->get($quarterId);
+
+        $this->assertSame($expected['houses_count'], $summary['houses_count']);
+        $this->assertSame($expected['parkings_count'], $summary['parkings_count']);
+
+        $this->assertFalse(
+            $this->noApartmentsRealtyTypeIds()->pluck('id')->contains(16),
+            'Паркинги не должны попадать в число домов без квартир.'
+        );
+
+        $linkedHouses = DB::table('hous_type_quarter')
+            ->where('quarter_id', $quarterId)
+            ->distinct()
+            ->count('hous_type_id');
+
+        $this->assertLessThanOrEqual(
+            $linkedHouses,
+            $summary['houses_count'],
+            'Счётчик домов не может превышать число привязанных к кварталу домов.'
+        );
+        $this->assertLessThan(
+            $linkedHouses,
+            $summary['houses_count'] + $summary['parkings_count'],
+            'Паркинги должны учитываться отдельным счётчиком, а не попадать в houses_count.'
+        );
+    }
+
+    private function quarterWithOnlyApartmentLessHouses(): ?Quarter
+    {
+        $noApartments = $this->noApartmentsHousesQuery()->pluck('quarter_id');
+
+        foreach ($noApartments as $quarterId) {
+            if ($this->apartmentsBaseQuery()
+                ->where('hous_type_quarter.quarter_id', $quarterId)
+                ->whereNotIn('hous_types.id', $this->parkingHouseIds())
+                ->exists()) {
+                continue;
+            }
+
+            return Quarter::find($quarterId);
+        }
+
+        return null;
+    }
+
+    private function noApartmentsHousesCount(int $quarterId): int
+    {
+        $row = $this->noApartmentsHousesQuery()
+            ->where('hous_type_quarter.quarter_id', $quarterId)
+            ->get()
+            ->first();
+
+        return $row ? (int) $row->houses_count : 0;
     }
 
     public function test_summary_is_keyed_by_every_requested_quarter(): void
@@ -137,7 +261,7 @@ class MapQuarterSummaryTest extends TestCase
             $summary = $summaries->get($quarter->id);
             $this->assertIsArray($summary);
             $this->assertSame(
-                ['min_price', 'houses_count', 'parkings_count'],
+                ['min_price', 'price_label', 'houses_count', 'parkings_count'],
                 array_keys($summary)
             );
 
@@ -161,7 +285,7 @@ class MapQuarterSummaryTest extends TestCase
         $summary = Quarter::mapSummaries([$quarterId])->get($quarterId);
 
         $this->assertSame(
-            ['min_price' => null, 'houses_count' => 0, 'parkings_count' => 0],
+            ['min_price' => null, 'price_label' => null, 'houses_count' => 0, 'parkings_count' => 0],
             $summary
         );
     }
@@ -274,12 +398,45 @@ class MapQuarterSummaryTest extends TestCase
             ->get();
 
         $row = $rows->first();
+        $noApartmentsHouses = $this->noApartmentsHousesQuery()
+            ->where('hous_type_quarter.quarter_id', $quarterId)
+            ->get()
+            ->first();
+
+        $noApartmentsCount = $noApartmentsHouses ? (int) $noApartmentsHouses->houses_count : 0;
+        $minPrice = $row ? (float) $row->min_price : null;
 
         return [
-            'min_price' => $row ? (float) $row->min_price : null,
-            'houses_count' => $row ? (int) $row->houses_count : 0,
+            'min_price' => $minPrice,
+            'price_label' => $minPrice === null && $noApartmentsCount > 0
+                ? 'Индивидуальный проект'
+                : null,
+            'houses_count' => ($row ? (int) $row->houses_count : 0) + $noApartmentsCount,
             'parkings_count' => $parkings->isEmpty() ? 0 : (int) $parkings->first()->parkings_count,
         ];
+    }
+
+    private function noApartmentsHousesQuery()
+    {
+        return DB::table('hous_types')
+            ->join('hous_type_quarter', 'hous_type_quarter.hous_type_id', '=', 'hous_types.id')
+            ->join('hous_type_realty_type', 'hous_type_realty_type.hous_type_id', '=', 'hous_types.id')
+            ->whereIn('hous_type_realty_type.realty_type_id', $this->noApartmentsRealtyTypeIds())
+            ->where('hous_types.is_disabled', false)
+            ->where('hous_types.hide_for_users', false)
+            ->groupBy('hous_type_quarter.quarter_id')
+            ->select([
+                'hous_type_quarter.quarter_id as quarter_id',
+                DB::raw('COUNT(DISTINCT hous_types.id) as houses_count'),
+            ]);
+    }
+
+    private function noApartmentsRealtyTypeIds()
+    {
+        return DB::table('realty_types')
+            ->where('no_apartments', 1)
+            ->where('id', '!=', 16)
+            ->select('id');
     }
 
     private function sellingBaseQuery()

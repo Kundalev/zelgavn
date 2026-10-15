@@ -30,6 +30,9 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
         return $this->belongsToMany(HousType::class);
     }
 
+    private const PARKING_REALTY_TYPE_ID = 16;
+    private const INDIVIDUAL_PROJECT_PRICE_LABEL = 'Индивидуальный проект';
+
     public static function mapSummaries($quarterIds)
     {
         $quarterIds = collect($quarterIds)->unique()->values();
@@ -37,6 +40,7 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
         $summaries = $quarterIds->mapWithKeys(function ($id) {
             return [$id => [
                 'min_price' => null,
+                'price_label' => null,
                 'houses_count' => 0,
                 'parkings_count' => 0,
             ]];
@@ -64,7 +68,7 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
 
         $parkings = static::mapSummariesBaseQuery($quarterIds)
             ->join('hous_type_realty_type', 'hous_type_realty_type.hous_type_id', '=', 'hous_types.id')
-            ->where('hous_type_realty_type.realty_type_id', 16)
+            ->where('hous_type_realty_type.realty_type_id', self::PARKING_REALTY_TYPE_ID)
             ->whereNotIn('apartments.status', [2, 4])
             ->groupBy('hous_type_quarter.quarter_id')
             ->select([
@@ -76,6 +80,18 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
         foreach ($parkings as $row) {
             if (!isset($summaries[$row->quarter_id])) continue;
             $summaries[$row->quarter_id]['parkings_count'] = (int) $row->parkings_count;
+        }
+
+        $noApartmentsHouses = static::mapSummariesNoApartmentsQuery($quarterIds)->get();
+
+        foreach ($noApartmentsHouses as $row) {
+            if (!isset($summaries[$row->quarter_id])) continue;
+            $count = (int) $row->houses_count;
+            $summaries[$row->quarter_id]['houses_count'] += $count;
+
+            if ($summaries[$row->quarter_id]['min_price'] === null && $count > 0) {
+                $summaries[$row->quarter_id]['price_label'] = self::INDIVIDUAL_PROJECT_PRICE_LABEL;
+            }
         }
 
         return collect($summaries);
@@ -93,10 +109,34 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
             ->where('hous_types.is_disabled', false);
     }
 
+    private static function mapSummariesNoApartmentsQuery($quarterIds)
+    {
+        return DB::table('hous_types')
+            ->join('hous_type_quarter', 'hous_type_quarter.hous_type_id', '=', 'hous_types.id')
+            ->join('hous_type_realty_type', 'hous_type_realty_type.hous_type_id', '=', 'hous_types.id')
+            ->whereIn('hous_type_quarter.quarter_id', $quarterIds)
+            ->whereIn('hous_type_realty_type.realty_type_id', static::mapSummariesNoApartmentsRealtyTypeIds())
+            ->where('hous_types.is_disabled', false)
+            ->where('hous_types.hide_for_users', false)
+            ->groupBy('hous_type_quarter.quarter_id')
+            ->select([
+                'hous_type_quarter.quarter_id as quarter_id',
+                DB::raw('COUNT(DISTINCT hous_types.id) as houses_count'),
+            ]);
+    }
+
+    private static function mapSummariesNoApartmentsRealtyTypeIds()
+    {
+        return DB::table('realty_types')
+            ->where('no_apartments', 1)
+            ->where('id', '!=', self::PARKING_REALTY_TYPE_ID)
+            ->select('id');
+    }
+
     private static function mapSummariesParkingHouseIds()
     {
         return DB::table('hous_type_realty_type')
-            ->where('realty_type_id', 16)
+            ->where('realty_type_id', self::PARKING_REALTY_TYPE_ID)
             ->select('hous_type_id');
     }
 
