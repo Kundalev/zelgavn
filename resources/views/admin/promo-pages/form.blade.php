@@ -21,67 +21,33 @@
                 </div>
                 
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-12">
                         <div class="form-group">
-                            <label>2-комнатная квартира</label>
-                            <select name="apartment_2_room" class="form-control">
-                                <option value="">-- Выберите квартиру --</option>
-                                @foreach($apartments2Room as $apartment)
-                                    <option value="{{ $apartment['id'] }}" 
-                                        {{ $selected2Room == $apartment['id'] ? 'selected' : '' }}>
-                                        {{ $apartment['title'] }}
-                                    </option>
-                                @endforeach
-                            </select>
+                            <label for="hero_title">Заголовок на странице подборки</label>
+                            <textarea id="hero_title" name="hero_title" class="form-control" rows="2" maxlength="1000" required>{{ old('hero_title', $model->hero_title) }}</textarea>
+                            <small class="form-text text-muted">Первая строка — белая, строки после переноса — бежевые. HTML не нужен.</small>
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12">
                         <div class="form-group">
-                            <label>3-комнатная квартира</label>
-                            <select name="apartment_3_room" class="form-control">
-                                <option value="">-- Выберите квартиру --</option>
-                                @foreach($apartments3Room as $apartment)
-                                    <option value="{{ $apartment['id'] }}" 
-                                        {{ $selected3Room == $apartment['id'] ? 'selected' : '' }}>
-                                        {{ $apartment['title'] }}
-                                    </option>
-                                @endforeach
-                            </select>
+                            <label for="hero_subtitle">Подзаголовок на странице подборки</label>
+                            <textarea id="hero_subtitle" name="hero_subtitle" class="form-control" rows="3" maxlength="3000" required>{{ old('hero_subtitle', $model->hero_subtitle) }}</textarea>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            <label>4-комнатная квартира</label>
-                            <select name="apartment_4_room" class="form-control">
-                                <option value="">-- Выберите квартиру --</option>
-                                @foreach($apartments4Room as $apartment)
-                                    <option value="{{ $apartment['id'] }}" 
-                                        {{ $selected4Room == $apartment['id'] ? 'selected' : '' }}>
-                                        {{ $apartment['title'] }}
-                                    </option>
-                                @endforeach
-                            </select>
+                    @foreach($selectionSlots as $index => $slot)
+                        @php($selectedKey = old('selections.'.$index, $slot['key']))
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="promo_selection_{{ $index }}">Объект {{ $index + 1 }}</label>
+                                @include('admin.promo-pages.object_select')
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            <label>Таунхаус</label>
-                            <select name="apartment_townhouse" class="form-control">
-                                <option value="">-- Выберите квартиру --</option>
-                                @foreach($apartmentsTownhouse as $apartment)
-                                    <option value="{{ $apartment['id'] }}" 
-                                        {{ $selectedTownhouse == $apartment['id'] ? 'selected' : '' }}>
-                                        {{ $apartment['title'] }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
-                
+
                 <div class="row">
                     <div class="col-12">
                         {{ Form::adminBoolean('is_active', $model->is_active, null, 'Активна') }}
@@ -92,29 +58,13 @@
             {{-- ТАБ 1: Описания --}}
             @slot('tab1')
                 <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            {{ Form::adminWysiwyg('description_2_room', $model->description_2_room, [], 'Описание для 2-комнатной') }}
+                    @foreach($selectionSlots as $index => $slot)
+                        <div class="col-6">
+                            <div class="form-group">
+                                {{ Form::adminWysiwyg('slot_descriptions['.$index.']', old('slot_descriptions.'.$index, $slot['description']), [], 'Описание объекта '.($index + 1)) }}
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            {{ Form::adminWysiwyg('description_3_room', $model->description_3_room, [], 'Описание для 3-комнатной') }}
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="row">
-                    <div class="col-6">
-                        <div class="form-group">
-                            {{ Form::adminWysiwyg('description_4_room', $model->description_4_room, [], 'Описание для 4-комнатной') }}
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="form-group">
-                            {{ Form::adminWysiwyg('description_townhouse', $model->description_townhouse, [], 'Описание для таунхауса') }}
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             @endslot
             

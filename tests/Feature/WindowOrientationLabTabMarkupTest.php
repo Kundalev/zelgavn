@@ -45,7 +45,9 @@ class WindowOrientationLabTabMarkupTest extends TestCase
         $this->assertStringContainsString('function houseOutlineMarkup', $js);
         $this->assertStringContainsString('wol-house-outline__shape', $js);
         $this->assertStringContainsString('Единый контур дома', $js);
-        $this->assertStringContainsString('maxFloorCount', $js);
+        $this->assertStringContainsString('function entranceFloorLevels', $js);
+        $this->assertStringContainsString('нет квартир', $js);
+        $this->assertStringNotContainsString('maxFloorCount', $js);
         $this->assertStringContainsString('floor.preview', $js);
         $this->assertStringContainsString('stepState(root, progress.current, progress.completeThrough)', $js);
         $this->assertStringContainsString('.wol-root', $css);

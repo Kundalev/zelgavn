@@ -297,6 +297,31 @@ class MapQuarterSummaryTest extends TestCase
         )->all();
     }
 
+    public function test_individual_house_count_matches_separate_map_markers_not_project_cards(): void
+    {
+        $quarter = $this->quarterWithOnlyApartmentLessHouses();
+        if (!$quarter) $this->markTestSkipped('Нет квартала только с домами без квартир.');
+        $projectIds = $quarter->houseTypes()->pluck('hous_types.id');
+        $pointCounts = \App\Models\MapPoint::where('objectable_type', \App\Models\HousType::class)
+            ->whereIn('objectable_id', $projectIds)->get()->groupBy('objectable_id')->map->count();
+        if (($pointCounts->max() ?? 0) < 2) {
+            $this->markTestSkipped('Нет типового проекта с несколькими отдельными точками домов.');
+        }
+        $this->assertGreaterThan(1, $pointCounts->max());
+        $data = app(\App\Http\Controllers\Index\MapController::class)
+            ->index(app(\App\Services\PageComponents::class))->getData();
+        $markers = collect(json_decode($data['mapPointsDataJson'], true))
+            ->filter(fn ($point) => (int) $point['quarter_id'] === (int) $quarter->id
+                && ($point['type']['type'] ?? null) === 'Realty'
+                && (int) ($point['type']['type_id'] ?? 0) !== 16);
+        $this->assertGreaterThan(0, $markers->count());
+        $this->assertSame(
+            $markers->count(),
+            Quarter::mapSummaries([$quarter->id])->get($quarter->id)['houses_count'],
+            'Каждая отдельная точка дома учитывается даже при общем типовом проекте.'
+        );
+    }
+
     public function test_summary_of_empty_selection_is_empty(): void
     {
         $this->assertTrue(Quarter::mapSummaries([])->isEmpty());
@@ -420,6 +445,10 @@ class MapQuarterSummaryTest extends TestCase
     {
         return DB::table('hous_types')
             ->join('hous_type_quarter', 'hous_type_quarter.hous_type_id', '=', 'hous_types.id')
+            ->join('map_points', function ($join) {
+                $join->on('map_points.objectable_id', '=', 'hous_types.id')
+                    ->where('map_points.objectable_type', \App\Models\HousType::class);
+            })
             ->join('hous_type_realty_type', 'hous_type_realty_type.hous_type_id', '=', 'hous_types.id')
             ->whereIn('hous_type_realty_type.realty_type_id', $this->noApartmentsRealtyTypeIds())
             ->where('hous_types.is_disabled', false)
@@ -427,7 +456,7 @@ class MapQuarterSummaryTest extends TestCase
             ->groupBy('hous_type_quarter.quarter_id')
             ->select([
                 'hous_type_quarter.quarter_id as quarter_id',
-                DB::raw('COUNT(DISTINCT hous_types.id) as houses_count'),
+                DB::raw('COUNT(DISTINCT map_points.id) as houses_count'),
             ]);
     }
 

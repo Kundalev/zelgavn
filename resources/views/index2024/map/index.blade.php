@@ -39,6 +39,20 @@
             text-decoration: none !important;
         }
 
+        .p-plan .b-genplan-house-marker_custom {
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            min-width: 100%;
+            max-width: none;
+            padding: 0 6px;
+            box-sizing: border-box;
+            overflow: visible;
+            border-radius: 28px;
+            box-shadow: inset 0 0 0 3px #fff;
+        }
+
         .p-plan .b-genplan-house-marker__number {
             font-size: 16px;
             font-weight: 600;

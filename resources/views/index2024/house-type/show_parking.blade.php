@@ -633,14 +633,16 @@
                         class="b-parking-scheme__img"
                         src="{{ $initialParkingFloor->image->getUrl('index')}}"
                         alt=""
-                        role="presentation" />
+                        role="presentation" 
+                        data-get-img-size="parking"/>
                       <svg
                         class="b-s-presintation__svg-parking"
                         width="3000"
                         height="2075"
                         viewBox="0 0 3000 2075"
                         fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
+                        xmlns="http://www.w3.org/2000/svg"
+                        data-svg-resize="parking">
                         @if($initialParkingFloor)
                         @foreach($initialParkingApartments as $apartment)
                           @php($parkingPlaceLabel = str_starts_with((string) $apartment->slug, 'veloboks-') || str_starts_with((string) $apartment->title, 'Велобокс') ? 'Веломесто' : 'Машиноместо')

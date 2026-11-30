@@ -3,8 +3,6 @@ User-agent: *
 Disallow: /admin/
 Disallow: /exportcrm/
 Disallow: /_dev/
-Disallow: /generate_pdf
-Disallow: /test_pdf
 Disallow: /setting-cookie
 Disallow: /forms/
 Disallow: /popups/

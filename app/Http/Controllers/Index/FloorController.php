@@ -12,7 +12,7 @@ class FloorController extends Controller
 {
 	public function show($type_slug, $floor_slug)
 	{
-		$houseType = HousType::where([['slug', $type_slug],['is_disabled',0]])->orWhere([['slug', $type_slug],['id',20]])->firstOrFail();
+		$houseType = HousType::where([['slug', $type_slug],['is_disabled',0]])->orWhere(fn ($q) => $q->where('slug', $type_slug)->where('id', 20))->firstOrFail();
 
 		$floor = Floor::where([['slug', $floor_slug],['hous_type_id', $houseType->id]])->firstOrFail();
 

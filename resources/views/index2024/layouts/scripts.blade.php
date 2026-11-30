@@ -10,7 +10,7 @@
 <script src="{{ timed_asset('/assets/index2024/js/client.min.js') }}"></script>
 <script src="{{ timed_asset('/assets/index2024/js/scripts.js') }}"></script>
 <script src="{{ timed_asset('/assets/index2024/js/cookies.js') }}"></script>
-<script src="//code.jivosite.com/widget/EASoWztJXy" async></script>
+<script type="text/plain" data-cookie-category="functional" src="//code.jivosite.com/widget/EASoWztJXy" async></script>
 
 
 @if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
@@ -34,3 +34,4 @@
 		<rect x="0" y="0" width="1" height="1" fill="url(#blur-gradient)"></rect>
 	</mask>
 </svg>
+@include('index2024.partials.marketing-consent')

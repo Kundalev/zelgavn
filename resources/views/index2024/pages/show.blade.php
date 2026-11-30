@@ -33,6 +33,9 @@
 		</section>
 	@endif
 	
+	@if(in_array($page->slug, ['privacy_policy', 'usloviya-obrabotki'], true))
+		@include('index2024.partials.consent-withdrawal')
+	@endif
 	@include('index2024.partials.text_page_image_slider', ['page' => $page, 'images' => $page->sliderImages])
 	@include('index2024.partials.callback')
 	@include('index2024.partials.construction_progress')

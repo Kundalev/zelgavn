@@ -33,7 +33,6 @@
   </mask>
   </svg>
 
-
     
 <script>
     var quartersData = JSON.parse(@json($quartersDataJson));
@@ -144,28 +143,7 @@
                         interactive: false
                     }).addTo(map);
                     
-                    // ========== 10. ТУЛТИП ==========
-                    var name = (quarter.properties?.name || '').replace(/"/g, '');
-                    var caption = quarter.properties?.caption || 'Квартал';
-                    var center = polygon.getBounds().getCenter();
-                    
-                    var tooltipContent = '<div class="b-tooltip-plan">' +
-                        '<span class="b-tooltip-plan__caption">' + caption + '</span>' +
-                        '<span class="b-title-5 b-tooltip-plan__mod">' + name + '</span>' +
-                        '</div>';
-                    
-                    L.tooltip({
-                        permanent: true,
-                        direction: 'top',
-                        opacity: 1,
-                        offset: [60, -20],
-                        className: 'b-tooltip-plan-container'
-                    })
-                    .setContent(tooltipContent)
-                    .setLatLng(center)
-                    .addTo(map);
-                    
-                    // ========== 11. МАРКЕР ==========
+                    // ========== 10. ПОДГОТОВКА ДАННЫХ ТОЧКИ ==========
                     var pointData = window.pointsData;
                     var pointTitle = window.houseTypeTitle || 'Ситихаус 7.9';
                     var point = null;
@@ -178,6 +156,48 @@
                         }
                     }
                     
+                    // ========== 11. ДИНАМИЧЕСКИЙ OFFSET ТУЛТИПА ==========
+                    var name = (quarter.properties?.name || '').replace(/"/g, '');
+                    var caption = quarter.properties?.caption || 'Квартал';
+                    var center = polygon.getBounds().getCenter();
+                    
+                    var tooltipContent = '<div class="b-tooltip-plan">' +
+                        '<span class="b-tooltip-plan__caption">' + caption + '</span>' +
+                        '<span class="b-title-5 b-tooltip-plan__mod">' + name + '</span>' +
+                        '</div>';
+                    
+                    // базовый offset
+                    var tooltipOffsetX = 60;
+                    var tooltipOffsetY = -20;
+                    
+                    // проверяем близость маркера к центру тултипа
+                    if (point) {
+                        var centerPx = map.latLngToContainerPoint(center);
+                        var pointPx = map.latLngToContainerPoint(L.latLng(point));
+                        var dx = Math.abs(centerPx.x - pointPx.x);
+                        var dy = Math.abs(centerPx.y - pointPx.y);
+                        
+                        console.log('Расстояние тултип↔маркер (px):', dx, dy);
+                        
+                        // если маркер близко — поднимаем тултип выше
+                        if (dx < 140 && dy < 80) {
+                            tooltipOffsetY = -90;
+                        }
+                    }
+                    
+                    // ========== 12. ТУЛТИП ==========
+                    L.tooltip({
+                        permanent: true,
+                        direction: 'top',
+                        opacity: 1,
+                        offset: [tooltipOffsetX, tooltipOffsetY],
+                        className: 'b-tooltip-plan-container'
+                    })
+                    .setContent(tooltipContent)
+                    .setLatLng(center)
+                    .addTo(map);
+                    
+                    // ========== 13. МАРКЕР ==========
                     if (point) {
                         var markerHtml = '<div class="booklet-marker">' +
                             '<svg class="booklet-marker__icon" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">' +
@@ -203,7 +223,7 @@
                         }).addTo(map);
                     }
                     
-                    // ========== 12. ФИНАЛЬНЫЙ RESIZE ==========
+                    // ========== 14. ФИНАЛЬНЫЙ RESIZE ==========
                     map.invalidateSize(true);
                     console.log('PDF карта готова');
                     

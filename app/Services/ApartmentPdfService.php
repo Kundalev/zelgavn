@@ -408,24 +408,26 @@ class ApartmentPdfService
     {
         $images = [];
 
-        if ($apartment && $apartment->compassImage) {
-            $imgproxyUrl = $apartment->compassImage->getUrl('compass');
+        $compassUrl = $apartment?->compassImage?->getUrl('compass')
+            ?? $floor?->compassImage?->getUrl('compass');
 
-                $response = Http::timeout(30)->get($imgproxyUrl);
+        if ($compassUrl) {
+            $response = Http::timeout(30)->get($compassUrl);
 
-                if ($response->successful()) {
-                    $content = $response->body();
-                    $images['compass'] = 'data:image/png;base64,' . base64_encode($content);
+            if ($response->successful()) {
+                $content = $response->body();
+                $trimmed = ltrim($content, "\xEF\xBB\xBF \t\r\n");
+
+                if (str_starts_with($content, "\x89PNG\r\n\x1a\n")) {
+                    $mime = 'image/png';
+                } elseif (stripos($trimmed, '<svg') !== false || stripos($trimmed, '<?xml') === 0) {
+                    $mime = 'image/svg+xml';
+                } else {
+                    $mime = trim(explode(';', $response->header('Content-Type') ?: 'image/png')[0]);
                 }
-        } elseif ($floor && $floor->compassImage) {
-            $imgproxyUrl = $floor->compassImage->getUrl('compass');
 
-                $response = Http::timeout(30)->get($imgproxyUrl);
-
-                if ($response->successful()) {
-                    $content = $response->body();
-                    $images['compass'] = 'data:image/png;base64,' . base64_encode($content);
-                }
+                $images['compass'] = "data:{$mime};base64," . base64_encode($content);
+            }
         }
 
         if ($apartment && $apartment->compareImage) {

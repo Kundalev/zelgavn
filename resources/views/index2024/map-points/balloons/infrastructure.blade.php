@@ -12,8 +12,12 @@
           data-group="true" 
           data-group-count="{{ $groupedCount }}"
       @endif>
+    @if(($context ?? null) === 'genplan' && isset($mapNumber) && $mapNumber !== '')
+        <span class="b-genplan-house-marker b-genplan-house-marker_custom"><span class="b-genplan-house-marker__number">{{ $mapNumber }}</span></span>
+    @else
     <img class="b-s-territory-pointer__img" src="{{ optional($object->mainImage)->getUrl('point') }}">
     @if($isGroup && $groupedCount > 1)
         <span class="b-s-territory-pointer__value">{{ $groupedCount }}</span>
+    @endif
     @endif
 </span>

@@ -17,11 +17,10 @@
 <body style="background-image: url(/assets/index2024/img/stories3.jpg); background-repeat:no-repeat; background-size:cover">
 
 		<!-- Google Tag Manager (noscript) -->
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MF6GQ4N"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		
 		
 		{{-- Client-side Roistat --}}
-		<script>
+		<script type="text/plain" data-cookie-category="analytics">
 		(function(w, d, s, h, id) {
 			w.roistatProjectId = id; w.roistatHost = h;
 			var p = d.location.protocol == "https:" ? "https://" : "http://";
@@ -82,7 +81,7 @@
         <img src="/assets/index2024/img/arrow-up.svg">
     </a>
     
-    <!--@include('index2024.layouts.cookies')-->
+    @include('index2024.layouts.cookies')
 		@include('index2024.layouts.popups')
     @include('index2024.layouts.burger')
     

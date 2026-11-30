@@ -18,7 +18,9 @@ use App\Models\Files\OneFile;
 
 class HousType extends SeoTagSable implements CustomAttributableInterface
 {
-    use CustomAttributableTrait;
+    use CustomAttributableTrait {
+        saveCustomAttributes as protected saveCustomAttributesRaw;
+    }
     use ImageableTrait;
     use OneFile;
 
@@ -297,6 +299,16 @@ class HousType extends SeoTagSable implements CustomAttributableInterface
         ];
     }
 
+    /**
+     * Keeps the texts «Дата сдачи дома» / «Срок сдачи» and their quarter + year in step on every save
+     * (admin form and any other writer), see App\Services\HouseDeliveryDate::sync().
+     */
+    public function saveCustomAttributes($data)
+    {
+        $data = \App\Services\HouseDeliveryDate::sync((array) $data, $this->custom_attributes->toArray());
+        return $this->saveCustomAttributesRaw($data);
+    }
+
     public function getCustomAttributesScheme()
     {
         return (new CustomAttributesScheme())
@@ -313,6 +325,11 @@ class HousType extends SeoTagSable implements CustomAttributableInterface
             ->add('promo', new TextType())
             ->add('finish_date_str', new TextType())
             ->add('complete_term_str', new TextType())
+            // quarter (1-4) + year of the two dates above, kept in step with them by saveCustomAttributes()
+            ->add('finish_quarter', new TextType())
+            ->add('finish_year', new TextType())
+            ->add('complete_quarter', new TextType())
+            ->add('complete_year', new TextType())
             ->add('video_btn_title', new TextType())
             ->add('video_btn_link', new TextType())
             ->add('content_first', new TextType())

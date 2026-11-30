@@ -57,6 +57,9 @@
 	@if(config('window_orientation_lab.enabled'))
 		<script src="{{ timed_asset('assets/admin/js/window-orientation-lab-house-svg.js') }}"></script>
 	@endif
+	@if(config('windows.enabled', true))
+		<script src="{{ timed_asset('assets/admin/js/windows-admin.js') }}"></script>
+	@endif
 @endpush
 @stack('scripts')
 

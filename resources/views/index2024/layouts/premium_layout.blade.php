@@ -17,11 +17,10 @@
 <body class="{{ $body_class }}">
 {{--	@if(!empty($_COOKIE['ACCEPT_COOKIES_ANALIT']))--}}
 		<!-- Google Tag Manager (noscript) -->
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MF6GQ4N"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		
 		
 		{{-- Client-side Roistat --}}
-		<script>
+		<script type="text/plain" data-cookie-category="analytics">
 		(function(w, d, s, h, id) {
 			w.roistatProjectId = id; w.roistatHost = h;
 			var p = d.location.protocol == "https:" ? "https://" : "http://";

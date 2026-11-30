@@ -27,7 +27,8 @@
                                     <div class="col-1 text-center"><b>№</b></div>
                                     <div class="col-1"><b>Тип</b></div>
                                     <div class="col-3"><b>Связанная сущность</b></div>
-                                    <div class="col-3"><b>Объекты в группе</b></div>
+                                    <div class="col-1"><b>Номер на генплане</b></div>
+                                    <div class="col-2"><b>Объекты в группе</b></div>
                                     <div class="col-2"><b>URL</b></div>
                                     <div class="col-1"></div>
                                 </div>
@@ -88,8 +89,9 @@
                                                 <input type="hidden" name="points[{{ $index }}][id]"
                                                     value="{{ $point->id }}">
                                             </div>
+                                            <div class="col-1"><input type="text" class="form-control" inputmode="decimal" maxlength="32" pattern="[0-9]+([.][0-9]+)*" name="points[{{ $index }}][display_number]" value="{{ $point->display_number ?? '' }}" placeholder="7.12" title="Номер на генплане. Если пусто — прежнее обозначение."></div>
                                             <!-- Объекты в группе -->
-                                            <div class="col-3">
+                                            <div class="col-2">
                                                 @if($point->type == 'InfrastructureGroup')
                                                     @php
                                                         $groupData = $groupsData[$point->objectable->id] ?? null;
@@ -170,7 +172,8 @@
                                     <input type="hidden" name="points[[:INDEX:]][type]" value="InfrastructureGroup">
                                     <input type="hidden" name="points[[:INDEX:]][id]" value="">
                                 </div>
-                                <div class="col-3">
+                                <div class="col-1"><input type="text" class="form-control" inputmode="decimal" maxlength="32" pattern="[0-9]+([.][0-9]+)*" name="points[[:INDEX:]][display_number]" value="" placeholder="7.12" title="Номер на генплане. Если пусто — прежнее обозначение."></div>
+                                <div class="col-2">
                                     {{ Form::select(
                                         'points[[:INDEX:]][infrastructure_ids][]',
                                         $freeInfrastructures ?? [],
@@ -219,7 +222,8 @@
                                     <input type="hidden" name="points[[:INDEX:]][type]" value="Infrastructure">
                                     <input type="hidden" name="points[[:INDEX:]][id]" value="">
                                 </div>
-                                <div class="col-3"></div>
+                                <div class="col-1"><input type="text" class="form-control" inputmode="decimal" maxlength="32" pattern="[0-9]+([.][0-9]+)*" name="points[[:INDEX:]][display_number]" value="" placeholder="7.12" title="Номер на генплане. Если пусто — прежнее обозначение."></div>
+                                <div class="col-2"></div>
                                 <div class="col-2">
                                     <input type="text" class="form-control" 
                                            name="points[[:INDEX:]][url]" 
@@ -260,7 +264,8 @@
                                     <input type="hidden" name="points[[:INDEX:]][type]" value="HousType">
                                     <input type="hidden" name="points[[:INDEX:]][id]" value="">
                                 </div>
-                                <div class="col-3"></div>
+                                <div class="col-1"><input type="text" class="form-control" inputmode="decimal" maxlength="32" pattern="[0-9]+([.][0-9]+)*" name="points[[:INDEX:]][display_number]" value="" placeholder="7.12" title="Номер на генплане. Если пусто — прежнее обозначение."></div>
+                                <div class="col-2"></div>
                                 <div class="col-2"></div>
                                 <div class="col-1 mt-2">
                                     <button type="button" class="btn btn-error js-btn-delete-row">

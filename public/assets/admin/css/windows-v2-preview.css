@@ -1,0 +1,72 @@
+/* All styling is scoped to the new diagnostic tab; legacy tabs are untouched. */
+.wv2{font-size:14px;color:#263238}
+.wv2 h3{font-size:22px;margin:0 0 6px}.wv2 h4{font-size:16px;margin:0}.wv2 h5{font-size:14px;font-weight:700;margin:0 0 9px;text-align:center}
+.wv2-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.wv2-tag{white-space:nowrap;background:#eff4fa;color:#486988;padding:6px 10px;border-radius:4px;font-size:11px;font-weight:700}
+.wv2-banner{padding:10px 14px;border-left:3px solid #6b8cad;background:#f4f8fc;margin-bottom:15px;color:#486176}
+.wv2-statbar{background:#f5f6f8;padding:10px 12px;border-radius:4px;font-weight:600;margin-bottom:8px}
+.wv2-status{min-height:22px;color:#64748b;margin-bottom:10px}
+.wv2-controls{display:flex;align-items:center;gap:12px;margin:0 0 15px;flex-wrap:wrap}
+.wv2-filter-label{margin:0}.wv2-controls select{max-width:220px}
+.wv2-legend{margin-left:auto;color:#65717e;font-size:12px}
+.wv2-layout{display:grid;grid-template-columns:minmax(320px,1.4fr) minmax(320px,1fr);gap:18px;align-items:start}
+.wv2-left,.wv2-right{border:1px solid #dbe2ea;border-radius:6px;background:#fff;padding:12px;min-width:0}
+.wv2-left>h4{margin-bottom:14px}
+.wv2-houses{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding-bottom:10px}
+.wv2-entrance{border:1px solid #e3e8e2;padding:8px;min-width:190px;background:#fafbf9;border-radius:4px}
+.wv2-floor{display:flex;gap:6px;margin-bottom:5px;align-items:stretch}
+.wv2-floor-label{display:flex;align-items:center;justify-content:center;min-width:19px;color:#64748b;font-size:11px;font-weight:700}
+.wv2-floor-cells{display:grid;grid-template-columns:repeat(4,minmax(29px,1fr));gap:3px;flex:1}
+.wv2-flat{border:1px solid transparent;border-radius:3px;font-size:11px;line-height:1.3;min-height:30px;min-width:28px;padding:4px 3px;cursor:pointer;color:#233027}
+.wv2-flat--ok{background:#d9eddd;border-color:#a2cbaa}
+.wv2-flat--warning{background:#fae9b9;border-color:#e1bf64}
+.wv2-flat--error{background:#f5d5cd;border-color:#d9a191}
+.wv2-flat:hover,.wv2-flat:focus,.wv2-flat--selected{outline:2px solid #506e46;outline-offset:0;position:relative;z-index:1}
+.wv2-maphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.wv2-map{position:relative;background:#edf0eb;border:1px solid #ced7d3;border-radius:4px;overflow:hidden;min-height:280px;aspect-ratio:1.45}
+.wv2-map svg{display:block;width:100%;height:100%;min-height:0;user-select:none}
+.wv2-map-empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;position:absolute;inset:0;color:#708090}
+.wv2-detail{margin-top:12px;border:1px solid #e3e8e9;border-radius:4px;padding:12px;background:#f9fafb;line-height:1.6;min-height:90px}
+.wv2-detail-title{display:block;font-size:16px;margin-bottom:3px}.wv2-detail a{display:inline-block;margin-top:9px}
+.wv2-issues{margin:7px 0 0;padding-left:20px;color:#975040}.wv2-good{color:#426b47;margin-top:6px}
+@media(max-width:1100px){.wv2-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.wv2-head{flex-direction:column}.wv2-houses{flex-wrap:nowrap}.wv2-legend{width:100%;margin-left:0}}
+
+.wv2-diag-title{margin:14px 0!important}
+.wv2-issues-title{color:#9b4a25;font-weight:700;font-size:12px;margin:6px 0}
+
+/* Isolated work editor and real publication switch. */
+.wv2-editor-panel,.wv2-visibility{border:1px solid #dbe2ea;border-radius:6px;background:#fff;padding:16px;margin:0 0 18px}
+.wv2-editor-panel>h4,.wv2-visibility h4{font-size:18px;font-weight:700;margin:0 0 9px}
+.wv2-editor-panel .windows-house{margin-top:14px;border-top:1px solid #ebeff3;padding-top:16px}
+.wv2-visibility{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wv2-visibility-copy{flex:1;min-width:280px}
+.wv2-visibility-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wv2-radio{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}
+.wv2-radio input{margin:0}
+.wv2-public-status{width:100%;font-size:12px;color:#52627a;min-height:18px}
+.wv2-frame-label{font-size:11px;color:#667589}
+.wv2-map{height:auto}
+.wv2-map svg{width:100%;height:100%;position:absolute;inset:0}
+
+/* W-23: independent apartment diagnostics; never override the original plan processing state. */
+.wv2-floor-help{margin:7px 0 12px;color:#516171;font-size:12px;background:#f7f9fc;border-left:3px solid #7c93b8;padding:8px 10px}
+.wv2-floor-badge{display:inline-block;margin:1px 4px 1px 0;padding:3px 5px;border-radius:3px;white-space:nowrap;font-size:11px;font-weight:600}
+.wv2-floor-badge--ok{background:#ddf0e1;color:#386b45}
+.wv2-floor-badge--error{background:#f9dcd5;color:#9e382c}
+.wv2-floor-badge--warning{background:#ffe7b8;color:#895300}
+.wv2-floor-badge--hidden{background:#e7eaed;color:#5d6572}
+.wv2 [data-wh-floors] td[data-wv2-diagnostic-cell]{min-width:165px;vertical-align:middle}
+.wv2-flat--hidden{background:#e4e8ec;border-color:#b8c0ca;color:#586475}
+.wv2-legend-dot--ok{color:#43874d}.wv2-legend-dot--warning{color:#c18a21}.wv2-legend-dot--hidden{color:#8997a6}.wv2-legend-dot--error{color:#c95746}
+.wv2-floor-label{color:#4f6883;text-decoration:underline;text-decoration-color:transparent}
+.wv2-floor-label:hover{text-decoration-color:currentColor}
+.wv2-hidden-note{color:#566477;background:#eef0f2;padding:7px 9px;margin-top:7px;border-radius:4px;font-size:12px}
+.wv2-muted-note{color:#657385;font-size:12px;margin-top:5px}
+.wv2-problems{margin:0 0 12px}
+.wv2-problems-title{display:block;font-size:12px;color:#6a3f29;margin-bottom:5px}
+.wv2-problems-list{display:flex;flex-wrap:wrap;gap:5px;max-height:115px;overflow:auto}
+.wv2-problem-chip{padding:4px 7px;font-size:11px;border:1px solid #e0adb0;color:#813b2a;background:#fcf0ec;border-radius:4px;cursor:pointer}
+.wv2-problem-chip--warning{background:#fff7e7;color:#875b15;border-color:#e5c780}
+.wv2-problem-chip:hover,.wv2-problem-chip:focus{box-shadow:0 0 0 2px #94a3b8}
+.wv2-problems-empty{color:#5f7c6c;font-size:12px}

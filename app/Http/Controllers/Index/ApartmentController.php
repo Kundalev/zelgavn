@@ -10,18 +10,21 @@ use App\Models\PurchaseTerm;
 use App\Models\Credit;
 use App\Models\PremiumAdvantages;
 use App\Services\WindowOrientation\WindowOrientationPublicViewService;
+use App\Services\Windows\WindowService;
 
 
 class ApartmentController extends Controller
 {
-    public function __construct(private readonly WindowOrientationPublicViewService $windowOrientationPublicView)
-    {
+    public function __construct(
+        private readonly WindowOrientationPublicViewService $windowOrientationPublicView,
+        private readonly WindowService $windows,
+    ) {
     }
 
     public function show($type_slug, $floor_slug, $apartment_slug)
     {
         $houseType = HousType::where([['slug', $type_slug], ['is_disabled', 0]])
-            ->orWhere([['slug', $type_slug], ['id', 20]])
+            ->orWhere(fn ($q) => $q->where('slug', $type_slug)->where('id', 20))
             ->firstOrFail();
 
         if($houseType->realityTypes->first()->is_premium){
@@ -55,9 +58,11 @@ class ApartmentController extends Controller
         $credits = Credit::with('bank')->orderBy('order', 'asc')->get();
 
         $windowOrientationView = $this->windowOrientationPublicView->forApartment($houseType, $floor, $apartment);
+        // W-13: the windows on the floor plan with their sides of the world
+        $windowsView = $this->windows->apartmentView($apartment);
 
-        $viewData = compact('houseType', 'floor', 'apartment', 'purchaseTerms', 'sameApartments', 'seoDescription', 'credits', 'windowOrientationView');
-        if (str_starts_with($houseType->slug, 'sitihaus-') && $apartment->getSeoTitle()) {
+        $viewData = compact('houseType', 'floor', 'apartment', 'purchaseTerms', 'sameApartments', 'seoDescription', 'credits', 'windowOrientationView', 'windowsView');
+        if ($apartment->getSeoTitle()) {
             $viewData = ['apartment' => $apartment] + $viewData;
         }
         return $this->view('index2024.apartments.show', $viewData);
@@ -66,7 +71,7 @@ class ApartmentController extends Controller
         public function premium_show($type_slug, $floor_slug, $apartment_slug)
     {
         $houseType = HousType::where([['slug', $type_slug], ['is_disabled', 0]])
-            ->orWhere([['slug', $type_slug], ['id', 20]])
+            ->orWhere(fn ($q) => $q->where('slug', $type_slug)->where('id', 20))
             ->firstOrFail();
 
         $floor = Floor::where([['slug', $floor_slug], ['hous_type_id', $houseType->id]])
@@ -96,8 +101,14 @@ class ApartmentController extends Controller
         $credits = Credit::with('bank')->get();
 
         $premium_advantages = PremiumAdvantages::all();
+        // W-13: the windows on the floor plan with their sides of the world
+        $windowsView = $this->windows->apartmentView($apartment);
 
-        return $this->view('index2024.apartments.premium_show', compact('houseType', 'floor', 'apartment', 'purchaseTerms', 'sameApartments', 'seoDescription', 'credits', 'premium_advantages'));
+        $viewData = compact('houseType', 'floor', 'apartment', 'purchaseTerms', 'sameApartments', 'seoDescription', 'credits', 'premium_advantages', 'windowsView');
+        if ($apartment->getSeoTitle()) {
+            $viewData = ['apartment' => $apartment] + $viewData;
+        }
+        return $this->view('index2024.apartments.premium_show', $viewData);
     }
 
         public function getApartmentsByIdsOrdered()

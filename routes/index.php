@@ -4,6 +4,8 @@
 
 Cookie::queue('cookie', 'Y', 60);
 
+require __DIR__.'/consent-withdrawal.php';
+
 Route::get('/promo/{slug}', [App\Http\Controllers\Index\PromoPageController::class, 'show'])->name('promo');
 
 Route::get('/usloviya-pokupki/installment', function () {
@@ -13,9 +15,9 @@ Route::get('/usloviya-pokupki/installment', function () {
 
 //Route::get('/dev/test',[App\Http\Controllers\DevController::class, 'test']);
 
-Route::get('/generate_pdf', [App\Http\Controllers\Index\GeneratePdfController::class, 'generate'])->name('generate-pdf');
+Route::get('/generate_pdf', [App\Http\Controllers\Index\GeneratePdfController::class, 'generate'])->middleware(\App\Http\Middleware\NoIndexPdf::class)->name('generate-pdf');
 
-Route::get('/test_pdf', [App\Http\Controllers\Index\GeneratePdfController::class, 'test'])->name('test-pdf');
+Route::get('/test_pdf', [App\Http\Controllers\Index\GeneratePdfController::class, 'test'])->middleware(\App\Http\Middleware\NoIndexPdf::class)->name('test-pdf');
 
 Route::get('/investments', function () {
     $seoService = resolve(\App\Services\SeoService::class);

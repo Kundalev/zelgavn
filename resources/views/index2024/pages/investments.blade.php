@@ -34,7 +34,7 @@
           </div><span class="b-investments-graphs__subtitle">Ликвидность в цифрах</span>
           <p class="b-investments__text b-investments__text_40-20">Спрос на квартиры на вторичном рынке в Зеленой гавани
           </p>
-          <div class="b-line-graph" data-line-graph-container="data-line-graph-container" data-graph-data="{&quot;labels&quot;: [&quot;Q3 2023&quot;, &quot;Q4 2023&quot;, &quot;Q1 2024&quot;, &quot;Q2 2024&quot;, &quot;Q3 2024&quot;, &quot;Q4 2024&quot;, &quot;Q1 2025&quot;], &quot;values&quot;: [15, 28, 22, 35, 38, 40, 39], &quot;trendLineColor&quot;: &quot;#C1BFBE&quot;, &quot;trendLineWidth&quot;: 2, &quot;trendLineDash&quot;: [5, 5]}">
+          <div class="b-line-graph" data-line-graph-container="data-line-graph-container" data-graph-data="{&quot;labels&quot;: [&quot;Q1 2024&quot;, &quot;Q2 2024&quot;, &quot;Q3 2024&quot;, &quot;Q4 2024&quot;, &quot;Q1 2025&quot;, &quot;Q2 2025&quot;, &quot;Q3 2025&quot;, &quot;Q4 2025&quot;, &quot;Q1 2026&quot;, &quot;Q2 2026&quot;, &quot;Q3 2026&quot;], &quot;values&quot;: [5, 5, 13, 15, 17, 20, 21, 22, 23, 24, 24], &quot;trendLineColor&quot;: &quot;#C1BFBE&quot;, &quot;trendLineWidth&quot;: 2, &quot;trendLineDash&quot;: [5, 5]}">
           </div><span class="b-investments-graphs__subtitle">Выше рынка</span>
           <p class="b-investments__text b-investments__text_40-20">Как растут в цене квартиры в проектах А-100 Девелопмент
           </p>
@@ -49,7 +49,7 @@
                 </svg><span class="b-graph-wrap__label">Дистанция к рынку</span>
               </div>
             </div>
-            <div class="b-combined-graph" data-combined-graph-container="data-combined-graph-container" data-combined-data="{&quot;labels&quot;: [&quot;2015&quot;, &quot;2016&quot;, &quot;2017&quot;, &quot;2018&quot;, &quot;2019&quot;, &quot;2020&quot;, &quot;2021&quot;, &quot;2022&quot;, &quot;2023&quot;, &quot;2024&quot;, &quot;2025&quot;, &quot;2026&quot;], &quot;lineValues&quot;: [-21, -10, 3, 8, 8, 1, 1, 3, 4, 7, 9, 21], &quot;barValues&quot;: [1239, 1165, 1187, 1263, 1338, 1372, 1378, 1339, 1454, 1505, 1699, 1878]}">
+            <div class="b-combined-graph" data-combined-graph-container="data-combined-graph-container" data-combined-data="{&quot;labels&quot;: [&quot;2015&quot;, &quot;2016&quot;, &quot;2017&quot;, &quot;2018&quot;, &quot;2019&quot;, &quot;2020&quot;, &quot;2021&quot;, &quot;2022&quot;, &quot;2023&quot;, &quot;2024&quot;, &quot;2025&quot;, &quot;2026&quot;], &quot;lineValues&quot;: [-21, -10, 3, 8, 8, 1, 1, 3, 4, 7, 9, 23.5], &quot;barValues&quot;: [1239, 1165, 1187, 1263, 1338, 1372, 1378, 1339, 1454, 1505, 1699, 1915]}">
             </div>
           </div>
         </div>

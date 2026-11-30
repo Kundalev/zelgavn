@@ -113,6 +113,10 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
     {
         return DB::table('hous_types')
             ->join('hous_type_quarter', 'hous_type_quarter.hous_type_id', '=', 'hous_types.id')
+            ->join('map_points', function ($join) {
+                $join->on('map_points.objectable_id', '=', 'hous_types.id')
+                    ->where('map_points.objectable_type', HousType::class);
+            })
             ->join('hous_type_realty_type', 'hous_type_realty_type.hous_type_id', '=', 'hous_types.id')
             ->whereIn('hous_type_quarter.quarter_id', $quarterIds)
             ->whereIn('hous_type_realty_type.realty_type_id', static::mapSummariesNoApartmentsRealtyTypeIds())
@@ -121,7 +125,7 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
             ->groupBy('hous_type_quarter.quarter_id')
             ->select([
                 'hous_type_quarter.quarter_id as quarter_id',
-                DB::raw('COUNT(DISTINCT hous_types.id) as houses_count'),
+                DB::raw('COUNT(DISTINCT map_points.id) as houses_count'),
             ]);
     }
 

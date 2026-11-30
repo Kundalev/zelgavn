@@ -238,7 +238,7 @@
           </div>
           <div class="b-conditions-item">
             <div class="b-conditions-item__top-wrap">
-              <p class="b-conditions-item__title">Лизинг<img class="b-conditions-item__title-img" src="../img/ASB.svg" alt="" role="presentation"/>
+              <p class="b-conditions-item__title">Лизинг<!--<img class="b-conditions-item__title-img" src="../img/ASB.svg" alt="" role="presentation"/>-->
               </p>
               <div class="b-conditions-item__icon-wrap">
                 <div class="b-conditions-item__bg-g"><img class="b-conditions-item__icon-cc" src="../img/doc-h.svg" alt="" role="presentation"/>
@@ -252,7 +252,7 @@
                 <div class="b-conditions-item__description-wrap">
                   <p class="b-conditions-item__description-text">Ставка
                   </p>
-                  <p class="b-conditions-item__description-text-g">15.75%
+                  <p class="b-conditions-item__description-text-g">от 6.5%
                   </p>
                 </div>
               </div>
@@ -272,7 +272,7 @@
                 <div class="b-conditions-item__description-wrap">
                   <p class="b-conditions-item__description-text">Авансовый платеж
                   </p>
-                  <p class="b-conditions-item__description-text-g">от 20%
+                  <p class="b-conditions-item__description-text-g">от 10%
                   </p>
                 </div>
               </div>

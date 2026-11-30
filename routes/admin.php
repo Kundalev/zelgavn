@@ -36,6 +36,22 @@ Route::namespace('\App\Http\Controllers\Admin')->prefix('admin')->name('admin.')
 				Route::delete('houses/{house}/floors/{floor}', 'WindowOrientationLabController@resetFloor')->name('floors.reset');
 			});
 
+		// W-13: windows read from the floor plans (the house's «Окна» tab and the floor review screen)
+		Route::prefix('windows')->as('windows.')->group(function () {
+			// Windows 2.0 preview is read-only and disabled unless explicitly enabled.
+			Route::get('houses/{house}/preview-v2', 'WindowsV2PreviewController@show')->name('v2.preview');
+			Route::post('houses/{house}/preview-v2/visibility', 'WindowsV2PreviewController@storeVisibility')->name('v2.visibility.store');
+			Route::post('houses/{house}/settings', 'WindowsController@storeSettings')->name('settings.store');
+			Route::post('houses/{house}/compute', 'WindowsController@compute')->name('compute');
+			Route::get('floors/{floor}', 'WindowsController@floor')->name('floor');
+			Route::get('floors/{floor}/data', 'WindowsController@floorData')->name('floor.data');
+			Route::post('floors/{floor}/compute', 'WindowsController@computeFloor')->name('floor.compute');
+			Route::post('floors/{floor}/windows', 'WindowsController@add')->name('windows.add');
+			Route::post('floors/{floor}/windows/{window}/flip', 'WindowsController@flip')->name('windows.flip');
+			Route::delete('floors/{floor}/windows/{window}', 'WindowsController@remove')->name('windows.remove');
+			Route::post('floors/{floor}/reviewed', 'WindowsController@reviewed')->name('reviewed');
+		});
+
 		Route::group(['prefix' => 'page-component', 'as' => 'page-components.'], function () {
 			Route::get('{slug}/edit', 'PageComponentController@edit')->name('edit');
 			Route::post('{slug}/store', 'PageComponentController@store')->name('store');
@@ -82,6 +98,7 @@ Route::namespace('\App\Http\Controllers\Admin')->prefix('admin')->name('admin.')
 		Route::get('{id}/datails-order-page', 'BankOfferController@datailsOrderPage')->name('bank-offers.datails-order-page');
 		Route::post('{id}/datails-order', 'BankOfferController@datailsOrder')->name('bank-offers.datails-order');
 
+		Route::get('promo-pages/search-objects', 'PromoPageController@searchObjects')->name('promo-pages.search-objects');
 		Route::adminGroup(\App\Models\PromoPage::class);
 		Route::adminGroup(\App\Models\User\User::class);
 		Route::adminGroup(\App\Models\Page::class);

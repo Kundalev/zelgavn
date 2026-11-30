@@ -134,7 +134,7 @@
 										</td>
 									@endforeach
 								</tr>
-								<tr class="b-comparison__row b-comparison__row--bg-gray">
+								<tr class="b-comparison__row">
 									<td class="b-comparison__cell b-comparison__cell--label">Этаж</td>
 									@foreach($apartments as $apartment)
 										<td class="b-comparison__cell b-comparison__cell--value" data-flat="{{ $loop->iteration }}">

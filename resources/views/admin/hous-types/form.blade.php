@@ -19,6 +19,15 @@
                     @if(config('window_orientation_lab.enabled') && $model->exists)
                         @php($houseTabs[] = 'Ориентация окон — TEST')
                     @endif
+                    @if(config('windows.enabled', true) && $model->exists)
+                        @php($windowsTab = count($houseTabs))
+                        @php($houseTabs[] = 'Окна')
+                    @endif
+                    {{-- Isolated read-only Windows 2.0 test tab; old tabs untouched. --}}
+                    @if(config('windows_v2.enabled', false) && $model->exists)
+                        @php($windowsV2Tab = count($houseTabs))
+                        @php($houseTabs[] = 'Окна 2.0 — TEST')
+                    @endif
                     @component('admin.partials.components.tabs')
 {{--                        @slot('header', ['Основное', 'Схема жилья', 'Общие характеристики', 'Планировки 3D', 'Этажи', "SEO", "Забота о комфорте", 'Паркинг'])--}}
                         @slot('header', $houseTabs)
@@ -51,16 +60,25 @@
                                     {{ Form::adminText("custom_attributes[square_value]", optional($model->custom_attributes)->square_value, [], __('labels.square_value')) }}
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-12">
-                                    {{ Form::adminText("custom_attributes[finish_date_str]", optional($model->custom_attributes)->finish_date_str, [], 'Дата сдачи дома') }}
+                            {{-- «Дата сдачи дома» and «Срок сдачи»: quarter + year (App\Services\HouseDeliveryDate). The site keeps showing
+                                 the text field, which is set to «N квартал ГГГГ» from them on save. --}}
+                            @php($deliveryQuarters = \App\Services\HouseDeliveryDate::quarterOptions())
+                            @foreach(['finish' => 'Дата сдачи дома', 'complete' => 'Срок сдачи'] as $deliveryField => $deliveryLabel)
+                                @php($deliveryDate = \App\Services\HouseDeliveryDate::forForm($model, $deliveryField))
+                                <div class="row">
+                                    <div class="col-6">
+                                        {{ Form::adminSelect("custom_attributes[{$deliveryField}_quarter]", $deliveryQuarters, $deliveryDate['quarter'], null, $deliveryLabel . ': квартал') }}
+                                    </div>
+                                    <div class="col-6">
+                                        {{ Form::adminNumber("custom_attributes[{$deliveryField}_year]", $deliveryDate['year'], ['min' => 2000, 'max' => 2100, 'step' => 1, 'placeholder' => 'Например, 2027'], $deliveryLabel . ': год') }}
+                                    </div>
+                                    @if($deliveryDate['note'])
+                                        <div class="col-12 mb-3 js-delivery-date-note">
+                                            <small class="text-muted">Сейчас на сайте: «{{ $deliveryDate['note'] }}». Если изменить квартал или год, текст станет «N квартал ГГГГ».</small>
+                                        </div>
+                                    @endif
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-12">
-                                    {{ Form::adminText("custom_attributes[complete_term_str]", optional($model->custom_attributes)->complete_term_str, [], 'Срок сдачи') }}
-                                </div>
-                            </div>
+                            @endforeach
                             <div class="row">
                                 <div class="col-6">
                                     {{ Form::adminText("custom_attributes[video_btn_title]", optional($model->custom_attributes)->video_btn_title, [], 'Надпись на кнопке с видео') }}
@@ -624,7 +642,7 @@
                                                         <a href="{{ route('admin.floors.edit', ['hous_type_id' => $model->id, 'floor_id' => $floor->id]) }}" class="ml-2" data-toggle="tooltip" title="" data-original-title="Редактировать">
                                                             <i class="fe fe-edit-2"></i>
                                                         </a>
-                                                        <a href="{{ route('admin.floors.delete', ['hous_type_id' => $model->id, 'floor_id' => $floor->id]) }}" class="ml-2 js-confirm-delete" data-toggle="tooltip" title="" data-original-title="Удалить">
+                                                        <a href="{{ route('admin.floors.delete', ['hous_type_id' => $model->id, 'floor_id' => $floor->id]) }}" class="ml-2 js-confirm-delete" data-question="Удалить этаж и все его квартиры со связанными данными?" data-toggle="tooltip" title="" data-original-title="Удалить">
                                                             <i class="fe fe-trash text-danger"></i>
                                                         </a>
                                                     </div>
@@ -689,6 +707,16 @@
                         @slot('tab9')
                             @include('admin.hous-types.partials.window_orientation_lab', ['model' => $model])
                         @endslot
+                        @isset($windowsTab)
+                            @slot('tab' . $windowsTab)
+                                @include('admin.hous-types.partials.windows', ['model' => $model])
+                            @endslot
+                        @endisset
+                        @isset($windowsV2Tab)
+                            @slot('tab' . $windowsV2Tab)
+                                @include('admin.hous-types.partials.windows_v2_test', ['model' => $model])
+                            @endslot
+                        @endisset
                     @endcomponent
                 </div>
             </div>

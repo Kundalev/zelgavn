@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use Exception;
 use App\Models\UserRequest;
 use App\Rules\PhoneRule;
+use App\Support\MarketingConsent;
 //use App\Modules\Curl;
 
 
@@ -42,6 +43,7 @@ class FormsController extends Controller
 		]);
 
 		$data = request()->all();
+		$data['marketing_consent'] = MarketingConsent::capture(request());
 
 		$this->storeUserRequest($data);
 		$this->sendCrmRequest($data);
@@ -59,6 +61,7 @@ class FormsController extends Controller
 		]);
 
 		$data = request()->all();
+		$data['marketing_consent'] = MarketingConsent::capture(request());
 		$data['message'] = 'Связь через '.request()->input('type');
 
 		$this->storeUserRequest($data);
@@ -77,6 +80,7 @@ class FormsController extends Controller
 		]);
 
 		$data = request()->all();
+		$data['marketing_consent'] = MarketingConsent::capture(request());
 
 		$this->storeUserRequest($data);
 		$this->sendCrmRequest($data, 'sendComfortA100Feedback');

@@ -118,7 +118,10 @@ async function sendForm(form) {
             });
         })
         .then((response) => {
-            if (!form.classList.contains("b-feedback")) {
+            form.querySelectorAll('.zg-marketing-consent input[type="checkbox"]').forEach((input) => { input.checked = false; });
+            if (!form.classList.contains("b-feedback")
+                && window.ZGCookieConsent
+                && window.ZGCookieConsent.allows("analytics")) {
                 window.dataLayer = window.dataLayer || [];
                 window.dataLayer.push({ event: "formSuccess" });
             }
@@ -213,6 +216,7 @@ function showSuccessMessage(form, response) {
 }
 
 function setRoistatVisitCookieToJivo() {
+    if (!window.ZGCookieConsent || !window.ZGCookieConsent.allows("functional") || !window.ZGCookieConsent.allows("analytics") || typeof window.jivo_api === "undefined") return;
     const roistatCookie = getCookie("roistat_visit");
 
     if (roistatCookie) {
@@ -225,6 +229,12 @@ function setRoistatVisitCookieToJivo() {
 function jivo_onLoadCallback() {
     setRoistatVisitCookieToJivo();
 }
+
+document.addEventListener("zg:cookie-consent", function (event) {
+    if (event.detail.functional && event.detail.analytics) {
+        setRoistatVisitCookieToJivo();
+    }
+});
 
 // ==================== ПРЕЛОАДЕР ====================
 
@@ -1664,7 +1674,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function updateCounter(selector, value) {
         document.querySelectorAll(selector).forEach((el) => {
             el.textContent = value;
-			el.style.display = Number(value) > 0 ? "" : "none";
+            el.style.display = Number(value) > 0 ? "" : "none";
 
             if (Number(value) > 0) {
                 el.classList.add("is-updated");
@@ -2088,3 +2098,126 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 });
+
+//===== Sync parking SVG size with image =====//
+(function () {
+    "use strict";
+
+    function syncSvgSizeWithImage(img, svg) {
+        if (!img || !svg) return;
+
+        const apply = () => {
+            const w = img.naturalWidth;
+            const h = img.naturalHeight;
+
+            if (!w || !h) return;
+
+            const currentW = parseFloat(svg.getAttribute("width"));
+            const currentH = parseFloat(svg.getAttribute("height"));
+            const currentVB = svg.getAttribute("viewBox");
+            const targetVB = `0 0 ${w} ${h}`;
+
+            if (currentW === w && currentH === h && currentVB === targetVB)
+                return;
+
+            svg.setAttribute("width", w);
+            svg.setAttribute("height", h);
+            svg.setAttribute("viewBox", targetVB);
+
+            if (!svg.hasAttribute("preserveAspectRatio")) {
+                svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+            }
+        };
+
+        if (img.complete && img.naturalWidth) {
+            apply();
+        } else {
+            img.addEventListener("load", apply, { once: true });
+            img.addEventListener(
+                "error",
+                () => {
+                    console.warn(
+                        "Не удалось загрузить изображение для синхронизации SVG:",
+                        img.src,
+                    );
+                },
+                { once: true },
+            );
+        }
+    }
+
+    function initParkingSvgSync(root = document) {
+        const images = root.querySelectorAll(
+            'img[data-get-img-size="parking"]',
+        );
+        if (!images.length) return;
+
+        images.forEach((img) => {
+            const wrapper =
+                img.closest("[data-parking-wrapper]") || img.parentElement;
+            const svg = wrapper?.querySelector(
+                'svg[data-svg-resize="parking"]',
+            );
+            if (!svg) return;
+
+            if (img.dataset.svgSyncDone === "true") return;
+            img.dataset.svgSyncDone = "true";
+
+            syncSvgSizeWithImage(img, svg);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () =>
+            initParkingSvgSync(),
+        );
+    } else {
+        initParkingSvgSync();
+    }
+
+    const observer = new MutationObserver((mutations) => {
+        let shouldInit = false;
+
+        mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+                if (node.nodeType !== 1) return;
+
+                if (
+                    node.matches &&
+                    node.matches('img[data-get-img-size="parking"]')
+                ) {
+                    shouldInit = true;
+                } else if (
+                    node.querySelectorAll &&
+                    node.querySelector('img[data-get-img-size="parking"]')
+                ) {
+                    shouldInit = true;
+                }
+            });
+
+            if (
+                mutation.type === "attributes" &&
+                mutation.attributeName === "src" &&
+                mutation.target.matches &&
+                mutation.target.matches('img[data-get-img-size="parking"]')
+            ) {
+                mutation.target.dataset.svgSyncDone = "";
+                shouldInit = true;
+            }
+        });
+
+        if (shouldInit) {
+            setTimeout(() => initParkingSvgSync(), 50);
+        }
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src"],
+    });
+
+    window.initParkingSvgSync = initParkingSvgSync;
+})();
+//===== Sync parking SVG size with image END =====//

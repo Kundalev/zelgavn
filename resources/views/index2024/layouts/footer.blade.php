@@ -52,8 +52,8 @@
 			<input type="hidden" name="form_name" value="Форма онлайн-консультация  (футер)">
 		</form>
 		<div class="l-footer__info">
-			<p class="l-footer__info-text">Нажимая на кнопку, вы принимаете
-				<a href="/pages/usloviya-obrabotki">условия обработки персональных данных</a>
+			<p class="l-footer__info-text">Данные из формы используются для ответа на вашу заявку. Подробнее — в
+				<a href="/pages/usloviya-obrabotki">условиях обработки персональных данных</a>
 			</p>
 			<div class="b-social">
 				@if(setting('inst'))
@@ -93,6 +93,7 @@
 			</div>
 			<div class="b-f-links">
 				<a class="b-f-links__link" href="/pages/privacy_policy">Политика конфиденциальности</a>
+				<a class="b-f-links__link" href="/pages/privacy_policy#withdraw-consent">Отозвать согласие</a>
 				<a class="b-f-links__link" data-open-cookies-popup="true">Настройка cookie</a>
 			</div>
 			<div class="l-footer__care-wrap">

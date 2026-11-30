@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Index;
 
 use App\Http\Controllers\Controller;
 use App\Services\PageComponents;
+use App\Services\GenplanHouseData;
+use Illuminate\Database\Eloquent\Collection;
 use App\Models\Image\Image;
 use App\Models\Infrastructure;
 use App\Models\InfrastructureCategory;
@@ -21,11 +23,18 @@ class InfrastructureController extends Controller
         $article = $pageComponents->getComponents(PageComponents::SLUG_INFRASTRUCTURE);
         if (!$article) abort(404);
 
-        $categories = InfrastructureCategory::with('infrastructure')->with('mainImage')->orderBy('order', 'ASC')->get();
+        $categories = InfrastructureCategory::with(['infrastructure.mainImage.imageable', 'infrastructure.infrastructureGroup', 'mainImage.imageable'])->orderBy('order', 'ASC')->get();
 
         $groups = InfrastructureGroup::with('infrastructures')->get();
 
         $mapPoints = MapPoint::whereHas('objectable')->with('objectable')->get();
+        $mapPoints->loadMorph('objectable', [
+            Infrastructure::class => ['mainImage.imageable'],
+            InfrastructureGroup::class => ['infrastructures.mainImage.imageable'],
+        ]);
+        $houses = new Collection($mapPoints->pluck('objectable')->filter(fn ($object) => $object instanceof HousType)->all());
+        app(GenplanHouseData::class)->prepare($houses);
+        $houses->loadMissing(['mainImage.imageable', 'mapBalloon.imageable']);
 
         $realtyTypes = RealtyType::active()->orderBy('order', 'ASC')->get();
         $realtyFilters = [];
@@ -65,10 +74,10 @@ class InfrastructureController extends Controller
                 $obj = $it->objectable;
 
                 if($obj instanceof HousType){
-                    $quarter = $obj->getQuarter();
+                    $quarter = $obj->quarters->first();
                     if($quarter) $quarterId = $quarter->id;
 
-                    $realtyType = $obj->getRealityType();
+                    $realtyType = $obj->realityTypes->first();
                     if($realtyType){
                         $type = [
                             'type' => 'Realty',
@@ -88,7 +97,7 @@ class InfrastructureController extends Controller
                     $type = [
                         'type' => 'InfrastructureGroup',
                         'title' => $obj->title,
-                        'objects' => $obj->infrastructures()->get()->map(function($item) {
+                        'objects' => $obj->infrastructures->map(function($item) {
                             return [
                                 'id' => $item->id,
                                 'title' => $item->title,
@@ -138,7 +147,7 @@ class InfrastructureController extends Controller
                 'infrastructures' => $category->infrastructure->map(function ($infrastructure) {
                     return [
                         'id' => $infrastructure->id,
-                        'group' => $infrastructure->infrastructureGroup()->get(),
+                        'group' => $infrastructure->infrastructureGroup ? new Collection([$infrastructure->infrastructureGroup]) : new Collection(),
                         'status' => $infrastructure->getStatusText(),
                         'title' => $infrastructure->title,
                         'address' => $infrastructure->address,

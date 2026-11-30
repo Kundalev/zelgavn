@@ -11,7 +11,7 @@
             </div>
         </div>
         @php($key = 0)
-        @php($images = $value->where('type', $type))
+        @php($images = $value instanceof \Illuminate\Database\Eloquent\Model ? collect() : $value->where('type', $type))
         @php($images = $multiple ? $images : $images->take(1))
         @foreach($images as $image)
             <div class="col-2 col-sm-2 js-image">

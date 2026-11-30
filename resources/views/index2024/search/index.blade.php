@@ -326,9 +326,15 @@
                         </label>
                     </div>
                 </div>
-                <div class="b-property-filter__btns">
+                <div class="b-property-filter__btns{{ config('easy_finder.enabled') && !empty($easyFinder) ? ' ef-btns' : '' }}">
                     <button class="b-btn b-btn_lg b-btn_outline-light-green b-property-filter__all-filter" type="button" data-accordion="button" data-change-state="true"> <span data-text="Свернуть фильтры">Все фильтры</span><img class="b-btn__chevron-down" src="./img/chevron-down.svg" alt="" role="presentation"/>
                     </button>
+                    @if(config('easy_finder.enabled') && !empty($easyFinder))
+                    <button class="b-btn b-btn_lg b-btn_outline-light-green b-property-filter__all-filter ef-trigger" type="button" data-easy-finder-open aria-haspopup="dialog" aria-controls="easy-finder-modal">
+                        <svg class="ef-trigger__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 2.5c.55 3.2 2.3 4.95 5.5 5.5-3.2.55-4.95 2.3-5.5 5.5-.55-3.2-2.3-4.95-5.5-5.5 3.2-.55 4.95-2.3 5.5-5.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M15 11.5c.27 1.45 1.05 2.23 2.5 2.5-1.45.27-2.23 1.05-2.5 2.5-.27-1.45-1.05-2.23-2.5-2.5 1.45-.27 2.23-1.05 2.5-2.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                        <span>Простой подбор</span>
+                    </button>
+                    @endif
                     <button class="b-btn b-btn_lg b-btn_transparent b-property-filter__reset" type="reset" data-reset-form="true">Сбросить
                     </button>
 
@@ -340,6 +346,15 @@
                  <input type="hidden" name="hous_type_id" value="{{ request()->input('hous_type_id', '') }}">
             </form>
         </div>
+        @if(config('easy_finder.enabled') && !empty($easyFinder))
+            @push('styles')
+                <link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/custom/easy-finder.css') }}">
+            @endpush
+            @push('scripts')
+                @include('index2024.search.partials.easy-finder-modal', ['easyFinder' => $easyFinder])
+                <script src="{{ timed_asset('/assets/index2024/js/custom/easy-finder.js') }}" defer></script>
+            @endpush
+        @endif
         <section class="b-s-property-listings">
             <div class="l-container">
                 <div class="b-s-property-listings__sort-wrap">
@@ -582,6 +597,7 @@
                 </div>
             </div>
         </div>
+        {{-- Local duplicate disabled: the shared layout provides the working invitation popup.
         <div class="im-popup" id="invitation" data-close-popup="true" data-static="true">
             <div class="im-popup-inside">
                 <div class="b-popup"><a class="b-popup__close">&#10008;</a>
@@ -612,6 +628,7 @@
                 </div>
             </div>
         </div>
+        --}}
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

@@ -16,6 +16,9 @@
                 <p>{{ $userRequest->message }}</p>
             </div>
         </div>
+        <hr>
+        <h3>Согласие на рекламные сообщения</h3>
+        @include('admin.user-requests.partials.marketing-consent', ['requestModel' => $userRequest])
     </div>
 @endsection
 

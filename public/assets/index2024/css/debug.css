@@ -91,3 +91,110 @@ a.b-tag {
         height: 36px;
     }
 }
+
+
+/* Personal data policy: responsive table */
+@media (max-width: 767px) {
+    table.privacy-table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+    }
+    table.privacy-table thead {
+        display: none;
+    }
+    table.privacy-table tbody {
+        display: block;
+        width: 100%;
+    }
+    table.privacy-table tbody tr {
+        display: block;
+        width: 100%;
+        margin: 0 0 16px;
+        padding: 16px;
+        border: 1px solid #d5d7cd;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+    table.privacy-table tbody td {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 0;
+        border: 0;
+        background: none;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+    table.privacy-table tbody td + td {
+        border-top: 1px solid #d5d7cd;
+    }
+    table.privacy-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #686460;
+        font-weight: 400;
+    }
+    table.privacy-table tbody td:first-child {
+        font-weight: 600;
+        padding-top: 0;
+    }
+    table.privacy-table tbody td:last-child {
+        padding-bottom: 0;
+    }
+}
+/* Условия обработки персональных данных — Desktop */
+@media screen and (min-width: 768px) {
+    table.privacy-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin: 20px 0 30px;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    table.privacy-table th,
+    table.privacy-table td {
+        padding: 16px 20px;
+        border: 1px solid #d5d7cd;
+        background-image: none;
+        vertical-align: top;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    table.privacy-table th {
+        background-color: #e5e7dd;
+        font-weight: 600;
+        color: #454545;
+    }
+
+    table.privacy-table th:nth-child(1) {
+        width: 25%;
+    }
+
+    table.privacy-table th:nth-child(2) {
+        width: 50%;
+    }
+
+    table.privacy-table th:nth-child(3) {
+        width: 25%;
+    }
+
+    table.privacy-table tbody td:first-child {
+        font-weight: 500;
+    }
+
+    table.privacy-table tbody tr:nth-child(even) {
+        background-color: rgba(150, 160, 105, 0.05);
+    }
+}

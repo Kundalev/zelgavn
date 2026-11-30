@@ -7,14 +7,14 @@
 	<style>
 		@font-face {
 			font-family: 'TestFont';
-			src: url(/assets/index2024/fonts/lack-regular.otf) format("opentype");
+			src: url(/assets/index2024/fonts/lack-regular.otf?v=65264393ada9) format("opentype");
 			font-weight: 400;
 			font-display: swap
 		}
 
 		@font-face {
 			font-family: 'TestFont';
-			src: url(/assets/index2024/fonts/lack-italic.otf) format("opentype");
+			src: url(/assets/index2024/fonts/lack-italic.otf?v=4da1c30f9c27) format("opentype");
 			font-weight: 400;
 			font-style: italic;
 			font-display: swap
@@ -39,3 +39,5 @@
 	<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/snow.min.css') }}"/>
 	<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/snow-fl.min.css') }}"/>
 @endif
+
+<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/marketing-consent.css') }}">

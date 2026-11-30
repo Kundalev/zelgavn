@@ -1,5 +1,11 @@
 @extends('index2024.layouts.premium_layout', ['body_class' => 'p-apartments'])
 
+@if(!empty($windowsView))
+  @push('styles')
+    <link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/windows-view.css') }}">
+  @endpush
+@endif
+
 @php
     $today = now();
     $currentMonthDay = $today->format('m-d');
@@ -79,9 +85,9 @@
               <div class="b-quarter__left-sticky" data-tabs="true">
                 <div class="b-quarter__title-wrap-mobile"><span class="b-quarter__title">{{ $apartment->rooms }}-комнатная, {{ $apartment->square_value }} м²</span><span class="b-quarter__status">{{ $apartment->statusData()->title }}</span>
                 </div>
-                <div class="b-quarter__grid-wrap">
+                <div class="b-quarter__grid-wrap" style="position:relative">
                   <div class="b-quarter__scroll-x-wrap">
-                    <div class="b-tabs-wrap"><a class="b-tab-button js-act" data-tab-link="unfurnished">Без мебели</a><span class="b-dots"></span><a class="b-tab-button" data-tab-link="with_furniture">С мебелью</a><span class="b-dots"></span><a class="b-tab-button" data-tab-link="bonus_floor">План этажа</a><span class="b-dots"></span><a class="b-tab-button" data-tab-link="on_map">На карте</a>
+                    <div class="b-tabs-wrap"><a class="b-tab-button js-act" data-tab-link="unfurnished">Без мебели</a><span class="b-dots"></span><a class="b-tab-button" data-tab-link="with_furniture">С мебелью</a><span class="b-dots"></span><a class="b-tab-button" data-tab-link="bonus_floor">План этажа</a><span class="b-dots"></span><a class="b-tab-button" data-tab-link="on_map">На карте</a>@if(!empty($windowsView))<span class="b-dots"></span><a class="b-tab-button" data-tab-link="windows_plan">Вид из окон</a>@endif
                     </div>
                   </div>
                   <div class="b-quarter__content-wrap">
@@ -97,6 +103,13 @@
                       <div class="b-quarter-layout" data-sun-container="true"><img class="b-quarter-layout__img" src="{{ optional($floor->image)->getUrl('p_index') }}" data-sun-image="true" alt="" role="presentation"/><img class="b-quarter-layout__animated-sun" src="{{ asset('assets/index2024/img/slider-sun.svg') }}" data-animated-sun="data-animated-sun" alt="" role="presentation"/>
                       </div>
                     </div>
+                    @if(!empty($windowsView))
+                    <div class="b-tab-content" data-tab-content="windows_plan">
+                      <div class="b-quarter-layout">
+                        @include('index2024.apartments.partials.windows_view', ['windowsView' => $windowsView])
+                      </div>
+                    </div>
+                    @endif
                     <div class="b-tab-content" data-tab-content="on_map">
                       <div class="b-quarter-layout" data-sun-container="true">
                         <div class="b-quarter-map" id="premium-map" data-map-lat="{{ $apartment->houseType->map_lat }}" data-map-lng="{{ $apartment->houseType->map_lng }}" data-img-path="/assets/map">
@@ -161,6 +174,33 @@
                     @endif
 
                   </div>
+                </div>
+                <div style="padding:0 24px;">
+                  <button class="b-custom-accordion" data-custom-accordion="data-custom-accordion" type="button" aria-expanded="false">
+                    <div class="b-custom-accordion__head"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_7801_205)">
+                      <path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86807D" />
+                      <path d="M8.07129 8.07139C8.16699 7.65892 8.40375 7.29282 8.74067 7.03634C9.07758 6.77986 9.4935 6.64911 9.91656 6.66667C10.3858 6.64068 10.8463 6.80132 11.1976 7.11355C11.5488 7.42579 11.7624 7.86427 11.7916 8.33333C11.7916 9.58659 9.9999 10 9.9999 10.8333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86807D" />
+                      <path d="M10.1043 13.125C10.1043 13.1456 10.0982 13.1657 10.0868 13.1829C10.0753 13.2 10.0591 13.2133 10.04 13.2212C10.021 13.2291 10 13.2312 9.97984 13.2272C9.95963 13.2231 9.94107 13.2132 9.92651 13.1987C9.91194 13.1841 9.90202 13.1655 9.898 13.1453C9.89398 13.1251 9.89604 13.1042 9.90392 13.0851C9.91181 13.0661 9.92516 13.0498 9.94229 13.0384C9.95942 13.0269 9.97956 13.0208 10.0002 13.0208" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86807D" />
+                      <path d="M10 13.0208C10.0276 13.0208 10.0541 13.0318 10.0737 13.0513C10.0932 13.0709 10.1042 13.0974 10.1042 13.125" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86807D" />
+                      </g>
+                      <defs>
+                      <clipPath id="clip0_7801_205">
+                      <rect width="20" height="20" fill="white" />
+                      </clipPath>
+                      </defs>
+                      </svg><span>Примечание к планировке</span>
+                    </div>
+                    <div class="b-custom-accordion__content" data-custom-accordion-content="data-custom-accordion-content">
+                      <div class="b-custom-accordion__inner">
+                        <p>Графические материалы сформированы на основании эскизов и могут уточняться в проектной документации.</p>
+                        <p>Мебель, оборудование, бытовая техника, предметы интерьера, межкомнатные двери, а также направление открывания всех дверей изображены условно. Актуальная комплектация квартир приводится в договоре.</p>
+                        <p>На планах приведены варианты зонирования помещения будущим собственником — указано потенциальное количество комнат, а штриховой линией — возможное размещение перегородок и элементов зашивки инженерных коммуникаций (не выполняются). Информация о количестве комнат в соответствии с проектной документацией указывается в договоре.</p>
+                        <p>Площадь помещения указана согласно проекту, не учитывает отделку и строительные допуски, фактическая площадь может отличаться от указанной.</p>
+                        <p>Представленная информация, включая характеристики помещений, не является публичной офертой. Актуальную информацию о наличии, параметрах, стоимости и условиях приобретения уточняйте в офисе продаж.</p>
+                      </div>
+                    </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -478,7 +518,7 @@
               <div class="b-offer-carousel__carousel" data-offer-carousel="true" data-play="true" data-timeout="3000" data-slider-autoplay="false">
                 @foreach($apartment->houseType->realityTypes->first()->lifeScenarios as $scenario)
                 <div>
-                  <article class="b-card-offer b-card-offer_third b-custom-card" style="background-image: url({{ $scenario->mainImage->getUrl() }});">
+                  <article class="b-card-offer b-card-offer_third b-custom-card" style="background-image: url({{ $scenario->mainImage?->getUrl() }});">
                     <a class="b-card-offer__layout-link"></a>
                     <div class="b-custom-card__inner-top"><span class="b-custom-card__label">{{ $scenario->title }}</span><span class="b-custom-card__title">{{ $scenario->description }}</span>
                     </div>

@@ -71,14 +71,20 @@
 }
 
 /* Стили для тултипа квартала */
+#booklet-map .b-tooltip-plan-container{
+    margin-left: 0;
+}
+
 #booklet-map .b-tooltip-plan,
 #booklet-map-zoomed .b-tooltip-plan{
+    display: block;
     background-color: #fff;
     border-radius: 17px 17px 17px 6px;
     padding: 8px 11px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     border: 1px solid rgba(142, 156, 116, 0.2);
     text-align: left;
+    font-family: 'Lack', sans-serif;
 }
 
 #booklet-map .b-tooltip-plan__caption,

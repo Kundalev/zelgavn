@@ -1,5 +1,5 @@
 @php
-	$prefetched = $context === 'realty-type';
+	$prefetched = $context === 'realty-type' || (in_array($context, ['genplan', null], true) && $object->getAttribute('genplan_data_preloaded'));
 	$realtyType = $prefetched ? $object->realityTypes->first() : $object->getRealityType();
 	$quarterTitle = $prefetched ? optional($object->quarters->first())->shortTitle : $object->quarterTitle;
 	$availableApartmentsCount = $prefetched
@@ -37,10 +37,13 @@
 
 	$image = $object->mapBalloon ? optional($object->mapBalloon) : optional($object->mainImage);
 	$objectNumber = trim((string) optional($object->custom_attributes)->object_number);
+	if ($context === 'genplan' && isset($mapNumber) && $mapNumber !== '') {
+		$objectNumber = $mapNumber;
+	}
 @endphp
 <a href='{{ $object->href }}' class='b-s-choose-housing__point-link' data-point-map='true' data-mod='{{ $object->houseNumber }}' data-caption='{{ $object->houseTypeTitle }}' data-image='{{ $image->getUrl('balloon') }}' data-info='{{ $infoStr }}' data-apartmens='{{ $apartmentsStr }}' data-price='{{ $price }}' data-additionally='{{ $additionally }}'>
 	@if($context === 'genplan')
-		<span class="b-genplan-house-marker">
+		<span class="b-genplan-house-marker{{ isset($mapNumber) && $mapNumber !== '' ? ' b-genplan-house-marker_custom' : '' }}">
 			@if($objectNumber !== '')
 				<span class="b-genplan-house-marker__number">{{ $objectNumber }}</span>
 			@else

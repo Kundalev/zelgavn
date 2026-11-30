@@ -77,6 +77,7 @@ class MapController extends BaseController
             'points.*.id' => 'nullable|integer',
             'points.*.title' => 'nullable|string|max:255',
             'points.*.object_id' => 'nullable|integer',
+            'points.*.display_number' => ['nullable', 'string', 'max:32', 'regex:/\A[0-9]+(?:\.[0-9]+)*\z/'],
             'points.*.url' => 'nullable|string',
             'points.*.infrastructure_ids' => 'nullable|array',
             'points.*.infrastructure_ids.*' => 'nullable|exists:infrastructures,id',
@@ -97,6 +98,10 @@ class MapController extends BaseController
 
                     $point->coordinates = json_decode($it['coordinates']);
                     $point->coordinates_real = json_decode($it['coordinates_real']);
+
+                    if (array_key_exists('display_number', $it)) {
+                        $point->display_number = $it['display_number'];
+                    }
                     $point->url = $it['url'] ?? null;
 
                     $group = $this->findOrCreateInfrastructureGroup($it['object_id'] ?? null, $it['title']);
@@ -120,6 +125,10 @@ class MapController extends BaseController
 
                 $point->coordinates = json_decode($it['coordinates']);
                 $point->coordinates_real = json_decode($it['coordinates_real']);
+
+                if (array_key_exists('display_number', $it)) {
+                    $point->display_number = $it['display_number'];
+                }
 
                 if ($it['type'] === 'Infrastructure') {
                     $point->url = $it['url'] ?? null;

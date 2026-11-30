@@ -19,13 +19,7 @@
             <img class="b-label-title__icon" src="../img/flower.svg" alt="" role="presentation"/>
             <span>Забота о комфорте</span>
           </span>
-          <span class="b-title-2 b-title-2_content-md">
-            {{ $page->title ?? 'Готовые квартиры' }}<br>
-            <span class="text-l-beige">в Зеленой гавани</span>
-          </span>
-          <div class="b-s-comfortable-territory__text text-24-16">
-            <p>Подобрали для вас несколько вариантов квартир и таунхаус с разными планировками и сценариями жизни:</p>
-          </div>
+          @include('index2024.promo.hero_copy', ['page' => $page])
         </div>
       </div>
     </div>
@@ -55,87 +49,7 @@
   {{-- ============================================ --}}
   {{-- БЛОК С КВАРТИРАМИ                             --}}
   {{-- ============================================ --}}
-  <section class="b-complete-rooms">
-    <div class="l-container-fix-c">
-      <div class="b-complete-rooms__label">Количество комнат
-      </div>
-      <div class="b-complete-rooms__tabs-btns-wrap">
-        <button class="b-complete-rooms__tab-btn" data-tab-btn="all" data-tab-btn-active="true">Все
-        </button>
-        @if($apartment2Room)
-        <button class="b-complete-rooms__tab-btn" data-tab-btn="tab-2">2<span class="b-complete-rooms__desktop-visible">-комнатная</span>
-        </button>
-        @endif
-        @if($apartment3Room)
-        <button class="b-complete-rooms__tab-btn" data-tab-btn="tab-3">3<span class="b-complete-rooms__desktop-visible">-комнатная</span>
-        </button>
-        @endif
-        @if($apartment4Room)
-        <button class="b-complete-rooms__tab-btn" data-tab-btn="tab-4">4<span class="b-complete-rooms__desktop-visible">-комнатная</span>
-        </button>
-        @endif
-        @if($apartmentTownhouse)
-        <button class="b-complete-rooms__tab-btn" data-tab-btn="tab-townhouse">Таунхаусы
-        </button>
-        @endif
-      </div>
-    </div>
-    <div class="b-complete-rooms__tabs">
-      
-      {{-- ============================================= --}}
-      {{-- ТАБ "ВСЕ" (карточки)                         --}}
-      {{-- ============================================= --}}
-      <div class="b-complete-rooms__tab-container" data-tab-panel="all">
-        <div class="l-container">
-          <div class="b-complete-rooms__grid">
-            @php
-              $allApartments = array_filter([$apartment2Room, $apartment3Room, $apartment4Room, $apartmentTownhouse]);
-            @endphp
-            @foreach($allApartments as $apartment)
-              @include('index2024.apartments.uniq_card')
-            @endforeach
-          </div>
-        </div>
-      </div>
-
-      {{-- ============================================= --}}
-      {{-- 2-КОМНАТНАЯ                                    --}}
-      {{-- ============================================= --}}
-      @if($apartment2Room)
-      <div class="b-complete-rooms__tab-container" data-tab-panel="tab-2">
-        @include('index2024.promo.full_apartment', ['apartment' => $apartment2Room, 'description' => $description2Room, 'credits' => $credits])
-      </div>
-      @endif
-
-      {{-- ============================================= --}}
-      {{-- 3-КОМНАТНАЯ                                    --}}
-      {{-- ============================================= --}}
-      @if($apartment3Room)
-      <div class="b-complete-rooms__tab-container" data-tab-panel="tab-3">
-        @include('index2024.promo.full_apartment', ['apartment' => $apartment3Room, 'description' => $description3Room, 'credits' => $credits])
-      </div>
-      @endif
-
-      {{-- ============================================= --}}
-      {{-- 4-КОМНАТНАЯ                                    --}}
-      {{-- ============================================= --}}
-      @if($apartment4Room)
-      <div class="b-complete-rooms__tab-container" data-tab-panel="tab-4">
-        @include('index2024.promo.full_apartment', ['apartment' => $apartment4Room, 'description' => $description4Room, 'credits' => $credits])
-      </div>
-      @endif
-
-      {{-- ============================================= --}}
-      {{-- ТАУНХАУСЫ                                      --}}
-      {{-- ============================================= --}}
-      @if($apartmentTownhouse)
-      <div class="b-complete-rooms__tab-container" data-tab-panel="tab-townhouse">
-        @include('index2024.promo.full_apartment', ['apartment' => $apartmentTownhouse, 'description' => $descriptionTownhouse, 'credits' => $credits])
-      </div>
-      @endif
-      
-    </div>
-  </section>
+  @include('index2024.promo.selection')
 
   {{-- ============================================ --}}
   {{-- КОНСУЛЬТАЦИИ                                 --}}
@@ -238,6 +152,44 @@
   </div>
   @endforeach
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const promoTabs = document.querySelector('.b-complete-rooms');
+
+    if (!promoTabs) {
+        return;
+    }
+
+    const buttons = promoTabs.querySelectorAll('[data-promo-tab-btn]');
+    const panels = promoTabs.querySelectorAll('[data-promo-tab-panel]');
+
+    function activatePromoTab(tabName) {
+        buttons.forEach(function (button) {
+            if (button.getAttribute('data-promo-tab-btn') === tabName) {
+                button.setAttribute('data-tab-btn-active', 'true');
+            } else {
+                button.removeAttribute('data-tab-btn-active');
+            }
+        });
+
+        panels.forEach(function (panel) {
+            panel.style.display = panel.getAttribute('data-promo-tab-panel') === tabName
+                ? 'block'
+                : 'none';
+        });
+    }
+
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            activatePromoTab(button.getAttribute('data-promo-tab-btn'));
+        });
+    });
+
+    // Всегда открываем страницу в состоянии «Все».
+    activatePromoTab('all');
+});
+</script>
 
 <style>
  .l-header__wrap{

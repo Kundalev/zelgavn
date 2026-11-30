@@ -1,168 +1,124 @@
 let openModal;
-// let openCookies;
 let closeModal;
-let funcCookies = true;
-let analitCookies = true;
+let funcCookies = false;
+let analitCookies = false;
 
-document.addEventListener("DOMContentLoaded", function(event) {
-    // let modal = document.querySelector('.wrap-cookie');
-    let modal = document.querySelector('.cookies-start');
+document.addEventListener('DOMContentLoaded', function () {
+    const manager = window.ZGCookieConsent;
+    const banner = document.querySelector('.cookies-start');
+    const settings = document.querySelector('[data-popup-cookies]');
+    if (!manager || !banner || !settings) return;
+    const functional = settings.querySelector('[name="func"]');
+    const analytics = settings.querySelector('[name="adv"]');
+    let state = manager.get();
+    funcCookies = state.functional;
+    analitCookies = state.analytics;
+    functional.checked = funcCookies;
+    analytics.checked = analitCookies;
+    const initialBody = {
+        overflow: document.body.style.overflow,
+        height: document.body.style.height,
+        paddingRight: document.body.style.paddingRight
+    };
 
-
-    closeModal = function (modal) {
-        modal.classList.remove("active");
-        let opened = document.querySelector(".cookies-start.active");
-        if (!opened) {
-            document.querySelector("body").style = "";
-        }
-        setTimeout(() => {
-                modal.style.display = "none";
-                // window.location.reload();
-            }, 10
-        )
-
+    closeModal = function (element) {
+        if (!element) return;
+        element.classList.remove('active', 'show-modal');
+        element.style.display = 'none';
         document.body.classList.remove('js-disabled-page');
-    }
-
-    openModal = function (modal) {
-        // modal.style.display = "block";
-        setTimeout(() => {
-                modal.classList.add("active");
-            }, 10
-        )
-
+        Object.keys(initialBody).forEach(key => { document.body.style[key] = initialBody[key]; });
+    };
+    openModal = function (element) {
+        if (!element) return;
+        element.style.display = 'flex';
+        element.classList.add(element === settings ? 'show-modal' : 'active');
+    };
+    if (state.decided) {
+        closeModal(banner);
+    } else {
+        openModal(banner);
         document.body.classList.add('js-disabled-page');
+        document.body.style.overflow = 'hidden';
+    }
+    document.addEventListener('zg:cookie-consent', function (event) {
+        const next = event.detail;
+        functional.checked = next.functional;
+        analytics.checked = next.analytics;
+        funcCookies = next.functional;
+        analitCookies = next.analytics;
+        if (next.decided) closeModal(banner);
+    });
+    functional.addEventListener('change', () => { funcCookies = functional.checked; });
+    analytics.addEventListener('change', () => { analitCookies = analytics.checked; });
+
+    function saveChoice(all, reject) {
+        const f = reject ? false : (all ? true : functional.checked);
+        const a = reject ? false : (all ? true : analytics.checked);
+        if (!manager.save(f, a)) return;
+        funcCookies = f;
+        analitCookies = a;
+        functional.checked = f;
+        analytics.checked = a;
+        closeModal(settings);
+        closeModal(banner);
     }
 
-    let div = document.createElement('div');
-    div.style.overflowY = 'scroll';
-    div.style.width = '50px';
-    div.style.height = '50px';
-    document.body.append(div);
-    let scrollWidth = div.offsetWidth - div.clientWidth;
-    div.remove();
-
-    let chCoo = getCookie('ACCEPT_COOKIES');
-    // let cookiesStart = document.querySelector(".cookies-start");
-
-    if (modal && !chCoo) {
-        openModal(modal);
-        document.querySelector("body").style.overflow = "hidden";
-        document.querySelector("body").style.height = "100vw";
-        document.querySelector("body").style.paddingRight = scrollWidth + "px";
-    }
-
-    let cookiesSet = document.querySelectorAll(".js-close-cookies");
-    if (cookiesSet.length) {
-        cookiesSet.forEach(btn => {
-
-
-            btn.onclick = (e) => {
-                e.preventDefault();
-
-
-                // let cookiesExpiresModal = new Date(Date.now() + 86400e3);
-
-
-                let cookiesExpiresModal = new Date(Date.now() + 86400e3 * 360);
-
-                if (funcCookies && analitCookies) {
-                    cookiesExpiresModal = new Date(Date.now() + 86400e3 * 360)
-                }
-
-                if (btn.closest('.js-class__agreement')) {
-                    funcCookies = true;
-                    analitCookies = true;
-                }
-
-                setCookie('ACCEPT_COOKIES', '1', {expires: cookiesExpiresModal, path: '/'});
-                if (funcCookies === true) {
-                    setCookie('ACCEPT_COOKIES_FUNC', '1', {expires: cookiesExpiresModal, path: '/'});
-                } else {
-                    setCookie('ACCEPT_COOKIES_FUNC', '0', {expires: cookiesExpiresModal, path: '/'});
-                }
-                if (analitCookies === true) {
-                    setCookie('ACCEPT_COOKIES_ANALIT', '1', {expires: cookiesExpiresModal, path: '/'});
-                } else {
-                    setCookie('ACCEPT_COOKIES_ANALIT', '0', {expires: cookiesExpiresModal, path: '/'});
-                }
-                closeModal(modal);
-                closeModal(document.querySelector('[data-popup-cookies]'));
-                // closeModal(cookiesModal);
-                
-                // deleteProhibitedCookies(funcCookies, analitCookies);
-            }
-        })
-    }
-
-    let startBtnIgnore = document.querySelector(".js-class__disagreement");
-    if (startBtnIgnore) {
-        startBtnIgnore.onclick = (e) => {
-            // sessionStorage['decl'] = '1';
-            deleteCookie('ACCEPT_COOKIES');
-            deleteCookie('ACCEPT_COOKIES_FUNC');
-            deleteCookie('ACCEPT_COOKIES_ANALIT');
-            closeModal(modal);
+    document.querySelectorAll('.js-close-cookies').forEach(button => {
+        button.onclick = function (event) {
+            event.preventDefault();
+            saveChoice(!!button.closest('.cookies-start'), false);
+        };
+    });
+    settings.querySelector('form')?.addEventListener('submit', function (event) {
+        event.preventDefault();
+        saveChoice(false, false);
+    });
+    if (settings.matches('form')) settings.addEventListener('submit', function (event) {
+        event.preventDefault();
+        saveChoice(false, false);
+    });
+    document.querySelectorAll('[data-open-cookies-popup], [data-popup-cookies-close]').forEach(control => {
+        if (!control.matches('button')) {
+            control.setAttribute('role', 'button');
+            control.tabIndex = 0;
         }
-    }
-
-
-    let coockiesInp = document.querySelectorAll("[data-cookies-input]");
-
-    if (coockiesInp.length) {
-        coockiesInp.forEach(inp => {
-            // let parent = inp.closest(".cookies__check-wrap");
-            // let notif = parent.querySelector(".cookies__notification");
-            let attr = inp.getAttribute("data-type");
-
-            // setCookie('ACCEPT_COOKIES', '1', {expires: 30000000, path: '/'});
-            // setCookie('ACCEPT_COOKIES_FUNC', '1', {expires: 30000000, path: '/'});
-            // setCookie('ACCEPT_COOKIES_ANALIT', '1', {expires: 30000000, path: '/'});
-
-            // if(getCookie('ACCEPT_COOKIES') === '1'){
-            if (attr === "analit-cookies") {
-
-                if (getCookie('ACCEPT_COOKIES_ANALIT') === '0') {
-                    inp.checked = false;
-                    analitCookies = false;
-                } else {
-                    inp.checked = true;
-                    analitCookies = true;
-                }
-            } else if (attr === "func-cookies") {
-
-                if (getCookie('ACCEPT_COOKIES_FUNC') === '0') {
-                    inp.checked = false;
-                    funcCookies = false;
-                } else {
-                    inp.checked = true;
-                    funcCookies = true;
-                }
+    });
+    document.addEventListener('keydown', function (event) {
+        const control = event.target.closest('[data-open-cookies-popup], [data-popup-cookies-close]');
+        if (control && (event.key === ' ' || (event.key === 'Enter' && !control.matches('a[href], button')))) {
+            event.preventDefault();
+            control.click();
+        }
+    });
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('[data-cookie-reject]')) {
+            event.preventDefault();
+            saveChoice(false, true);
+            if (manager.get().decided) {
+                openModal(settings);
+                settings.querySelector('[data-tab-cookies].active')?.focus();
             }
-            // }
-
-
-            inp.onchange = (e) => {
-                if (inp.checked) {
-                    // notif.classList.add("hide");
-                    if (attr === "analit-cookies") {
-                        analitCookies = true;
-                    } else if (attr === "func-cookies") {
-                        funcCookies = true;
-                    }
-                } else {
-                    // notif.classList.remove("hide");
-                    if (attr === "analit-cookies") {
-                        analitCookies = false;
-                    } else if (attr === "func-cookies") {
-                        funcCookies = false;
-                    }
-                }
+        }
+        if (event.target.closest('[data-open-cookies-popup]')) {
+            event.preventDefault();
+            state = manager.get();
+            functional.checked = state.functional;
+            analytics.checked = state.analytics;
+            funcCookies = state.functional;
+            analitCookies = state.analytics;
+            openModal(settings);
+        }
+        if (event.target.closest('[data-popup-cookies-close]')) {
+            event.preventDefault();
+            closeModal(settings);
+            if (!manager.get().decided) {
+                openModal(banner);
+                document.body.classList.add('js-disabled-page');
+                document.body.style.overflow = 'hidden';
             }
-        });
-    }
-})
-
+        }
+    });
+});
 
 function deleteProhibitedCookies(funcCookies, analitCookies){
 	let allCookies = document.cookie.split(';')

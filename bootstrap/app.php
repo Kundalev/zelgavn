@@ -46,6 +46,7 @@ return Application::configure(basePath: dirname(__DIR__))
     	$middleware->append(Dev::class);
     	$middleware->append(UrlRedirects::class);
     	$middleware->append(RoistatMiddleware::class);
+    	$middleware->append(\App\Http\Middleware\PublicStructuredDataMiddleware::class);
 
 //		$middleware->validateCsrfTokens(except: [
 //			'*',

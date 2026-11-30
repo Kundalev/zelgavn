@@ -4,7 +4,7 @@
 			<img class="b-popup__img-mark-ball" src="/assets/index2024/img/mark-ball-green.svg" alt="" role="presentation"/>
 			<span class="b-title-3 b-popup__title text-green text-center">Ваша заявка успешно отправлена!</span>
 			<div class="text-center">
-				<p>Ближайшее время с вами <br/> свяжется наш менеджер</p>
+				<p>В ближайшее время с вами <br/> свяжется наш менеджер</p>
 			</div>
 		</div>
 	</div>

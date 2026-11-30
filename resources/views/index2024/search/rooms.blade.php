@@ -560,6 +560,7 @@
                 </div>
             </div>
         </div>
+        {{-- Local duplicate disabled: the shared layout provides the working invitation popup.
         <div class="im-popup" id="invitation" data-close-popup="true" data-static="true">
             <div class="im-popup-inside">
                 <div class="b-popup"><a class="b-popup__close">&#10008;</a>
@@ -584,6 +585,7 @@
                 </div>
             </div>
         </div>
+        --}}
 	<style>
 		.bg-white{
 			background-color: #fff;

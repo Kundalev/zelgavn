@@ -461,3 +461,23 @@ test('admin preview cuts an apartment along its entrance outline the same way as
     assert.ok(Math.abs(geometry.visibleShare([block(0, 0, 10, 10)], [block(-5, -5, 20, 20)], [block(-5, -5, 10, 20)]) - .5) < .05);
     assert.equal(geometry.cutMarkup('wol-cut-1', [block(0, 0, 10, 10)], []).open, '<g clip-path="url(#wol-cut-1-body)">');
 });
+
+test('house schemes put every floor on the level of its number', () => {
+    const geometry = loadPerspectiveMath();
+    const ids = (floors) => Array.from(floors || [], (floor) => floor.id);
+    // 7.16, entrance 2: no flats on the 1st floor (a commercial one), floors 2-7 stand on levels 2-7
+    const second = geometry.floorLevels({floors: [2, 3, 4, 5, 6, 7].map((number) => ({id: 700 + number, floorNumber: number}))});
+    assert.equal(second.top, 7);
+    assert.equal(second.levels[1], undefined);
+    assert.deepEqual(ids(second.levels[2]), [702]);
+    assert.deepEqual(ids(second.levels[7]), [707]);
+    // two floors of one entrance with one number share that level, the level they left stays empty
+    const clash = geometry.floorLevels({floors: [{id: 1, floorNumber: 1}, {id: 2, floorNumber: 2}, {id: 4, floorNumber: 4}, {id: 3, floorNumber: 4}]});
+    assert.equal(clash.top, 4);
+    assert.equal(clash.levels[3], undefined);
+    assert.deepEqual(ids(clash.levels[4]), [3, 4]);
+    // a floor without a number goes above the numbered ones
+    const loose = geometry.floorLevels({floors: [{id: 5, floorNumber: 1}, {id: 6, floorNumber: null}]});
+    assert.equal(loose.top, 2);
+    assert.deepEqual(ids(loose.levels[2]), [6]);
+});

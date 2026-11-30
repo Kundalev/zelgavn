@@ -1,0 +1,41 @@
+<?php
+return [
+    'enabled' => true,
+    'origin' => 'https://zelgavan.by',
+    'name' => 'Зеленая гавань',
+    'legal_name' => 'ООО «Зелёная гавань»',
+    'tax_id' => '691797838',
+    'language' => 'ru-BY',
+    'telephone' => '+375293807090',
+    'logo' => 'https://zelgavan.by/assets/index2024/img/logo-colored.svg',
+    'project_name' => 'ЖК «Зеленая гавань»',
+    'project_description' => 'Жилой комплекс рядом с Минском, в окружении природного заказника Стиклево. Квартиры и индивидуальные дома различных форматов.',
+    'office' => [
+        'name' => 'Офис продаж ЖК «Зеленая гавань»',
+        'streetAddress' => 'Бульвар Зеленой гавани, 5',
+        'addressRegion' => 'Минская область',
+        'addressCountry' => 'BY',
+        'latitude' => 53.8927333,
+        'longitude' => 27.7419323,
+    ],
+    'developer' => ['name' => 'А-100 Девелопмент', 'url' => 'https://a-100development.by/'],
+    'max_items' => 60,
+    'max_media' => 30,
+    // Audit metadata only, not Schema.org properties.
+    'verified_on' => '2026-11-02',
+    'sources' => [
+        'https://zelgavan.by/',
+        'https://zelgavan.by/contacts',
+        'https://zelgavan.by/about-developer',
+        'https://zelgavan.by/pages/privacy_policy',
+        'https://zelgavan.by/pages/usloviya-obrabotki',
+    ],
+    'omissions' => [
+        'Opening hours conflict between the main contacts block and mobile navigation; omit until reconciled.',
+        'Sales-office address is not asserted to be the legal registered address.',
+        'No per-listing legal seller verified; publisher is not silently used as seller.',
+        'No general sales email, founding date, ratings, awards or corporate ownership inferred.',
+        'Whole-complex coordinates and Leaflet image coordinates are not office GPS coordinates.',
+        'Prices, stock, housing areas and dates are extracted from the current page, not this profile.',
+    ],
+];

@@ -284,7 +284,10 @@ class Controller extends BaseController
     }
     
 	public static function updateOrCreateApartment($houstype, $apartmentGuid, $data){
-		$apartment = Apartment::where('ecrm_api_id', $apartmentGuid)->first();
+		$apartment = Apartment::where('ecrm_api_id', $apartmentGuid)
+			->whereHas('floor', function (Builder $query) use ($houstype) {
+				$query->where('hous_type_id', $houstype->getKey());
+			})->first();
 		if(!$apartment){
 			return false;
 			$apartment = new Apartment();
@@ -392,7 +395,7 @@ class Controller extends BaseController
     	$siteStatus = self::getSiteStatus($statusCode);
 		if(!$siteStatus) return false;
 		
-		$apartment = Apartment::where('ecrm_api_id', $apartmentGuid)->first();
+		$apartment = Apartment::where('ecrm_api_id', $apartmentGuid)->whereHas('floor')->first();
 		if(!$apartment) return false;
 		
 		if($statusCode == 4){

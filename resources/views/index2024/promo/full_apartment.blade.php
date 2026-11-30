@@ -387,6 +387,7 @@
                     name="radio" 
                     data-p1_percent="{{ $credit->p1_percent }}" 
                     data-p1_duration="{{ $credit->p1_duration }}" 
+                    data-delay="{{ (int) ($credit->delay ?? 0) }}"
                     data-p2_percent="{{ $credit->p2_percent }}" 
                     data-duration="{{ $credit->duration / 12 }}" 
                     data-payment_type="{{ $credit->is_annuity ? 'annuit' : ($credit->is_differentiated ? 'diff' : '') }}"

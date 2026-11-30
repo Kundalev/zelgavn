@@ -36,7 +36,22 @@ class HousTypeController extends Controller
         return [
             'title' => 'required',
             'square_value' => 'numeric',
+            // delivery dates: quarter 1-4 + year, both or neither
+            'custom_attributes.finish_quarter' => 'nullable|integer|between:1,4|required_with:custom_attributes.finish_year',
+            'custom_attributes.finish_year' => 'nullable|integer|between:2000,2100|required_with:custom_attributes.finish_quarter',
+            'custom_attributes.complete_quarter' => 'nullable|integer|between:1,4|required_with:custom_attributes.complete_year',
+            'custom_attributes.complete_year' => 'nullable|integer|between:2000,2100|required_with:custom_attributes.complete_quarter',
         ];
+    }
+
+    protected function validateStore(Request $request, $model)
+    {
+        $names = is_array(__('labels')) ? __('labels') : [];
+        $names['custom_attributes.finish_quarter'] = 'Дата сдачи дома: квартал';
+        $names['custom_attributes.finish_year'] = 'Дата сдачи дома: год';
+        $names['custom_attributes.complete_quarter'] = 'Срок сдачи: квартал';
+        $names['custom_attributes.complete_year'] = 'Срок сдачи: год';
+        return $this->validate($request, $this->getStoreValidationRules($request, $model), [], $names);
     }
 
     protected function save(Request $request, $model)

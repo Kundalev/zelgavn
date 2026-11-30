@@ -835,6 +835,7 @@
         floorPolygonsAtLevel: floorPolygonsAtLevel,
         floorPolygonLayersAtLevel: floorPolygonLayersAtLevel,
         occludedConeLayers: occludedConeLayersMarkup,
+        floorLevels: entranceFloorLevels,
     };
 
     function loadLeaflet() {
@@ -974,6 +975,42 @@
             '</a>';
     }
 
+    // Floors stand on the level of their number, not of their order in the entrance: an entrance without flats on the
+    // ground floor (a commercial first floor) starts at its 2nd level, a floor missing in the data leaves an empty
+    // cell, two floors of one entrance with one number are flagged (their data needs fixing). Floors without a number
+    // go above the numbered ones.
+    function entranceFloorLevels(entrance) {
+        const levels = {};
+        const unnumbered = [];
+        let top = 0;
+        (entrance.floors || []).slice().sort(function (left, right) {
+            return Number(left.id) - Number(right.id);
+        }).forEach(function (floor) {
+            const number = Number(floor.floorNumber);
+            if (floor.floorNumber != null && Number.isInteger(number) && number >= 1) {
+                (levels[number] = levels[number] || []).push(floor);
+                top = Math.max(top, number);
+            } else {
+                unnumbered.push(floor);
+            }
+        });
+        unnumbered.forEach(function (floor) {
+            top += 1;
+            levels[top] = [floor];
+        });
+        return {levels: levels, top: top};
+    }
+
+    function missingLevelTitle(entrance, level) {
+        return entrance.label + ' · ' + level + ' этаж: в доме нет этого этажа с квартирами';
+    }
+
+    function duplicateLevelTitle(entrance, level, floors) {
+        return entrance.label + ' · ' + floors.length + ' этажа с номером ' + level + ': ' + floors.map(function (floor) {
+            return floor.title || ('id ' + floor.id);
+        }).join(', ') + '. Проверьте номер подъезда и этажа у этих этажей.';
+    }
+
     function houseOutlineMarkup(root, data) {
         const entrances = data.entrances || [];
         if (!entrances.length) return '';
@@ -983,71 +1020,82 @@
         const floorHeight = 66;
         const topMargin = 54;
         const bottomMargin = 54;
-        const maxFloorCount = Math.max.apply(null, entrances.map(function (entrance) { return entrance.floors.length; }).concat([1]));
+        const placed = entrances.map(function (entrance) {
+            return {entrance: entrance, floorLevels: entranceFloorLevels(entrance)};
+        });
+        const maxLevel = Math.max.apply(null, placed.map(function (item) { return item.floorLevels.top; }).concat([1]));
+        const levelY = function (level) { return topMargin + (maxLevel - level) * floorHeight; };
         const buildingWidth = entrances.length * columnWidth;
-        const baseY = topMargin + maxFloorCount * floorHeight;
+        const baseY = topMargin + maxLevel * floorHeight;
         const totalWidth = buildingWidth + margin * 2;
         const totalHeight = baseY + bottomMargin;
-        const sortedEntrances = entrances.map(function (entrance) {
-            return {
-                entrance: entrance,
-                floors: entrance.floors.slice().sort(function (left, right) {
-                    return Number(right.floorNumber || 0) - Number(left.floorNumber || 0);
-                }),
-            };
-        });
 
         const outline = [];
-        sortedEntrances.forEach(function (item, index) {
+        placed.forEach(function (item, index) {
             const x1 = margin + index * columnWidth;
             const x2 = x1 + columnWidth;
-            const topY = topMargin + (maxFloorCount - item.floors.length) * floorHeight;
+            const topY = levelY(Math.max(1, item.floorLevels.top));
             if (!index) outline.push('M ' + margin + ' ' + baseY, 'L ' + x1 + ' ' + topY);
             outline.push('L ' + x2 + ' ' + topY);
-            if (index < sortedEntrances.length - 1) {
-                const nextTopY = topMargin + (maxFloorCount - sortedEntrances[index + 1].floors.length) * floorHeight;
-                outline.push('L ' + x2 + ' ' + nextTopY);
+            if (index < placed.length - 1) {
+                outline.push('L ' + x2 + ' ' + levelY(Math.max(1, placed[index + 1].floorLevels.top)));
             }
         });
         outline.push('L ' + (margin + buildingWidth) + ' ' + baseY, 'Z');
 
-        const floorRows = sortedEntrances.map(function (item, entranceIndex) {
-            const entranceX = margin + entranceIndex * columnWidth;
-            const offset = maxFloorCount - item.floors.length;
-            const rows = item.floors.map(function (floor, floorIndex) {
-                const y = topMargin + (offset + floorIndex) * floorHeight;
-                const preview = floor.preview || {apartments: [], directions: []};
-                const apartments = (preview.apartments || []).slice().sort(function (left, right) {
-                    return (left.bbox.minX - right.bbox.minX) || (left.bbox.minY - right.bbox.minY);
-                });
-                const directionMap = {};
-                (preview.directions || []).forEach(function (direction) {
-                    const key = String(direction.apartmentId);
-                    directionMap[key] = directionMap[key] || [];
-                    if (!directionMap[key].some(function (item) { return item.direction === direction.direction; })) {
-                        directionMap[key].push({direction: direction.direction, azimuth: direction.azimuth});
-                    }
-                });
-                const numberWidth = 34;
-                const apartmentWidth = (columnWidth - numberWidth) / Math.max(1, apartments.length);
-                const units = apartments.map(function (apartment, apartmentIndex) {
-                    const unitX = entranceX + numberWidth + apartmentIndex * apartmentWidth;
-                    const directions = directionMap[String(apartment.apartmentId)] || [];
-                    return '<g class="wol-house-outline__apartment-unit" data-wol-house-apartment data-entrance-key="' + escapeHtml(item.entrance.entranceKey) + '" data-floor-id="' + floor.id + '" data-apartment-id="' + apartment.apartmentId + '" data-apartment-slot="' + apartmentIndex + '">' +
-                        '<rect class="wol-house-outline__unit" x="' + unitX + '" y="' + y + '" width="' + apartmentWidth + '" height="' + floorHeight + '"></rect>' +
-                        '<text class="wol-house-outline__apartment" x="' + (unitX + apartmentWidth / 2) + '" y="' + (y + 27) + '">' + escapeHtml(apartment.label) + '</text>' +
-                        '<text class="wol-house-outline__direction" x="' + (unitX + apartmentWidth / 2) + '" y="' + (y + 48) + '">' + escapeHtml(directions.map(function (direction) { return direction.direction; }).join(' + ') || '—') + '</text></g>';
-                }).join('');
-                const statusClass = floor.stale ? 'stale' : floor.status;
-                const label = floor.floorNumber == null ? '—' : floor.floorNumber;
-                return '<g class="wol-house-outline__floor wol-house-outline__floor--' + escapeHtml(statusClass) + '">' +
-                    '<title>' + escapeHtml(item.entrance.label + ' · ' + (floor.title || ('Этаж ' + label)) + ' · квартир/мест ' + floor.apartmentCount + ' · стен ' + floor.markedWallCount) + '</title>' +
-                    '<rect class="wol-house-outline__floor-bg" x="' + entranceX + '" y="' + y + '" width="' + columnWidth + '" height="' + floorHeight + '"></rect>' +
-                    '<text class="wol-house-outline__floor-number" x="' + (entranceX + numberWidth / 2) + '" y="' + (y + floorHeight / 2 + 5) + '">' + escapeHtml(label) + '</text>' + units + '</g>';
+        const numberWidth = 34;
+        const floorRowMarkup = function (item, floor, entranceX, y) {
+            const preview = floor.preview || {apartments: [], directions: []};
+            const apartments = (preview.apartments || []).slice().sort(function (left, right) {
+                return (left.bbox.minX - right.bbox.minX) || (left.bbox.minY - right.bbox.minY);
+            });
+            const directionMap = {};
+            (preview.directions || []).forEach(function (direction) {
+                const key = String(direction.apartmentId);
+                directionMap[key] = directionMap[key] || [];
+                if (!directionMap[key].some(function (item) { return item.direction === direction.direction; })) {
+                    directionMap[key].push({direction: direction.direction, azimuth: direction.azimuth});
+                }
+            });
+            const apartmentWidth = (columnWidth - numberWidth) / Math.max(1, apartments.length);
+            const units = apartments.map(function (apartment, apartmentIndex) {
+                const unitX = entranceX + numberWidth + apartmentIndex * apartmentWidth;
+                const directions = directionMap[String(apartment.apartmentId)] || [];
+                return '<g class="wol-house-outline__apartment-unit" data-wol-house-apartment data-entrance-key="' + escapeHtml(item.entrance.entranceKey) + '" data-floor-id="' + floor.id + '" data-apartment-id="' + apartment.apartmentId + '" data-apartment-slot="' + apartmentIndex + '">' +
+                    '<rect class="wol-house-outline__unit" x="' + unitX + '" y="' + y + '" width="' + apartmentWidth + '" height="' + floorHeight + '"></rect>' +
+                    '<text class="wol-house-outline__apartment" x="' + (unitX + apartmentWidth / 2) + '" y="' + (y + 27) + '">' + escapeHtml(apartment.label) + '</text>' +
+                    '<text class="wol-house-outline__direction" x="' + (unitX + apartmentWidth / 2) + '" y="' + (y + 48) + '">' + escapeHtml(directions.map(function (direction) { return direction.direction; }).join(' + ') || '—') + '</text></g>';
             }).join('');
-            const topY = topMargin + offset * floorHeight;
+            const statusClass = floor.stale ? 'stale' : floor.status;
+            const label = floor.floorNumber == null ? '—' : floor.floorNumber;
+            return '<g class="wol-house-outline__floor wol-house-outline__floor--' + escapeHtml(statusClass) + '">' +
+                '<title>' + escapeHtml(item.entrance.label + ' · ' + (floor.title || ('Этаж ' + label)) + ' · квартир/мест ' + floor.apartmentCount + ' · стен ' + floor.markedWallCount) + '</title>' +
+                '<rect class="wol-house-outline__floor-bg" x="' + entranceX + '" y="' + y + '" width="' + columnWidth + '" height="' + floorHeight + '"></rect>' +
+                '<text class="wol-house-outline__floor-number" x="' + (entranceX + numberWidth / 2) + '" y="' + (y + floorHeight / 2 + 5) + '">' + escapeHtml(label) + '</text>' + units + '</g>';
+        };
+        const floorRows = placed.map(function (item, entranceIndex) {
+            const entranceX = margin + entranceIndex * columnWidth;
+            const rows = [];
+            for (let level = item.floorLevels.top; level >= 1; level -= 1) {
+                const y = levelY(level);
+                const floors = item.floorLevels.levels[level] || [];
+                if (!floors.length) {
+                    rows.push('<g class="wol-house-outline__floor wol-house-outline__floor--missing"><title>' + escapeHtml(missingLevelTitle(item.entrance, level)) + '</title>' +
+                        '<rect x="' + entranceX + '" y="' + y + '" width="' + columnWidth + '" height="' + floorHeight + '" style="fill:#f4f5f7;stroke:#c9ccd1;stroke-dasharray:5 4"></rect>' +
+                        '<text class="wol-house-outline__floor-number" x="' + (entranceX + numberWidth / 2) + '" y="' + (y + floorHeight / 2 + 5) + '" style="fill:#9aa0a6">' + level + '</text>' +
+                        '<text x="' + (entranceX + numberWidth + (columnWidth - numberWidth) / 2) + '" y="' + (y + floorHeight / 2 + 5) + '" text-anchor="middle" style="fill:#80868b;font-size:13px">нет квартир</text></g>');
+                    continue;
+                }
+                rows.push(floorRowMarkup(item, floors[0], entranceX, y));
+                if (floors.length > 1) {
+                    rows.push('<g class="wol-house-outline__floor-conflict"><title>' + escapeHtml(duplicateLevelTitle(item.entrance, level, floors)) + '</title>' +
+                        '<rect x="' + (entranceX + 1.5) + '" y="' + (y + 1.5) + '" width="' + (columnWidth - 3) + '" height="' + (floorHeight - 3) + '" style="fill:none;stroke:#c62828;stroke-width:3"></rect>' +
+                        '<text x="' + (entranceX + columnWidth - 6) + '" y="' + (y + 14) + '" text-anchor="end" style="fill:#c62828;font-size:11px;font-weight:700">' + floors.length + ' этажа с № ' + level + '</text></g>');
+                }
+            }
+            const topY = levelY(Math.max(1, item.floorLevels.top));
             const divider = entranceIndex ? '<line class="wol-house-outline__entrance-divider" x1="' + entranceX + '" y1="' + topY + '" x2="' + entranceX + '" y2="' + baseY + '"></line>' : '';
-            return rows + divider + '<text class="wol-house-outline__entrance-label" x="' + (entranceX + columnWidth / 2) + '" y="' + (baseY + 31) + '">' + escapeHtml(item.entrance.label) + '</text>';
+            return rows.join('') + divider + '<text class="wol-house-outline__entrance-label" x="' + (entranceX + columnWidth / 2) + '" y="' + (baseY + 31) + '">' + escapeHtml(item.entrance.label) + '</text>';
         }).join('');
 
         const northAngle = data.compass && data.compass.northAngleDeg != null ? Number(data.compass.northAngleDeg) : 0;
@@ -2466,20 +2514,34 @@
         const columnGap = 18;
         const headerHeight = 42;
         const floorHeight = 158;
-        const maxFloorCount = Math.max.apply(null, data.entrances.map(function (entrance) { return entrance.floors.length; }).concat([1]));
+        const placed = data.entrances.map(function (entrance) {
+            return {entrance: entrance, floorLevels: entranceFloorLevels(entrance)};
+        });
+        const maxLevel = Math.max.apply(null, placed.map(function (item) { return item.floorLevels.top; }).concat([1]));
         const totalWidth = data.entrances.length * columnWidth + Math.max(0, data.entrances.length - 1) * columnGap;
-        const totalHeight = headerHeight + maxFloorCount * floorHeight;
-        const drawing = data.entrances.map(function (entrance, entranceIndex) {
+        const totalHeight = headerHeight + maxLevel * floorHeight;
+        const drawing = placed.map(function (item, entranceIndex) {
             const x = entranceIndex * (columnWidth + columnGap);
-            const floors = entrance.floors.slice().sort(function (left, right) {
-                return Number(right.floorNumber || 0) - Number(left.floorNumber || 0);
-            });
-            const floorOffset = maxFloorCount - floors.length;
-            const floorDrawing = floors.map(function (floor, floorIndex) {
-                const y = headerHeight + (floorOffset + floorIndex) * floorHeight;
-                return houseFloorSvgMarkup(root, floor, northAngle, x, y, columnWidth, floorHeight - 8);
-            }).join('');
-            return '<g class="wol-house-assembly__entrance"><text class="wol-house-assembly__entrance-title" x="' + (x + columnWidth / 2) + '" y="25">' + escapeHtml(entrance.label) + '</text>' + floorDrawing + '</g>';
+            const cells = [];
+            for (let level = item.floorLevels.top; level >= 1; level -= 1) {
+                const y = headerHeight + (maxLevel - level) * floorHeight;
+                const floors = item.floorLevels.levels[level] || [];
+                if (!floors.length) {
+                    cells.push('<g class="wol-house-floor wol-house-floor--missing"><title>' + escapeHtml(missingLevelTitle(item.entrance, level)) + '</title>' +
+                        '<rect x="' + x + '" y="' + y + '" width="' + columnWidth + '" height="' + (floorHeight - 8) + '" rx="7" style="fill:#f4f5f7;stroke:#c9ccd1;stroke-dasharray:6 4"></rect>' +
+                        '<text x="' + (x + columnWidth / 2) + '" y="' + (y + (floorHeight - 8) / 2 + 5) + '" text-anchor="middle" style="fill:#80868b;font-size:13px">' + level + ' этаж · нет квартир</text></g>');
+                    continue;
+                }
+                const width = columnWidth / floors.length;
+                floors.forEach(function (floor, index) {
+                    cells.push(houseFloorSvgMarkup(root, floor, northAngle, x + index * width, y, width - (floors.length > 1 ? 4 : 0), floorHeight - 8));
+                });
+                if (floors.length > 1) {
+                    cells.push('<g class="wol-house-floor-conflict"><title>' + escapeHtml(duplicateLevelTitle(item.entrance, level, floors)) + '</title>' +
+                        '<rect x="' + (x - 2) + '" y="' + (y - 2) + '" width="' + (columnWidth + 4) + '" height="' + (floorHeight - 4) + '" rx="8" style="fill:none;stroke:#c62828;stroke-width:3"></rect></g>');
+                }
+            }
+            return '<g class="wol-house-assembly__entrance"><text class="wol-house-assembly__entrance-title" x="' + (x + columnWidth / 2) + '" y="25">' + escapeHtml(item.entrance.label) + '</text>' + cells.join('') + '</g>';
         }).join('');
         const svg = '<svg class="wol-house-assembly__svg" width="' + totalWidth + '" height="' + totalHeight + '" viewBox="0 0 ' + totalWidth + ' ' + totalHeight + '" role="img" aria-label="Единая служебная схема дома">' + drawing + '</svg>';
 

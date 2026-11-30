@@ -1,17 +1,17 @@
 <div class="cookies-start" style="display: flex;">
     <div class="form marketing-popup">
         <div class="popup-text-info__wrapper">
-            <div class="popup-text-info__text font_14">Для улучшения работы сайта и его взаимодействия с посетителем мы используем файлы cookie. Продолжая работу с сайтом, Вы разрешаете использование cookie-файлов. <a class="cookies-settings" data-open-cookies-popup="true"> Подробнее об этом</a></div>
+            <div class="popup-text-info__text font_14">Технические cookie обеспечивают работу сайта. Чат, аналитика и рекламные инструменты включаются только с вашего согласия. <a class="cookies-settings" href="#cookie-settings" role="button" data-open-cookies-popup="true">Настроить</a> · <a href="/pages/politika-obrabotki-fajlov-cookie" target="_blank" rel="noopener">Политика cookie</a></div>
         </div>
         <div class="popup-text-info__btn">
-            <span class="b-btn b-btn_md b-btn_beige snow-bg snow-top-third" data-open-cookies-popup="true">Отклонить</span>
-            <span class="b-btn b-btn_md b-btn_transparent js-close-cookies">Принять</span>
+            <button type="button" class="b-btn b-btn_md b-btn_beige snow-bg snow-top-third" data-cookie-reject="true" style="padding-left:8px;padding-right:8px;white-space:nowrap">Отклонить</button>
+            <button type="button" class="b-btn b-btn_md b-btn_transparent js-close-cookies" style="padding-left:8px;padding-right:8px;white-space:nowrap">Принять все</button>
         </div>
     </div>
 </div>
 <div class="cookies" style="display: flex;" data-popup-cookies="true">
     <form class="cookies__wrapper" data-gtm-form-interact-id="0">
-        <a class="cookies-close" data-popup-cookies-close="true">
+        <a class="cookies-close" href="#cookie-settings-close" role="button" aria-label="Закрыть настройки cookie" data-popup-cookies-close="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewbox="0 0 30 30" fill="none">
                 <path d="M22.8734 7.13716C22.3859 6.64966 21.5984 6.64966 21.1109 7.13716L14.9984 13.2372L8.88594 7.12466C8.39844 6.63716 7.61094 6.63716 7.12344 7.12466C6.63594 7.61216 6.63594 8.39966 7.12344 8.88716L13.2359 14.9997L7.12344 21.1122C6.63594 21.5997 6.63594 22.3872 7.12344 22.8747C7.61094 23.3622 8.39844 23.3622 8.88594 22.8747L14.9984 16.7622L21.1109 22.8747C21.5984 23.3622 22.3859 23.3622 22.8734 22.8747C23.3609 22.3872 23.3609 21.5997 22.8734 21.1122L16.7609 14.9997L22.8734 8.88716C23.3484 8.41216 23.3484 7.61216 22.8734 7.13716Z" fill="#8B8B8B"></path>
             </svg>
@@ -19,13 +19,13 @@
         <p class="cookies__title">Настройка файлов cookie</p>
         <div class="cookies-text">
             <p>
-                Вы можете настроить использование каждой категории файлов cookie, за исключением категории «технические (обязательные) cookie», для которой ваше согласие не требуется.
+                До первого выбора необязательные категории выключены. Технические cookie обеспечивают работу сессии, защиту форм и сохранение настроек; они включены постоянно. Функциональные и аналитические/целевые данные можно разрешать отдельно.
             </p>
             <p>
-                Сайт zelgavan.by запоминает Ваш выбор настроек на 1 год. По окончании этого периода сайт zelgavan.by снова запросит Ваше согласие. Вы вправе изменить свой выбор настроек cookie (в т.ч. отозвать согласие) в любое время в интерфейсе сайта.
+                Ваш выбор сохраняется на 360 дней. «Принять все» разрешает обе необязательные категории. «Отклонить» сохраняет отказ и открывает эти настройки: включите только нужные категории и нажмите «Сохранить мой выбор» либо закройте окно, чтобы оставить отказ.
             </p>
             <p>
-                Перед тем как совершить выбор настроек параметров использования файлов cookie Вы можете ознакомиться с нормами <a href="/pages/politika-obrabotki-fajlov-cookie" target="_blank" rel="noopener"> Политики в отношении файлов Cookie</a>, регулирующих обработку персональных данных.
+                Изменить выбор или отозвать согласие можно через «Настройка cookie» внизу страницы. Отключение уже загруженного сервиса перезагружает страницу. Подробнее о данных и сроках — в <a href="/pages/politika-obrabotki-fajlov-cookie" target="_blank" rel="noopener">политике cookie</a>.
             </p>        </div>
 
         <div class="cookies__tabs">
@@ -42,36 +42,36 @@
                         <span class="cookies__check_sq"></span>
                         <p class="cookies__check_title">Технические (обязательные) cookie-файлы</p>
                     </label>
-                    <p class="cookies__check_text">Данный тип файлов cookie требуется для обеспечения функционирования сайта и не подлежит отключению. Эти сookie-файлы не сохраняют какую-либо информацию о пользователе, которая может быть использована в маркетинговых целях или для учета посещаемых сайтов в сети Интернет. Такие данные пользователей не передаются в сторонние аналитические системы. Со списком данных файлов Вы можете ознакомиться <a href="/pages/politika-obrabotki-fajlov-cookie" target="_blank" rel="noopener"> здесь.</a></p>
+                    <p class="cookies__check_text">Сессия сайта, защита запросов и форм, а также сохранение выбранных настроек cookie. Эта категория не отключается в данном окне. <a href="/pages/politika-obrabotki-fajlov-cookie#cookie-technical" target="_blank" rel="noopener">Перечень и сроки хранения</a>.</p>
                 </div>
                 <div class="cookies__notification">
-                    <p>Отключение функциональных куки может привести к ограничению пользователя в доступе к определенным функциональным возможностям сайта.</p>
+                    <p>Необязательные функции и аналитические/целевые инструменты включаются только после вашего выбора в соответствующих вкладках.</p>
                 </div>
             </div>
             <div class="cookies__check-wrap" data-wrap="1">
                 <div class="cookies__check">
                     <label>
-                        <input class="cookies__check_inp" value="Y" name="func" data-type="func-cookies" type="checkbox" checked="" data-cookies-input="true">
+                        <input class="cookies__check_inp" value="Y" name="func" data-type="func-cookies" type="checkbox" data-cookies-input="true">
                         <span class="cookies__check_sq"></span>
                         <p class="cookies__check_title">Функциональные cookie-файлы</p>
                     </label>
-                    <p class="cookies__check_text">Данный тип файлов cookie является критически важным для работы отдельных страниц сайта и позволяет обеспечивать работу полезных функций сайта (например, использовать функции Яндекс Карт), запомнить предпочтения посетителей сайта, выбранные ими настройки, а также оценить работу веб-сайта и усовершенствовать взаимодействие пользователя с сайтом. Запретить хранение данного типа cookie-файлов можно непосредственно на интернет-сайте Общества либо в настройках браузера. Со списком данных файлов Вы можете ознакомиться <a href="/pages/politika-obrabotki-fajlov-cookie" target="_blank" rel="noopener"> здесь.</a></p>
+                    <p class="cookies__check_text">Дополнительные возможности, прежде всего онлайн-чат Jivo и его данные в локальном хранилище браузера. Чат загружается только при разрешении этой категории. <a href="/pages/politika-obrabotki-fajlov-cookie#cookie-functional" target="_blank" rel="noopener">Подробнее о функциональных данных</a>.</p>
                 </div>
                 <div class="cookies__notification">
-                    <p>Отключение аналитических/целевых куки не позволяет определять предпочтения пользователей сайта, в том числе наиболее и наименее популярные страницы и принимать меры по совершенствованию работы сайта исходя из предпочтений пользователей.</p>
+                    <p>При отключении этой категории онлайн-чат не загружается. Формы заявок, просмотр объектов и основные разделы сайта остаются доступны.</p>
                 </div>
             </div>
             <div class="cookies__check-wrap" data-wrap="2">
                 <div class="cookies__check">
                     <label>
-                        <input class="cookies__check_inp" value="Y" name="adv" data-type="analit-cookies" data-cookies-input="true" type="checkbox" checked="" data-gtm-form-interact-field-id="0">
+                        <input class="cookies__check_inp" value="Y" name="adv" data-type="analit-cookies" data-cookies-input="true" type="checkbox" data-gtm-form-interact-field-id="0">
                         <span class="cookies__check_sq"></span>
                         <p class="cookies__check_title">Аналитические/целевые cookie-файлы</p>
                     </label>
-                    <p class="cookies__check_text"></p>
+                    <p class="cookies__check_text">Статистика посещений, анализ источников обращений, коллтрекинг и рекламное измерение: Google, Яндекс Метрика, Roistat, Call-tracking.by, Meta, TikTok и LinkedIn. Эти инструменты включаются только при разрешении категории. <a href="/pages/politika-obrabotki-fajlov-cookie#cookie-analytics" target="_blank" rel="noopener">Перечень и сроки хранения</a>.</p>
                 </div>
-                <div class="cookies__notification hide">
-                    <p>Данные cookie-файлы позволяют подсчитывать количество и длительность посещений сайта, анализировать как посетители используют веб-сайт, что помогает нам оценивать и улучшать работу нашего веб-сайта, отображать актуальную для посетителей сайта рекламу. Запретить хранение данного типа cookie-файлов можно непосредственно на интернет-сайте Общества либо в настройках браузера. Со списком данных файлов Вы можете ознакомиться <a href="/pages/politika-obrabotki-fajlov-cookie" target="_blank" rel="noopener"> здесь.</a></p>
+                <div class="cookies__notification">
+                    <p>Отказ от аналитики и рекламы не блокирует отправку форм. Разрешение онлайн-чата настраивается отдельно во вкладке функциональных данных.</p>
                 </div>
             </div>
         </div>

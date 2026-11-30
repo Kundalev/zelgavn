@@ -12,6 +12,7 @@
                 <th>{{ __("labels.phone") }}</th>
                 <th>{{ __("labels.email") }}</th>
                 <th>{{ __("labels.message") }}</th>
+                <th>Рекламные согласия</th>
                 <th>{{ __("labels.source") }}</th>
                 <th>{{ __("labels.created_at") }}</th>
                 <th class="text-center"></th>
@@ -32,6 +33,9 @@
                         @else
                             {{ $model->message }}
                         @endif
+                    </td>
+                    <td style="white-space: normal; min-width: 220px;">
+                        @include('admin.user-requests.partials.marketing-consent', ['requestModel' => $model, 'compact' => true])
                     </td>
                     <td>
                         @if($model->referer)

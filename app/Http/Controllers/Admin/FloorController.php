@@ -49,6 +49,13 @@ class FloorController extends Controller
         return $model;
     }
     
+    protected function deleteActions(Request $request, $model)
+    {
+        if ($this->canDelete) {
+            app(\App\Services\HousingDeletionService::class)->deleteFloor($model);
+        }
+    }
+
      protected function getStoreValidationRules(Request $request, $model)
     {
         $rules = [];

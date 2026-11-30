@@ -254,7 +254,7 @@
                         <svg class="icon icon-trim ">
                             <use xlink:href="/img/sprite.svg#trim"></use>
                         </svg>
-                        <span>{{ implode(', ', $apartment->apartmentDecorations->pluck('title')->toArray()) }}</span>
+                        <span>Отделка: {{ implode(', ', $apartment->apartmentDecorations->pluck('title')->toArray()) }}</span>
                     </div>
                     @isset($apartment->apartmentTypes)
                         @foreach ($apartment->apartmentTypes as $type)

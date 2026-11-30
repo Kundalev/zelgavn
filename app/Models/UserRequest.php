@@ -15,5 +15,12 @@ class UserRequest extends Model
         'form_name',
         'referer',
         'json_data',
+        'marketing_consent',
     ];
+    protected $casts = ['marketing_consent' => 'array'];
+
+    public function getMarketingConsentSummaryAttribute(): string
+    {
+        return \App\Support\MarketingConsent::summary($this->marketing_consent);
+    }
 }
