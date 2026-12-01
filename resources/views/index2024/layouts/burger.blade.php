@@ -1,8 +1,8 @@
 @php
     $today = now();
     $currentMonthDay = $today->format('m-d');
-    $start = '12-01';
-    $end = '01-31';
+    $start = '11-01';
+    $end = '02-01';
 @endphp
 
 <div class="b-modal b-burger-menu" data-modal="burger-menu">
@@ -18,16 +18,10 @@
 		<div class="b-burger-menu__header-c">
 			@if(request()->is('/'))
 				<span class="b-logo">
-					@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-						<img class="b-logo__icon-cap_burger" src="/assets/index2024/img/snow-h.svg" alt="">
-					@endif
 					<img class="b-logo__icon" src="/assets/index2024/img/logo-white-second.svg" />
 				</span>
 			@else
 				<a class="b-logo" href="/">
-					@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-						<img class="b-logo__icon-cap_burger" src="/assets/index2024/img/snow-h.svg" alt="">
-					@endif
 					<img class="b-logo__icon" src="/assets/index2024/img/logo-white-second.svg" />
 				</a>
 			@endif
@@ -47,6 +41,9 @@
 			<span class="b-title-2">Город на природе </span>
 		</div>
 	</div>
+	@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
+		<img class="b-burger-spruce" src="/assets/index2024/img/winter/spruce-bl.png" alt="">
+	@endif
 </div>
 
 <div class="d-none">

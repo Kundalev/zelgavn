@@ -1,5 +1,9 @@
+@php
+    $winterMonthDay = now()->format('m-d');
+    $isWinterSeason = ($winterMonthDay >= '11-01') || ($winterMonthDay <= '02-01');
+@endphp
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru" lang="ru" class="">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru" lang="ru" class="{{ $isWinterSeason ? 'winter' : '' }}">
 <head>
     @include('index2024.layouts.meta')
     
@@ -15,6 +19,9 @@
 </head>
 
 <body class="{{ $body_class }}">
+@if($isWinterSeason && request()->is('/'))
+    @include('index2024.partials.preloader')
+@endif
 {{--	@if(!empty($_COOKIE['ACCEPT_COOKIES_ANALIT']))--}}
 		<!-- Google Tag Manager (noscript) -->
 		

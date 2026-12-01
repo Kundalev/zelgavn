@@ -31,13 +31,18 @@
 @php
     $today = now();
     $currentMonthDay = $today->format('m-d');
-    $start = '12-01';
-    $end = '01-31';
+    $start = '11-01';
+    $end = '02-01';
 @endphp
 
 @if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
 	<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/snow.min.css') }}"/>
 	<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/snow-fl.min.css') }}"/>
+	<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/main_winter.css') }}"/>
+	@if(request()->is('/'))
+		<link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/preloader.css') }}"/>
+	@endif
 @endif
 
 <link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/marketing-consent.css') }}">
+

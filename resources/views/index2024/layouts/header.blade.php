@@ -1,8 +1,8 @@
 @php
     $today = now();
     $currentMonthDay = $today->format('m-d');
-    $start = '12-01';
-    $end = '01-31';
+    $start = '11-01';
+    $end = '02-01';
 
     $favorite_count = count(session('favorites', []));
     $compare_count = count(session('compare', []));
@@ -38,16 +38,10 @@
 		<div class="l-header__c">
 			@if(request()->is('/'))
 				<span class="b-logo">
-					@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-						<img class="b-logo__icon-cap" src="/assets/index2024/img/snow-h.svg" alt="">
-					@endif
 					<img class="b-logo__icon" src="/assets/index2024/img/logo-colored.svg" alt="" role="presentation"/>
 				</span>
 			@else
 				<a class="b-logo" href="/">
-					@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-						<img class="b-logo__icon-cap" src="/assets/index2024/img/snow-h.svg" alt="">
-					@endif
 					<img class="b-logo__icon" src="/assets/index2024/img/logo-colored.svg" alt="" role="presentation"/>
 				</a>
 			@endif

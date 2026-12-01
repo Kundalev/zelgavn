@@ -3,8 +3,8 @@
 @php
     $today = now();
     $currentMonthDay = $today->format('m-d');
-    $start = '12-01';
-    $end = '01-31';
+    $start = '11-01';
+    $end = '02-01';
 
     $favorite_count = count(session('favorites', []));
     $compare_count = count(session('compare', []));
@@ -16,6 +16,13 @@
 			<source src="/assets/index2024/video/desktop.mp4" type="video/mp4" media="(min-width: 769px)">
 			<source src="/assets/index2024/video/mob.mp4" type="video/mp4" media="(max-width: 768px)">
 		</video>
+		@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
+			<div class="w-garland"></div>
+			<img class="w-hero__spruce w-hero__spruce--tr" src="/assets/index2024/img/winter/spruce-tr.png" alt="">
+			<img class="w-hero__spruce w-hero__spruce--bl" src="/assets/index2024/img/winter/spruce-bl.png" alt="">
+			<img class="w-hero__drift w-hero__drift--l" src="/assets/index2024/img/winter/snowdrift-left.png" alt="">
+			<img class="w-hero__drift w-hero__drift--r" src="/assets/index2024/img/winter/snowdrift-right.png" alt="">
+		@endif
 		<style>
 			@media(min-width:768px){
 				.hidden-desktop{
@@ -53,17 +60,11 @@
 			<div class="l-header__c">
 				@if(request()->is('/'))
 					<span class="b-logo">
-						@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-							<img class="b-logo__icon-cap cap-main" src="/assets/index2024/img/snow-h.svg" alt="">
-						@endif
 						<img class="b-logo__icon d-max-sm-none" src="/assets/index2024/img/logo-white.svg" />
 						<img class="b-logo__icon d-md-none" src="/assets/index2024/img/logo-white-second.svg" />
 					</span>
 				@else
 					<a class="b-logo" href="/">
-						@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-							<img class="b-logo__icon-cap cap-main" src="/assets/index2024/img/snow-h.svg" alt="">
-						@endif
 						<img class="b-logo__icon d-max-sm-none" src="/assets/index2024/img/logo-white.svg" />
 						<img class="b-logo__icon d-md-none" src="/assets/index2024/img/logo-white-second.svg" />
 					</a>
@@ -133,13 +134,24 @@
 	</section>
 	<section class="b-s-territory">
 		<div class="b-s-territory__top">
+			@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
+				<div class="w-intro__pattern"></div>
+			@endif
 			<div class="l-container-base">
 				<div class="b-s-territory__text">
 					{!! $territory->custom_attributes->before_content !!}
 				</div>
 			</div>
+			@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
+				<img class="w-intro__bird" src="/assets/index2024/img/winter/bullfinch.png" alt="">
+			@endif
 		</div>
-		<div class="b-s-territory__bg">
+		<div class="b-s-territory__bg" >
+			<style>
+				.b-s-territory__bg::before{
+					height: 0;
+				}
+			</style>
 			<span class="b-s-territory__clouds"></span>
 			<div class="b-map-ter" style="background-image: url(/assets/index2024/img/index-map.jpg)"></div>
 		</div>
@@ -328,7 +340,7 @@
 	@endif
 
 
-	<section class="b-s-developer" style="background-image: url(/assets/index2024/img/developer.png)">
+	<section class="b-s-developer">
 		<div class="l-container-base">
 			@if($service)
 				<div class="b-s-level">

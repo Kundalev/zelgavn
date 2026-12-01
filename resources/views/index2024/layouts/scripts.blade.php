@@ -1,8 +1,8 @@
 @php
     $today = now();
     $currentMonthDay = $today->format('m-d');
-    $start = '12-01';
-    $end = '01-31';
+    $start = '11-01';
+    $end = '02-01';
 @endphp
 
 <script src="{{ timed_asset('/assets/index2024/js/vendor.min.js') }}"></script>
@@ -10,14 +10,16 @@
 <script src="{{ timed_asset('/assets/index2024/js/client.min.js') }}"></script>
 <script src="{{ timed_asset('/assets/index2024/js/scripts.js') }}"></script>
 <script src="{{ timed_asset('/assets/index2024/js/cookies.js') }}"></script>
+
 <script type="text/plain" data-cookie-category="functional" src="//code.jivosite.com/widget/EASoWztJXy" async></script>
 
 
 @if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
 <script src="{{ timed_asset('/assets/index2024/js/Snow.js') }}"></script>
-<script>
-	new Snow ();
-</script>
+<script src="{{ timed_asset('/assets/index2024/js/main_winter.js') }}"></script>
+@if(request()->is('/'))
+<script src="{{ timed_asset('/assets/index2024/js/preloader.js') }}"></script>
+@endif
 @endif
 
 

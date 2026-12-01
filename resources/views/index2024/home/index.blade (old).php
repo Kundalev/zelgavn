@@ -42,17 +42,11 @@
 			<div class="l-header__c">
 				@if(request()->is('/'))
 					<span class="b-logo">
-						@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-							<img class="b-logo__icon-cap cap-main" src="/assets/index2024/img/snow-h.svg" alt="">
-						@endif
 						<img class="b-logo__icon d-max-sm-none" src="/assets/index2024/img/logo-white.svg" />
 						<img class="b-logo__icon d-md-none" src="/assets/index2024/img/logo-white-second.svg" />
 					</span>
 				@else
 					<a class="b-logo" href="/">
-						@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
-							<img class="b-logo__icon-cap cap-main" src="/assets/index2024/img/snow-h.svg" alt="">
-						@endif
 						<img class="b-logo__icon d-max-sm-none" src="/assets/index2024/img/logo-white.svg" />
 						<img class="b-logo__icon d-md-none" src="/assets/index2024/img/logo-white-second.svg" />
 					</a>
