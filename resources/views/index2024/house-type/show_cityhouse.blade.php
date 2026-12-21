@@ -94,11 +94,6 @@
                         @endforeach
                     </svg>
                 @endif
-                <a class="b-city-hero__scroll" href="{{ !empty($searchData) ? '#selection' : '#buy' }}" aria-label="Перейти к подбору квартир">
-                    <span class="b-btn-circle b-btn-circle_md b-btn-circle_white">
-                        <svg class="icon icon-scroll"><use xlink:href="/assets/index2024/img/sprite.svg#scroll"></use></svg>
-                    </span>
-                </a>
                 <a class="b-city-hero__zoom im-popup-link" data-id="house_item" aria-label="Открыть схему">
                     <span class="b-btn b-btn_round-lg b-btn_transparent-beige"><img src="/assets/index2024/img/loupe.svg" alt=""></span>
                 </a>
@@ -414,16 +409,16 @@
                 </div>
                 <div class="b-city-genplan__map-area">
                     <div class="b-city-genplan__tabs">
-                        <button class="b-city-genplan__tab _active" type="button" data-city-map-tab>{{ $houseType->title }}</button><i class="b-city-genplan__tabs-sep"></i>
-                        <a class="b-city-genplan__tab" href="{{ route('index.map.index') }}">Общий Генплан</a>
+                        <button class="b-city-genplan__tab _active" type="button" data-city-map-tab="cityhouse">{{ $houseType->title }}</button><i class="b-city-genplan__tabs-sep"></i>
+                        <button class="b-city-genplan__tab" type="button" data-city-map-tab="overview">Общий Генплан</button>
                     </div>
                     <div class="b-city-genplan__map" data-city-current-house="{{ $houseType->houseNumber }}">
                         <div class="b-map-inner" id="map-inner" data-img-path="/assets/map"></div>
                         <div class="b-city-genplan__zoom">
-                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-out="true" aria-label="Уменьшить">
+                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-out="true" data-city-map-zoom-out aria-label="Уменьшить">
                                 <svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                             </button>
-                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-in="true" aria-label="Увеличить">
+                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-in="true" data-city-map-zoom-in aria-label="Увеличить">
                                 <svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10H16M10 4V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                             </button>
                         </div>
@@ -443,6 +438,12 @@
                         <button class="b-city-genplan__panel-open" type="button" data-city-map-panel-open aria-label="Открыть фильтр">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7H20M7 12H17M10 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                         </button>
+                        <div class="b-city-genplan__plan b-s-plan-map" data-city-map-plan>
+                            <button class="b-btn-circle b-btn-circle_md b-btn-circle_l-beige b-s-plan-map__back" type="button" data-city-plan-back aria-label="Назад">
+                                <img class="b-btn-circle__icon" src="/assets/index2024/img/arr-l-dust.svg" alt="">
+                            </button>
+                            <div class="b-city-genplan__plan-map" data-city-map-plan-map data-img-path="/assets/map"></div>
+                        </div>
                     </div>
                 </div>
             </div>

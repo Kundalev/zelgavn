@@ -230,59 +230,207 @@
   if (mapPanelClose) mapPanelClose.addEventListener("click", () => setMapPanel(false));
   if (mapPanelOpen) mapPanelOpen.addEventListener("click", () => setMapPanel(true));
 
+  const mapRoot = document.querySelector(".b-city-genplan__map");
+  const mapCanvas = document.querySelector("[data-city-map-canvas]");
+  const mapInner = document.querySelector("#map-inner");
+  const mapPlan = document.querySelector("[data-city-map-plan]");
+  const mapPlanEl = document.querySelector("[data-city-map-plan-map]");
+  const mapPlanBack = document.querySelector("[data-city-plan-back]");
+  let mapScale = 1;
+  const setMapScale = (next) => {
+    if (!mapCanvas) return;
+    mapScale = Math.min(1.6, Math.max(1, next));
+    mapCanvas.style.transform = `scale(${mapScale})`;
+  };
+
+  let cityPlanLeaflet = null;
+  let cityPlanReset = null;
+  let cityPlanResize = null;
+  const initCityPlanMap = () => {
+    if (cityPlanLeaflet || !mapPlanEl || !window.L) return;
+    const imgPath = mapPlanEl.getAttribute("data-img-path") || "img/original/map";
+    const layer = L.tileLayer(`${imgPath}/{z}/{x}x{y}.jpg?v=${window.TILE_VERSION || ""}`, {
+      minZoom: 3,
+      maxZoom: 7,
+      attribution: "",
+      touchZoom: false,
+      doubleClickZoom: false,
+      tms: false,
+    });
+    let tooltipL = null;
+    let cityPlanMap = null;
+    const showPlanTooltip = (e) => {
+      const props = e.target.feature.properties || {};
+      const { name, caption, image_url } = props;
+      const { min_price, houses_count, parkings_count } = props.summary || {};
+      const isSoldOut = Number(houses_count) === 0 && Number(parkings_count) === 0;
+
+      tooltipL = L.tooltip({
+        permanent: true,
+        direction: "top",
+        opacity: 1,
+        arrow: false,
+      })
+        .setContent(
+          `<div class="b-tooltip-plan">
+            <div class="b-tooltip-plan__left">
+              ${!caption ? "" : `<span class="b-tooltip-plan__caption">${caption.replace(/^./, caption[0].toUpperCase())}</span>`}
+              <span class="b-title-5 b-tooltip-plan__mod">${name ? name.replace(/^./, name[0].toUpperCase()) : ""}</span>
+              ${
+                isSoldOut
+                  ? `<span class="b-tooltip-plan__sold">Продано</span>`
+                  : `<div class="b-tooltip-plan__wrap">
+                      <span class="b-tooltip-plan__label">В продаже:</span>
+                      ${min_price != null && Number(min_price) > 0 ? `<span class="b-tooltip-plan__price">от ${Number(min_price).toLocaleString("ru-RU")}$</span>` : ""}
+                      <div class="b-tooltip-plan__grid">
+                        <div class="b-tooltip-plan__item">
+                          <span class="b-tooltip-plan__item-name">Дома</span>
+                          <span class="b-tooltip-plan__item-value">${houses_count ?? 0}</span>
+                        </div>
+                        <div class="b-tooltip-plan__item">
+                          <span class="b-tooltip-plan__item-name">Паркинги</span>
+                          <span class="b-tooltip-plan__item-value">${parkings_count ?? 0}</span>
+                        </div>
+                      </div>
+                    </div>`
+              }
+            </div>
+            <div class="b-tooltip-plan__right">
+              ${image_url ? `<img class="b-tooltip-plan__img" src="${image_url}" alt="">` : `<img class="b-tooltip-plan__img" src="https://placehold.co/69x101" alt="">`}
+            </div>
+          </div>`,
+        )
+        .setLatLng(e.latlng)
+        .openOn(cityPlanMap);
+    };
+
+    const geoJSON = L.geoJSON(window.quartersData || [], {
+      style: {
+        fillColor: "white",
+        weight: 2,
+        opacity: 1,
+        color: "white",
+        fillOpacity: 0.48,
+        className: "b-s-plan-map__item",
+      },
+      coordsToLatLng: (latlng) => latlng,
+      onEachFeature: (feature, layer) => {
+        layer.on({
+          mouseover: showPlanTooltip,
+          mouseout: () => cityPlanMap.closeTooltip(tooltipL),
+          click: (e) => {
+            cityPlanMap.fitBounds(e.target.getBounds());
+            cityPlanMap.closeTooltip(tooltipL);
+            if (mapPlan) mapPlan.classList.add("js-act");
+          },
+        });
+      },
+    });
+
+    cityPlanMap = L.map(mapPlanEl, {
+      zoomSnap: 0.1,
+      doubleClickZoom: false,
+      layers: [layer, geoJSON],
+    }).setView([0, 0], 3);
+
+    const southWest = cityPlanMap.unproject([0, 4444], cityPlanMap.getMaxZoom());
+    const northEast = cityPlanMap.unproject([12000, 0], cityPlanMap.getMaxZoom());
+    const bounds = L.latLngBounds(southWest, northEast);
+    cityPlanMap.setMaxBounds(bounds);
+    cityPlanMap.scrollWheelZoom.disable();
+
+    const getCoverZoom = () => Number((cityPlanMap.getBoundsZoom(bounds, true) + 0.1).toFixed(1));
+    const zoom = getCoverZoom();
+    cityPlanMap.setMinZoom(zoom);
+    cityPlanMap.setView([83, -120], zoom);
+    cityPlanLeaflet = cityPlanMap;
+    window.cityPlanMap = cityPlanMap;
+    cityPlanReset = () => {
+      cityPlanMap.closeTooltip(tooltipL);
+      cityPlanMap.setView([83, -120], cityPlanMap.getMinZoom());
+    };
+    cityPlanResize = () => {
+      const nextMinZoom = getCoverZoom();
+      const currentZoom = cityPlanMap.getZoom();
+      cityPlanMap.setMinZoom(nextMinZoom);
+      if (currentZoom < nextMinZoom) {
+        cityPlanMap.setView([83, -120], nextMinZoom);
+      }
+    };
+    cityPlanMap.invalidateSize();
+  };
+
+  const setCityMapOverview = (overview) => {
+    if (mapRoot) mapRoot.classList.toggle("_overview", overview);
+    if (mapCanvas) mapCanvas.classList.toggle("_hidden", overview);
+    if (mapInner) mapInner.classList.toggle("_hidden", overview);
+    if (mapPlan) mapPlan.classList.toggle("_active", overview);
+    if (overview) setMapPanel(false);
+    if (!overview) return;
+    initCityPlanMap();
+    if (cityPlanLeaflet) {
+      requestAnimationFrame(() => cityPlanLeaflet.invalidateSize());
+    }
+  };
+
+  if (mapPlanBack) {
+    mapPlanBack.addEventListener("click", () => {
+      if (!cityPlanLeaflet || !mapPlan || !mapPlan.classList.contains("_active")) return;
+      mapPlan.classList.remove("js-act");
+      if (cityPlanReset) cityPlanReset();
+    });
+  }
+
   document.querySelectorAll("[data-city-map-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
       document
         .querySelectorAll("[data-city-map-tab]")
         .forEach((item) => item.classList.toggle("_active", item === tab));
+      setCityMapOverview(tab.getAttribute("data-city-map-tab") === "overview");
     });
   });
 
-  const genplanMap = document.querySelector(".b-city-genplan__map");
-  const currentHouse = (genplanMap ? genplanMap.dataset.cityCurrentHouse : "").trim();
+  const zoomOut = document.querySelector("[data-city-map-zoom-out]");
+  const zoomIn = document.querySelector("[data-city-map-zoom-in]");
+  const isOverviewMap = () => Boolean(mapPlan && mapPlan.classList.contains("_active"));
+  if (zoomOut) {
+    zoomOut.addEventListener("click", () => {
+      if (cityPlanLeaflet && isOverviewMap()) {
+        cityPlanLeaflet.zoomOut();
+        return;
+      }
+      setMapScale(mapScale - 0.15);
+    });
+  }
+  if (zoomIn) {
+    zoomIn.addEventListener("click", () => {
+      if (cityPlanLeaflet && isOverviewMap()) {
+        cityPlanLeaflet.zoomIn();
+        return;
+      }
+      setMapScale(mapScale + 0.15);
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    if (!cityPlanLeaflet || !isOverviewMap()) return;
+    cityPlanLeaflet.invalidateSize();
+    if (cityPlanResize) cityPlanResize();
+  });
+
   const cityToggle = document.querySelector("[data-city-map-cityhouses]");
   const infraToggle = document.querySelector("[data-city-map-infra]");
-
-  const getMarkerPoint = (icon) =>
-    icon.querySelector(".b-s-choose-housing__point-link, .b-s-territory-pointer");
-
   const syncMapMarkers = () => {
-    if (!genplanMap) return;
-
-    const showCities = Boolean(cityToggle && cityToggle.checked);
-    const showInfra = Boolean(infraToggle && infraToggle.checked);
-
-    genplanMap.querySelectorAll(".leaflet-marker-icon").forEach((icon) => {
-      const point = getMarkerPoint(icon);
-      if (!point) return;
-
-      const isHouse = point.classList.contains("b-s-choose-housing__point-link");
-      const isInfra = point.classList.contains("b-s-territory-pointer");
-      const mod = (point.getAttribute("data-mod") || "").trim();
-      const isCurrent = isHouse && currentHouse !== "" && mod === currentHouse;
-
-      let visible = true;
-      if (isCurrent) {
-        visible = true;
-      } else if (isHouse) {
-        visible = showCities;
-      } else if (isInfra) {
-        visible = showInfra;
-      }
-
-      icon.style.display = visible ? "" : "none";
+    document.querySelectorAll(".b-city-genplan__marker._city").forEach((marker) => {
+      marker.classList.toggle("_visible", Boolean(cityToggle && cityToggle.checked));
+    });
+    document.querySelectorAll(".b-city-genplan__marker._infra").forEach((marker) => {
+      marker.classList.toggle("_hidden", Boolean(infraToggle && !infraToggle.checked));
     });
   };
-
   if (cityToggle) cityToggle.addEventListener("change", syncMapMarkers);
   if (infraToggle) infraToggle.addEventListener("change", syncMapMarkers);
-  setTimeout(syncMapMarkers, 0);
-  window.addEventListener("load", syncMapMarkers);
-
-  const markerPane = genplanMap ? genplanMap.querySelector(".leaflet-marker-pane") : null;
-  if (markerPane && "MutationObserver" in window) {
-    new MutationObserver(syncMapMarkers).observe(markerPane, { childList: true });
-  }
+  syncMapMarkers();
 
 
   const formatsGrid = document.querySelector("[data-city-format-slider]");
