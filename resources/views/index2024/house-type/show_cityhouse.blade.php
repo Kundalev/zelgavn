@@ -12,7 +12,7 @@
     $floors = $floors ?? $houseType->floors()->orderBy('floor_number')->get();
     $stats = collect($ca->stats ?? [])->filter();
     $galleryImages = $houseType->sliderTopImages;
-    $heroImage = optional($houseType->mainImage)->getUrl('index') ?: optional($galleryImages->first())->getUrl('index');
+    $heroImage = optional($houseType->mainImage)->getUrl('') ?: optional($galleryImages->first())->getUrl('index');
     $gallery = $galleryImages->map(fn ($image) => $image->getUrl('index'))->filter()->values();
     if ($gallery->isEmpty() && $heroImage) {
         $gallery = collect([$heroImage]);
@@ -109,7 +109,7 @@
                         <div class="b-city-hero__chip"><span>Окончание строительства</span><i class="b-city-hero__chip-sep"></i><strong>{{ $ca->finish_date_str }}</strong></div>
                     @endif
                     @if($houseType->quarterTitle)
-                        <a class="b-city-hero__chip _green" href="{{ $houseType->map_link ?: '#genplan' }}"><span>Квартал «{{ $houseType->quarterTitle }}»</span><img src="/assets/index2024/img/arr-r.svg" alt=""></a>
+                        <span>Квартал «{{ $houseType->quarterTitle }}»</span><img src="/assets/index2024/img/arr-r.svg" alt="">
                     @endif
                 </div>
             </div>
