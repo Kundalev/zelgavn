@@ -420,17 +420,98 @@
 
   const cityToggle = document.querySelector("[data-city-map-cityhouses]");
   const infraToggle = document.querySelector("[data-city-map-infra]");
+  const currentHouseNumber = (mapRoot ? mapRoot.dataset.cityCurrentHouse : "").trim();
+  const infrastructureCategories = new Map(
+    (window.CityInfrastructureCategories || []).map((category) => [String(category.id), category])
+  );
+
+  const getMarkerPoint = (icon) =>
+    icon.querySelector(".b-s-choose-housing__point-link, .b-s-territory-pointer");
+
   const syncMapMarkers = () => {
-    document.querySelectorAll(".b-city-genplan__marker._city").forEach((marker) => {
-      marker.classList.toggle("_visible", Boolean(cityToggle && cityToggle.checked));
-    });
-    document.querySelectorAll(".b-city-genplan__marker._infra").forEach((marker) => {
-      marker.classList.toggle("_hidden", Boolean(infraToggle && !infraToggle.checked));
+    if (!mapInner) return;
+
+    const showCities = Boolean(cityToggle && cityToggle.checked);
+    const showInfra = Boolean(infraToggle && infraToggle.checked);
+
+    mapInner.querySelectorAll(".leaflet-marker-icon").forEach((icon) => {
+      const point = getMarkerPoint(icon);
+      if (!point) return;
+
+      const isHouse = point.classList.contains("b-s-choose-housing__point-link");
+      const isInfra = point.classList.contains("b-s-territory-pointer");
+      const mod = (point.getAttribute("data-mod") || "").trim();
+      const isCurrent = isHouse && currentHouseNumber !== "" && mod === currentHouseNumber;
+
+      let visible = true;
+      if (isCurrent) {
+        visible = true;
+      } else if (isHouse) {
+        visible = showCities;
+      } else if (isInfra) {
+        visible = showInfra;
+      }
+
+      icon.style.display = visible ? "" : "none";
     });
   };
+
+  const applyInfrastructureIcons = () => {
+    if (!mapInner) return;
+
+    mapInner.querySelectorAll(".b-s-territory-pointer").forEach((point) => {
+      if (point.dataset.cityInfraIconApplied) return;
+
+      let categoryId = point.getAttribute("data-infrastructure-category-id");
+      if (!categoryId) {
+        const groupObjects = point.getAttribute("data-group-objects");
+        if (groupObjects) {
+          try {
+            const objects = JSON.parse(groupObjects.replace(/&#39;/g, "'"));
+            const objectWithCategory = objects.find((item) => item.infrastructure_category_id);
+            if (objectWithCategory) {
+              categoryId = objectWithCategory.infrastructure_category_id;
+            }
+          } catch (error) {
+            categoryId = "";
+          }
+        }
+      }
+
+      const category = categoryId ? infrastructureCategories.get(String(categoryId)) : null;
+      const imageUrl = category
+        ? category.image_base64 || category.image_url
+        : point.getAttribute("data-image");
+
+      if (category && category.color) {
+        point.style.background = category.color;
+      }
+
+      if (!imageUrl) return;
+
+      const image = document.createElement("img");
+      image.className = "b-s-territory-pointer__img";
+      image.src = imageUrl;
+      image.alt = "";
+      point.replaceChildren(image);
+      point.dataset.cityInfraIconApplied = "1";
+    });
+  };
+
+  const syncMapContent = () => {
+    syncMapMarkers();
+    applyInfrastructureIcons();
+  };
+
   if (cityToggle) cityToggle.addEventListener("change", syncMapMarkers);
   if (infraToggle) infraToggle.addEventListener("change", syncMapMarkers);
-  syncMapMarkers();
+  setTimeout(syncMapContent, 0);
+  window.addEventListener("load", syncMapContent);
+
+  const markerPane = mapInner ? mapInner.querySelector(".leaflet-marker-pane") : null;
+  if (markerPane && "MutationObserver" in window) {
+    new MutationObserver(syncMapContent).observe(markerPane, { childList: true });
+  }
 
 
   const formatsGrid = document.querySelector("[data-city-format-slider]");

@@ -8,6 +8,8 @@
       data-title='{{ $object->title }}' 
       data-date='{{ $object->year ? $object->year.' г.' : '' }}' 
       data-tooltip-point-map='true'
+      data-infrastructure-category-id='{{ $object->infrastructure_category_id ?? "" }}'
+      data-image='{{ optional($object->mainImage)->getUrl("point") }}'
       @if($isGroup)
           data-group="true" 
           data-group-count="{{ $groupedCount }}"

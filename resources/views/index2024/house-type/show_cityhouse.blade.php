@@ -601,6 +601,7 @@
 
     @prepend('scripts')
         <script>
+            window.CityInfrastructureCategories = JSON.parse(@json($infrastructureCategoriesJson ?? '[]'));
             var innerMapPoints = JSON.parse(@json($mapPointsDataJson ?? '[]'));
         </script>
     @endprepend
