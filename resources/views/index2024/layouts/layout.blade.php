@@ -11,6 +11,7 @@
         @include('index2024.layouts.styles')
     @endpush
     @stack('styles')
+    @stack('page_styles')
     
     @push('heading_scripts')
         @include('index2024.layouts.heading_scripts')
@@ -57,5 +58,6 @@
         @include('index2024.layouts.scripts')
     @endpush
     @stack('scripts')
+    @stack('page_scripts')
 </body>
 </html>

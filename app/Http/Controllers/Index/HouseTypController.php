@@ -9,6 +9,11 @@ use App\Models\Apartment;
 use App\Models\ApartmentDecoration;
 use App\Models\ApartmentType;
 use App\Models\RealtyType;
+use App\Models\MapPoint;
+use App\Models\Infrastructure;
+use App\Models\InfrastructureGroup;
+use App\Services\GenplanHouseData;
+use Illuminate\Database\Eloquent\Collection;
 use App\Http\Controllers\CurrencyController;
 
 class HouseTypController extends Controller
@@ -43,6 +48,10 @@ class HouseTypController extends Controller
 
 		if($realtyType->id === 16){
 			return $this->parking($houseType, $realtyType, $searchData, $apartmentTypes, $decorations);
+		}
+
+		if($realtyType->id === 11){
+			return $this->cityhouse($houseType, $realtyType, $searchData, $apartmentTypes, $decorations);
 		}
 
 		return $this->view('index2024.house-type.show', compact(
@@ -142,6 +151,57 @@ class HouseTypController extends Controller
 	{
 		return $this->view('index2024.house-type.show_parking', compact(
 			'houseType', 'realtyType', 'searchData', 'apartmentTypes', 'decorations'
+		));
+	}
+
+	public function cityhouse($houseType, $realtyType, $searchData, $apartmentTypes, $decorations)
+	{
+		$floors = $houseType->floors()->orderBy('floor_number')->get();
+
+		$otherCityhouses = HousType::active()
+			->whereHas('realityTypes', fn($query) => $query->where('realty_types.id', 11))
+			->where('id', '!=', $houseType->id)
+			->where(function ($query) {
+				$query->where('hide_for_users', 0)->orWhereNull('hide_for_users');
+			})
+			->with(['mainImage', 'customAttributeRelation'])
+			->get()
+			->sortByDesc(fn($house) => $house->apartments_ct)
+			->take(3)
+			->values();
+
+		$cityhouseIds = HousType::active()
+			->whereHas('realityTypes', fn($query) => $query->where('realty_types.id', 11))
+			->pluck('id');
+
+		$mapPoints = MapPoint::query()
+			->whereHas('objectable')
+			->where(function ($query) use ($cityhouseIds) {
+				$query->where(function ($query) use ($cityhouseIds) {
+					$query->where('objectable_type', HousType::class)
+						->whereIn('objectable_id', $cityhouseIds);
+				})->orWhereIn('objectable_type', [Infrastructure::class, InfrastructureGroup::class]);
+			})
+			->with('objectable')
+			->get();
+
+		$housesForMap = new Collection(
+			$mapPoints->pluck('objectable')->filter(fn($object) => $object instanceof HousType)->all()
+		);
+		app(GenplanHouseData::class)->prepare($housesForMap);
+
+		$mapPointsData = [];
+		foreach ($mapPoints as $mapPoint) {
+			$data = $mapPoint->getPointData('genplan');
+			if ($data) {
+				$mapPointsData[] = $data;
+			}
+		}
+		$mapPointsDataJson = json_encode($mapPointsData);
+
+		return $this->view('index2024.house-type.show_cityhouse', compact(
+			'houseType', 'realtyType', 'searchData', 'apartmentTypes', 'decorations',
+			'floors', 'otherCityhouses', 'mapPointsDataJson'
 		));
 	}
 }
