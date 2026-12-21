@@ -11,7 +11,6 @@ use Exception;
 use App\Models\UserRequest;
 use App\Rules\PhoneRule;
 use App\Support\MarketingConsent;
-//use App\Modules\Curl;
 
 
 class FormsController extends Controller
@@ -104,19 +103,20 @@ class FormsController extends Controller
 				self::sendWebCrmA100($data);
 			}elseif($mark == 'sendComfortA100Feedback'){
 				self::sendComfortA100Feedback($data);
-			}
-		}catch (\Exception $e){
-			if(!empty($_COOKIE['dev'])){
-				dump($e->getMessage());
-			}
-			Log::error($e->getMessage());
+			}else{ throw new \RuntimeException('Unknown CRM channel.'); }
+
+		}catch (\Throwable $e){
+            Log::error('CRM form delivery failed.', ['channel' => in_array($mark, ['sendWebCrmA100', 'sendComfortA100Feedback'], true) ? $mark : 'unknown']);
+            throw new \Illuminate\Http\Exceptions\HttpResponseException(response()->json([
+                'result' => false,
+                'message' => 'Заявка сохранена на сайте, но передать её менеджеру сейчас не удалось. Пожалуйста, свяжитесь с нами по телефону.',
+            ], 503));
 		}
 
 		return true;
 	}
 
 	public static function sendComfortA100Feedback($data){
-//		$token = '1be17f78454aef11bb00005056015763';
 		$token = 'd36afa81fcf34f1ebe4d11f0c1dbdcaa';
 
 		$url = 'https://comfort.a-100.by/api/feedbacks/create';
@@ -142,25 +142,15 @@ class FormsController extends Controller
 			),
 		);
 
-		$context  = stream_context_create($options);
-		$response = file_get_contents($url, false, $context);
-		if(!$response) throw new Exception('Нет ответа от ЦРМ');
-		$result = json_decode($response, 1);
-//		if(!empty($_COOKIE['dev'])){
-//			dump($options);
-//			dump($url);
-//			dd($result);
-//		}
-		if(!empty($result['status']) && $result['status'] != 200){
-			if(!empty($result['errors'][0]['reason'])) throw new Exception('Ошибка ЦРМ: '.$result['errors'][0]['reason']);
-		}
-		if(!$result['isSuccessfully']) throw new \Exception('Ошибка отправки :'.$response);
+		$result = self::requestCrmJson($url, $options);
+		if ((isset($result['status']) && !in_array($result['status'], [200, '200'], true)) || !in_array($result['isSuccessfully'] ?? null, [true, 1], true)) {
+            throw new \RuntimeException('CRM rejected the feedback.');
+        }
 
 		return true;
 	}
 
 	private static function sendWebCrmA100($request) {
-//		$token = '1be17f78454aef11bb00005056015763';
 		$token = 'd36afa81fcf34f1ebe4d11f0c1dbdcaa';
 		$url = 'https://webcrm365.a-100.by/api/webrequests/create?token='.$token;
 
@@ -199,13 +189,40 @@ class FormsController extends Controller
 
 		);
 
-		$context  = stream_context_create($options);
-		$response = file_get_contents($url, false, $context);
-		if(!$response) throw new \Exception('Нет ответа от ЦРМ');
-		$result = json_decode($response, 1);
+		$result = self::requestCrmJson($url, $options);
 
-		if(!empty($result['status']) && $result['status'] != 200) throw new \Exception($response);
+		$statusAccepted = in_array($result['status'] ?? null, [200, '200'], true);
+		$success = in_array($result['isSuccessfully'] ?? null, [true, 1], true);
+		$id = $result['id'] ?? null;
+		$hasRequestId = (is_int($id) && $id > 0) || (is_string($id) && !in_array(trim($id), ['', '0'], true));
+		if ((array_key_exists('status', $result) && !$statusAccepted)
+			|| (array_key_exists('isSuccessfully', $result) && !$success)
+			|| (!$statusAccepted && !($success && $hasRequestId))) {
+			throw new \RuntimeException('CRM did not confirm delivery.');
+		}
 
 		return true;
 	}
+
+    private static function requestCrmJson($url, array $options): array
+    {
+        $headers = [];
+        foreach (explode("\r\n", trim($options['http']['header'])) as $line) {
+            if (strpos($line, ':') !== false) {
+                [$name, $value] = explode(':', $line, 2);
+                if (strtolower(trim($name)) !== 'content-type') { $headers[trim($name)] = trim($value); }
+            }
+        }
+        $response = \Illuminate\Support\Facades\Http::withHeaders($headers)
+            ->withBody($options['http']['content'], 'application/json')
+            ->connectTimeout(5)->timeout(10)->withoutRedirecting()->post($url);
+        if ($response->status() !== 200) {
+            throw new \RuntimeException('CRM HTTP request failed.');
+        }
+        $result = json_decode($response->body(), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($result) || !$result || array_is_list($result)) {
+            throw new \RuntimeException('CRM response is not an acknowledgment.');
+        }
+        return $result;
+    }
 }

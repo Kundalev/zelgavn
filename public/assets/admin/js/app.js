@@ -36137,7 +36137,7 @@ function handleImageInputChange() {
         toastr["error"]('Не удалось загрузить избражения');
         $input.val(null);
         $input.attr('disabled', false);
-        $input.removeClass('js-images__wrapper--loading');
+        $wrapper.removeClass('js-images__wrapper--loading');
       }
     });
   }

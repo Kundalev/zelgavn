@@ -25,7 +25,7 @@
 		@include('index2024.booklet.booklet_5')
         @include('index2024.booklet.booklet_5_1')
 
-        @if($apartment->apartmentDecorations[0]->id != 1)
+        @if($apartment->apartmentDecorations->isNotEmpty() && $apartment->apartmentDecorations[0]->id != 1)
 			@include('index2024.booklet.booklet_6')
 		@endif
 		@if(isset($purchaseTermsShort['rassrochka'], $purchaseTermsShort['credits'], $purchaseTermsShort['realt']))

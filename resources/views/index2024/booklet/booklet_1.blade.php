@@ -28,7 +28,7 @@
 
         <div class="b-booklet-wrapper__right">
         <span class="b-booklet-wrapper__notification">Информация актуальна на {{ $date ?? '' }}</span>
-        @if(($apartment->status ?? null) != 5)
+        @if($apartment->show_price)
           <div class="b-booklet-wrapper__price-blk">
             <div class="b-booklet-wrapper__price-item"><span class="b-booklet-wrapper__label">Метр <br> квадратный*</span>
               <div class="b-booklet-wrapper__value-wrap">

@@ -273,7 +273,7 @@ class ParkingController extends Controller
         return $query;
     }
 
-    private function getFiltersData($houseType, Request $request = null, $floorNumber = null)
+    private function getFiltersData($houseType, ?Request $request = null, $floorNumber = null)
     {
         if (!$request) {
             $request = request();

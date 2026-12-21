@@ -171,6 +171,8 @@
                                     </div>
                                 </div>
                             </div>
+                        @else
+                            @include('index2024.partials.unavailable-price-range')
                         @endif
                     </div>
                 </div>

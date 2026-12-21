@@ -15,7 +15,7 @@ class CollectionExtensions extends ServiceProvider
     public function boot()
     {
         // See: https://github.com/sebastiaanluca/laravel-helpers/blob/4bedf8500149cd038ad644bd69e1625553edf578/src/Collections/CollectionMacrosServiceProvider.php#L68
-        Collection::macro('transpose', function (array $rows = null) {
+        Collection::macro('transpose', function (?array $rows = null) {
             if ($this->isEmpty()) {
                 return $this;
             }

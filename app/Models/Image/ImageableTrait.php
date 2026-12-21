@@ -110,14 +110,14 @@ trait ImageableTrait
         return null;
     }
 
-    public function syncImages($data)
+    public function syncImages($data, ?callable $upload = null)
     {
         foreach ($data as $type => $typeData) {
             $values = array_get($typeData, 'values', []);
             foreach ($values as $key => $value) {
                 $path = $value['path'];
                 if ($value['is_new']) {
-                    $path = Image::upload($path, $this);
+                    $path = ($upload ? $upload($path, $this) : Image::upload($path, $this));
                 }
                 $values[$key]['path'] = $path;
                 if(isset($value['description'])){

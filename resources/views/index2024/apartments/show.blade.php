@@ -309,7 +309,7 @@
 
 
 
-	@if($apartment->status != 2 && $apartment->status != 5)
+	@if($apartment->show_price)
 		<section class="b-s-product-widget" data-product-widget="ture" data-currency-widget="widget-{{ $apartment->id }}">
 			<div class="b-s-product-widget__scroll">
 				<div class="l-container-fix-r">
@@ -445,6 +445,7 @@
         </div>
 
         <!--new blck calculator-->
+        @if($apartment->show_price && $apartment->price > 0)
         <div class="p-credit-calculator">
           <div class="b-section-calculator" data-scroll-to="data-scroll-to">
             <div class="b-section-calculator__top-wrap">
@@ -625,6 +626,7 @@
           </div>
         </div>
 
+        @endif
         <!--new blck calculator END-->
 
         @if($apartment->apartmentTypes->isNotEmpty())

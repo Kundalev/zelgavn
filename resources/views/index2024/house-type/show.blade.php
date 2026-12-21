@@ -21,6 +21,25 @@
         [data-house-currency-dropdown="true"] .b-dropdown__input {
             justify-content: center;
         }
+        .b-form__col_house-price_unavailable {
+            opacity: .5;
+        }
+
+        .b-range_price-unavailable .noUi-handle {
+            position: absolute;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .b-range_price-unavailable .noUi-handle-lower {
+            left: 0;
+            right: auto;
+        }
+
+        .b-range_price-unavailable .noUi-handle-upper {
+            right: 0;
+        }
+
     </style>
     <div class="l-container-fix">
         {{ Breadcrumbs::render('house-type.show', $houseType) }}
@@ -63,7 +82,11 @@
             @if(!$houseType->floors->isEmpty())
                 <svg class="b-s-presintation__svg-house" width="1906" height="701" viewBox="0 0 1906 701" fill="none" xmlns="http://www.w3.org/2000/svg">
                     @foreach($houseType->floors as $floor)
-                        <a class='b-s-presintation__point' href='{{ $floor->href }}' data-point-apartments='true' data-entrance='{{ $floor->entrance_number }}' data-storey='{{ $floor->floor_number }}' data-price='{{ $floor->getApartmentsTooltipStr() ? $floor->apartmentsMinPriceM . "$" : "Распродано" }}' data-apartments='{{ $floor->getApartmentsTooltipStr() }}'>
+                        @php
+                            $floorTooltipApartments = $floor->getApartmentsTooltipStr();
+                            $floorTooltipPrice = $floorTooltipApartments ? $floor->apartmentsMinPriceM : null;
+                        @endphp
+                        <a class='b-s-presintation__point' href='{{ $floor->href }}' data-point-apartments='true' data-entrance='{{ $floor->entrance_number }}' data-storey='{{ $floor->floor_number }}' data-price='{{ $floorTooltipApartments ? ($floorTooltipPrice > 0 ? $floorTooltipPrice . "$" : "") : "Распродано" }}' data-apartments='{{ $floorTooltipApartments }}'>
                             {!! $floor->svg_content !!}
                         </a>
                     @endforeach
@@ -86,7 +109,11 @@
                                 @if(!$houseType->floors->isEmpty())
                                     <svg class="b-s-presintation__svg-house" width="1906" height="701" viewBox="0 0 1906 701" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         @foreach($houseType->floors as $floor)
-                                            <a class='b-s-presintation__point' href='{{ $floor->href }}' data-point-apartments='true' data-entrance='{{ $floor->entrance_number }}' data-storey='{{ $floor->floor_number }}' data-price='{{ $floor->getApartmentsTooltipStr() ? $floor->apartmentsMinPriceM . "$" : "Распродано" }}' data-apartments='{{ $floor->getApartmentsTooltipStr() }}'>
+                                            @php
+                                                $floorTooltipApartments = $floor->getApartmentsTooltipStr();
+                                                $floorTooltipPrice = $floorTooltipApartments ? $floor->apartmentsMinPriceM : null;
+                                            @endphp
+                                            <a class='b-s-presintation__point' href='{{ $floor->href }}' data-point-apartments='true' data-entrance='{{ $floor->entrance_number }}' data-storey='{{ $floor->floor_number }}' data-price='{{ $floorTooltipApartments ? ($floorTooltipPrice > 0 ? $floorTooltipPrice . "$" : "") : "Распродано" }}' data-apartments='{{ $floorTooltipApartments }}'>
                                                 {!! $floor->svg_content !!}
                                             </a>
                                         @endforeach
@@ -169,6 +196,7 @@
                                 </div>
                             </div>
                         </div>
+                        @if($searchData['hasVisiblePrices'])
                         <div class="b-form__col b-form__col_house-price">
                             @php
                                 $houseFilterCurrency = request()->input('currency', 'byn');
@@ -235,6 +263,25 @@
                                     </div>
                             </div>
                         </div>
+
+                        @else
+                        <div class="b-form__col b-form__col_house-price b-form__col_house-price_unavailable" data-house-price-unavailable="true" aria-disabled="true">
+                            <label class="b-label">Стоимость</label>
+                            <div class="b-range b-range_price-unavailable">
+                                <div class="noUi-target noUi-ltr noUi-horizontal" aria-hidden="true">
+                                    <span class="noUi-handle noUi-handle-lower"><span class="noUi-touch-area"></span></span>
+                                    <span class="noUi-handle noUi-handle-upper"><span class="noUi-touch-area"></span></span>
+                                </div>
+                                <div class="b-range__content">
+                                    <div class="b-range__label"><span class="b-range__text">0</span></div>
+                                    <div class="b-range__label"><span class="b-range__text">Не указано</span></div>
+                                </div>
+                            </div>
+                            <div class="b-dropdown" data-house-currency-dropdown="true" aria-disabled="true">
+                                <div class="b-dropdown__input"><span class="b-dropdown__input-text">BYN</span></div>
+                            </div>
+                        </div>
+                        @endif
 
                             <div class="b-form__col">
                                 <label class="b-label">Отделка</label>

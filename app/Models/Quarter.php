@@ -55,7 +55,7 @@ class Quarter extends SeoTagSable implements CustomAttributableInterface
             ->groupBy('hous_type_quarter.quarter_id')
             ->select([
                 'hous_type_quarter.quarter_id as quarter_id',
-                DB::raw('MIN(apartments.price) as min_price'),
+                DB::raw('MIN(CASE WHEN ' . Apartment::visiblePriceSql() . ' THEN apartments.price END) as min_price'),
                 DB::raw('COUNT(DISTINCT hous_types.id) as houses_count'),
             ])
             ->get();

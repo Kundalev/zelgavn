@@ -162,7 +162,7 @@
       </div>
     </div>
     
-@if($apartment->status != 2 && $apartment->status != 5)
+@if($apartment->show_price)
         <section class="b-s-product-widget"  data-currency-widget="widget-{{ $apartment->id }}">
           <div class="b-s-product-widget__scroll">
             <div class="l-container-fix-r">
@@ -268,7 +268,7 @@
           <div class="l-container-fix-r">
             <!--new blck calculator-->
 
-        @if(!$description)
+        @if(!$description && $apartment->show_price && $apartment->price > 0)
 
         <div class="p-credit-calculator">
           <div class="b-section-calculator" data-apartment-id="{{ $apartment->id }}">
@@ -317,13 +317,13 @@
                     <div class="slider-frame-wrapper" data-slider-min="10" data-slider-max="1000000" data-slider-start="{{ number_format($apartment->price_byn, 0,'.', '') }}" data-slider-step="1" data-slider-format="true" data-slider-type="price">
                       <div class="slider-frame">
                         <div class="slider-header">
-                          <div class="slider-value-editable" contenteditable="true" data-slider-value="true">1 250 000</div><span class="slider-suffix">BYN</span>
+                          <div class="slider-value-editable" contenteditable="true" data-slider-value="true">{{ number_format($apartment->price_byn, 0, '.', ' ') }}</div><span class="slider-suffix">BYN</span>
                         </div>
                         <div class="slider-track-container">
                           <div class="slider-track" data-slider-element="true"></div>
                         </div>
                       </div>
-                      <input class="slider-input-hidden" type="hidden" name="apartment_price" value="1250000" data-slider-input="true">
+                      <input class="slider-input-hidden" type="hidden" name="apartment_price" value="{{ number_format($apartment->price_byn, 0, '.', '') }}" data-slider-input="true">
                     </div>
                   </div>
                 </div>

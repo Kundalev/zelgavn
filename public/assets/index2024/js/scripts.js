@@ -11,6 +11,7 @@ document.addEventListener("submit", (event) => {
 
 async function sendForm(form) {
     clearFormErrors(form);
+    form.querySelectorAll("[data-form-delivery-error]").forEach((element) => element.remove());
 
     const submit = form.querySelector('[type="submit"], .js-submit');
     if (submit) {
@@ -191,6 +192,14 @@ async function sendForm(form) {
             }
         })
         .catch((error) => {
+            if (["/forms/care", "/forms/callback", "/forms/callback_short"].includes(new URL(form.action, location.href).pathname)) {
+                const message = document.createElement("div");
+                message.setAttribute("data-form-delivery-error", "true");
+                message.setAttribute("role", "alert");
+                message.style.cssText = "margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:8px;";
+                message.textContent = typeof error === "string" ? error : "Не удалось отправить заявку. Пожалуйста, свяжитесь с нами по телефону.";
+                form.appendChild(message);
+            }
             alertError.show(typeof error === "string" ? error : "Ошибка");
             console.log(error);
 
@@ -393,6 +402,12 @@ function sortApartments(apartmentsData, sortField, sortOrder) {
     const apartments = [...apartmentsData];
 
     apartments.sort((left, right) => {
+        if (sortField === "price") {
+            const leftHidden = left.price === null;
+            const rightHidden = right.price === null;
+            if (leftHidden !== rightHidden) return leftHidden ? 1 : -1;
+            if (leftHidden && rightHidden) return 0;
+        }
         const leftVal = Number(left[sortField]) || 0;
         const rightVal = Number(right[sortField]) || 0;
         return sortOrder === "asc" ? leftVal - rightVal : rightVal - leftVal;
@@ -427,7 +442,8 @@ function filterApartments(
             selectedRooms.length === 0 ||
             selectedRooms.includes(Number(apartment.rooms));
         const priceMatch =
-            apartment.price >= priceMin && apartment.price <= priceMax;
+            apartment.price === null ||
+            (apartment.price >= priceMin && apartment.price <= priceMax);
         const squareMatch =
             apartment.square >= squareMin && apartment.square <= squareMax;
         const specialMatch =

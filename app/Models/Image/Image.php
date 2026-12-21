@@ -20,7 +20,7 @@ class Image extends Model implements CustomAttributableInterface
         'is_main',
     ];
 
-    public static function upload($content, $imageable = null)
+    public static function upload($content, $imageable = null, ?callable $writer = null)
     {
         $disk = Storage::drive('images');
 
@@ -36,12 +36,18 @@ class Image extends Model implements CustomAttributableInterface
             $path = ($imageable ? ('images/' . $imageable->getImagesUploadPath() . '/') : 'images-temp/') . $filename;
         } while ($disk->exists($path));
 
+        if ($writer !== null) { return $writer($disk, $content, $path); }
+
         if ($content instanceof UploadedFile) {
-            $disk->put($path, $content->get());
+            $bytes = $content->get();
+            if (!is_string($bytes) || $bytes === '') { throw new \RuntimeException('Unable to read uploaded image.'); }
+            if (!$disk->put($path, $bytes)) { throw new \RuntimeException('Unable to store uploaded image.'); }
         } elseif (filter_var($content, FILTER_VALIDATE_URL)) {
-            $disk->put($path, file_get_contents($content));
+            $bytes = file_get_contents($content);
+            if (!is_string($bytes) || $bytes === '') { throw new \RuntimeException('Unable to read uploaded image.'); }
+            if (!$disk->put($path, $bytes)) { throw new \RuntimeException('Unable to store uploaded image.'); }
         } else {
-            $disk->move($content, $path);
+            if (!$disk->move($content, $path)) { throw new \RuntimeException('Unable to move uploaded image.'); }
         }
         return $path;
     }

@@ -1,7 +1,7 @@
 <?php
 
 if (!function_exists('is_api_request')) {
-    function is_api_request(\Illuminate\Http\Request $request = null)
+    function is_api_request(?\Illuminate\Http\Request $request = null)
     {
         if (app()->runningInConsole()) return false;
 

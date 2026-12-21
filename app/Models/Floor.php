@@ -78,7 +78,8 @@ class Floor extends SeoTagSable
 		if(!$this->apartmentsAll) return 0;
 		return $this->apartmentsAll()
             ->where('price_m','>',0)
-            ->where('status', '!=', 2)
+            ->where('is_disabled', 0)
+            ->withVisiblePrice()
             ->where('status', '!=', 4)
             ->min('apartments.price_m');
 	}
@@ -87,7 +88,7 @@ class Floor extends SeoTagSable
 		if($this->hous_type_id == 26) return 0; //Таунхаус 3.12.1 от 1110$ за кв.м
 
 		if(!$this->apartmentsSelling) return 0;
-		return $this->apartmentsSelling()->where('price_m','>',0)->min('apartments.price_m');
+		return $this->apartmentsSelling()->withVisiblePrice()->where('price_m','>',0)->min('apartments.price_m');
 	}
 
 	public function getImageAttribute(){

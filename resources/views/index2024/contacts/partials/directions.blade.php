@@ -82,8 +82,8 @@
 						<span class="b-contacts-directions__badge">Актуально</span>
 					</div>
 					<div class="b-contacts-directions__schedule">
-						<a class="b-contacts-directions__image-link" href="/assets/index2024/img/contacts-directions/schedule.jpg" data-fancybox="contacts-directions-schedule">
-							<img class="b-contacts-directions__schedule-image" src="/assets/index2024/img/contacts-directions/schedule.jpg" alt="Расписание маршрутного такси" loading="lazy">
+						<a class="b-contacts-directions__image-link" href="/assets/index2024/img/contacts-directions/schedule.jpg?v=ac0c9543" data-fancybox="contacts-directions-schedule">
+							<img class="b-contacts-directions__schedule-image" src="/assets/index2024/img/contacts-directions/schedule.jpg?v=ac0c9543" alt="Расписание маршрутного такси" loading="lazy">
 							<span class="b-contacts-directions__zoom-hint">Нажмите, чтобы увеличить</span>
 						</a>
 						<div>

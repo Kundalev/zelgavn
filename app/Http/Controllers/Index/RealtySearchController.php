@@ -118,7 +118,7 @@ class RealtySearchController extends Controller
             } elseif ($currency == 'rub') {
                 $priceMMin = $priceMMin / (CurrencyController::getUsdRub() * 100);
             }
-            $query->where('price', '>=', $priceMMin);
+            $query->wherePriceOrHidden('>=', $priceMMin);
         }
 
         if ($priceMMax = $r->input('price_m_max')) {
@@ -128,7 +128,7 @@ class RealtySearchController extends Controller
             } elseif ($currency == 'rub') {
                 $priceMMax = $priceMMax / (CurrencyController::getUsdRub() * 100);
             }
-            $query->where('price', '<', $priceMMax);
+            $query->wherePriceOrHidden('<', $priceMMax);
         }
 
         $query->whereHas('houseType', function ($q) {
@@ -157,10 +157,10 @@ class RealtySearchController extends Controller
             $query->where('square_value', '<=', $maxSquare);
         }
         if ($minPrice = (int) $r->input('min_price')) {
-            $query->where('price', '>=', $minPrice);
+            $query->wherePriceOrHidden('>=', $minPrice);
         }
         if ($maxPrice = (int) $r->input('max_price')) {
-            $query->where('price', '<=', $maxPrice);
+            $query->wherePriceOrHidden('<=', $maxPrice);
         }
 
         if ($houseTypeId = (int) $r->input('hous_type_id')) {
@@ -287,7 +287,14 @@ class RealtySearchController extends Controller
             $sortDir = 'asc';
         }
         
-        $query->orderBy($sortField, $sortDir);
+        if ($sortField === 'price') {
+            $visible = Apartment::visiblePriceSql();
+            $query->orderByRaw('CASE WHEN ' . $visible . ' THEN 0 ELSE 1 END')
+                ->orderByRaw('CASE WHEN ' . $visible . ' THEN apartments.price ELSE NULL END ' . $sortDir)
+                ->orderBy('apartments.id', 'desc');
+        } else {
+            $query->orderBy($sortField, $sortDir);
+        }
 
         return $query;
     }
@@ -586,7 +593,7 @@ class RealtySearchController extends Controller
             ];
         }
 
-        $price = $onSale()->where('price', '>', 0)->selectRaw('MIN(price) as min, MAX(price) as max')->first();
+        $price = $onSale()->withVisiblePrice()->where('price', '>', 0)->selectRaw('MIN(price) as min, MAX(price) as max')->first();
         $square = $onSale()->whereNotNull('square_value')->selectRaw('MIN(square_value) as min, MAX(square_value) as max')->first();
 
         return [
@@ -673,7 +680,7 @@ class RealtySearchController extends Controller
             $rooms = range(1, $maxRooms);
         }
 
-        $pricesQuery = Apartment::where('is_disabled', 0)
+        $pricesQuery = Apartment::withVisiblePrice()
             ->whereNotIn('status', [0, 2])
             ->whereNotNull('status')
             ->whereNotNull('price')
@@ -870,7 +877,7 @@ class RealtySearchController extends Controller
                 } elseif ($currency == 'rub') {
                     $priceMMin = $priceMMin / (CurrencyController::getUsdRub() * 100);
                 }
-                $baseQuery->where('price', '>=', $priceMMin);
+                $baseQuery->wherePriceOrHidden('>=', $priceMMin);
             }
             if ($priceMMax = request()->input('price_m_max')) {
                 $priceMMax = (float) $priceMMax + 0.5;
@@ -879,7 +886,7 @@ class RealtySearchController extends Controller
                 } elseif ($currency == 'rub') {
                     $priceMMax = $priceMMax / (CurrencyController::getUsdRub() * 100);
                 }
-                $baseQuery->where('price', '<', $priceMMax);
+                $baseQuery->wherePriceOrHidden('<', $priceMMax);
             }
         }
 
@@ -1057,7 +1064,7 @@ class RealtySearchController extends Controller
             });
 
         // ========== ЦЕНЫ ==========
-        $originalPricesQuery = Apartment::query()
+        $originalPricesQuery = Apartment::withVisiblePrice()
             ->where('is_disabled', 0)
             ->whereNotIn('status', [0, 2])
             ->whereNotNull('status')
@@ -1080,6 +1087,7 @@ class RealtySearchController extends Controller
         $originalPricesData['max'] = $originalPricesData['max'] ?? 0;
 
         $filteredPricesData = $baseQuery->clone()
+            ->withVisiblePrice()
             ->selectRaw('MAX(price) as max, MIN(price) as min')
             ->whereNotNull('price')
             ->where('price', '>', 0)

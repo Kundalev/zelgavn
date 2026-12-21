@@ -62,6 +62,7 @@
 							</div>
 						</div>
 
+						@if($filtersData['hasVisiblePrices'])
 						<div class="b-form__col">
 							<label class="b-label">Стоимость квартиры</label>
 							<div class="b-range" data-min="{{ $filtersData['price']['min'] }}" data-max="{{ $filtersData['price']['max'] }}" data-min-start="{{ $filtersData['price']['min'] }}" data-max-start="{{ $filtersData['price']['max'] }}" data-range="true">
@@ -78,6 +79,12 @@
 								</div>
 							</div>
 						</div>
+						@else
+						<div class="b-form__col">
+							<label class="b-label">Стоимость квартиры</label>
+							@include('index2024.partials.unavailable-price-range')
+						</div>
+						@endif
 					</div>
 	{{--					<div class="b-btns-row b-s-filter__btns">--}}
 	{{--						<button class="b-btn b-btn_lg b-btn_transparent b-btn_lg-pad js-apartment-type-form-reset" type="reset">Сбросить</button>--}}

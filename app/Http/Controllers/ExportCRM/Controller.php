@@ -44,6 +44,8 @@ class Controller extends BaseController
 	}
 	
 	public static function test(){
+		// Public diagnostic entry point is disabled on the migrated server.
+		\abort(410);
 		
 //		dd(1);
 		self::syncHouseApartmentsData();

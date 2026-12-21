@@ -61,12 +61,17 @@ class HouseTypController extends Controller
 			foreach ($apartments as $key => $apartment) {
 				if($apartment->rooms && !in_array($apartment->rooms, $rooms)) $rooms[] = $apartment->rooms;
 				if($apartment->studio) $hasStudio = true;
-				if(!isset($minPrice) || $minPrice > $apartment->price) $minPrice = $apartment->price;
-				if(!isset($maxPrice) || $maxPrice < $apartment->price) $maxPrice = $apartment->price;
+				if ($apartment->show_price && !$apartment->is_disabled && $apartment->price > 0) {
+					if(!isset($minPrice) || $minPrice > $apartment->price) $minPrice = $apartment->price;
+					if(!isset($maxPrice) || $maxPrice < $apartment->price) $maxPrice = $apartment->price;
+				}
 				if(!isset($minSquare) || $minSquare > $apartment->square_value) $minSquare = $apartment->square_value;
 				if(!isset($maxSquare) || $maxSquare < $apartment->square_value) $maxSquare = $apartment->square_value;
 			}
 		}
+		$hasVisiblePrices = isset($minPrice, $maxPrice);
+		$minPrice = $minPrice ?? 0;
+		$maxPrice = $maxPrice ?? 0;
 		$prices = [
 			'usd' => [
 				'min' => (int) floor($minPrice),
@@ -103,7 +108,7 @@ class HouseTypController extends Controller
 			})->get();
 		}
 
-		return compact('floors', 'rooms', 'hasStudio', 'minPrice', 'maxPrice', 'minSquare', 'maxSquare', 'decorations', 'types', 'prices');
+		return compact('floors', 'rooms', 'hasStudio', 'minPrice', 'maxPrice', 'minSquare', 'maxSquare', 'decorations', 'types', 'prices', 'hasVisiblePrices');
 	}
 
 //    public function show($slug)

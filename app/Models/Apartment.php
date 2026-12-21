@@ -190,12 +190,33 @@ class Apartment extends SeoTagSable implements CustomAttributableInterface
 		return true;
 	}
 
-	public function getShowPriceAttribute(){
-		if(!$this->status) return false;
-		if($this->status == 2) return false;
-		if($this->status == 5) return false;
+    public const HIDDEN_PRICE_STATUSES = [0, 2, 5];
 
-		return true;
+    public static function visiblePriceSql(): string
+    {
+        return 'apartments.is_disabled = 0 AND apartments.status NOT IN ('
+            . implode(',', self::HIDDEN_PRICE_STATUSES) . ')';
+    }
+
+    public function scopeWithVisiblePrice($query)
+    {
+        return $query->whereRaw(self::visiblePriceSql());
+    }
+
+    public function scopeWherePriceOrHidden($query, string $operator, $value)
+    {
+        return $query->where(function ($q) use ($operator, $value) {
+            $q->whereIn('apartments.status', self::HIDDEN_PRICE_STATUSES)
+                ->orWhereNull('apartments.status')
+                ->orWhere(function ($priced) use ($operator, $value) {
+                    $priced->withVisiblePrice()->where('apartments.price', $operator, $value);
+                });
+        });
+    }
+
+	public function getShowPriceAttribute(){
+        return !$this->is_disabled && $this->status !== null
+            && !in_array((int) $this->status, self::HIDDEN_PRICE_STATUSES, true);
 	}
 
 	public function getApartmentNumberAttribute(){

@@ -11,6 +11,7 @@ use App\Models\Credit;
 use App\Models\PremiumAdvantages;
 use App\Services\WindowOrientation\WindowOrientationPublicViewService;
 use App\Services\Windows\WindowService;
+use Illuminate\Database\Eloquent\Collection;
 
 
 class ApartmentController extends Controller
@@ -45,13 +46,7 @@ class ApartmentController extends Controller
             ->limit(3)
             ->get();
 
-        $purchaseTerms = collect();
-        $realtyType = $houseType->getRealityType();
-        if ($realtyType && $realtyType->inherit_terms_to_apartments) {
-            $purchaseTerms = $realtyType->purchaseTerms()->active()->get();
-        } else {
-            $purchaseTerms = $apartment->purchaseTerms()->active()->get();
-        }
+        $purchaseTerms = $this->purchaseTermsForApartment($apartment, $houseType);
 
         $seoDescription = 'Квартира с отделкой ' . ($apartment->apartmentDecorations->first()->title ?? 'не указана');
 
@@ -88,13 +83,7 @@ class ApartmentController extends Controller
             ->limit(3)
             ->get();
 
-        $purchaseTerms = collect();
-        $realtyType = $houseType->getRealityType();
-        if ($realtyType && $realtyType->inherit_terms_to_apartments) {
-            $purchaseTerms = $realtyType->purchaseTerms()->active()->get();
-        } else {
-            $purchaseTerms = $apartment->purchaseTerms()->active()->get();
-        }
+        $purchaseTerms = $this->purchaseTermsForApartment($apartment, $houseType);
 
         $seoDescription = 'Квартира с отделкой ' . ($apartment->apartmentDecorations->first()->title ?? 'не указана');
 
@@ -137,13 +126,7 @@ class ApartmentController extends Controller
                 ->limit(3)
                 ->get();
             
-            $purchaseTerms = collect();
-            $realtyType = $houseType->getRealityType();
-            if ($realtyType && $realtyType->inherit_terms_to_apartments) {
-                $purchaseTerms = $realtyType->purchaseTerms()->active()->get();
-            } else {
-                $purchaseTerms = $apartment->purchaseTerms()->active()->get();
-            }
+            $purchaseTerms = $this->purchaseTermsForApartment($apartment, $houseType);
             
             $seoDescription = 'Квартира с отделкой ' . ($apartment->apartmentDecorations->first()->title ?? 'не указана');
             
@@ -158,5 +141,20 @@ class ApartmentController extends Controller
         }
         
         return $this->view('index2024.pages.promo', compact('apartmentsData'));
+    }
+
+    private function purchaseTermsForApartment(Apartment $apartment, HousType $houseType): Collection
+    {
+        $apartmentTerms = $apartment->purchaseTerms();
+        if ($apartmentTerms->exists()) {
+            return $apartmentTerms->active()->get();
+        }
+
+        $realtyType = $houseType->getRealityType();
+        if ($realtyType?->inherit_terms_to_apartments) {
+            return $realtyType->purchaseTerms()->active()->get();
+        }
+
+        return new Collection();
     }
 }

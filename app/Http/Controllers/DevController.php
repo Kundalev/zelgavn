@@ -13,6 +13,8 @@ class DevController extends BaseController
 {
 	
 	public function sync(){
+		// Public diagnostic entry point is disabled on the migrated server.
+		\abort(410);
 //		$path = 'images/hous-type/5q/z7w3KSXT1hSEFE1d.jpg';
 //		dd(Storage::drive('images_old')->url($path));
 		

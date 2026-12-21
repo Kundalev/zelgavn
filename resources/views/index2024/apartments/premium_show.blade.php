@@ -208,6 +208,7 @@
               <div class="b-quarter__grid-right" data-currency-widget="widget-2768">
                 <div class="b-quarter__title-wrap"><span class="b-quarter__title">{{ $apartment->rooms }}-комнатная, {{ $apartment->square_value }} м²</span><span class="b-quarter__status">{{ $apartment->statusData()->title }}</span>
                 </div>
+                @if($apartment->show_price)
                 <div class="b-switch-wrap" data-tabs="true">
                   <div class="b-switch-btn">
                     <button class="b-switch-btn__btn js-act" type="button" data-tab-link="byn"><span class="icon-byn">
@@ -256,6 +257,7 @@
                     </div>
                   </div>
                 </div>
+                @endif
                 <div class="b-terms-of-purchase" data-tabs="true"><span class="b-terms-of-purchase__title">Условия покупки</span>
                   <div class="b-terms-of-purchase__tabs-wrap">
                     <a class="b-tab-btn js-act" data-tab-link="installment">
@@ -337,6 +339,7 @@
             </div>
           </div>
           <div class="b-custom-widget__right-desk">
+            @if($apartment->show_price)
             <div class="b-custom-widget__price-wrap" data-tabs="true">
               <div class="b-custom-widget__price-top">
                 <div class="b-custom-widget__text">Стоимость квартиры*
@@ -374,8 +377,11 @@
                   </div>
                 </div>
               </div>
-            </div><a class="b-btn b-btn_lg b-btn_brand im-popup-link" data-href="{{ route('index.popup', 'callback') }}" data-form_name="Форма консультации (премиум квартира)">Записаться на консультацию</a>
+            </div>
+            @endif
+            <a class="b-btn b-btn_lg b-btn_brand im-popup-link" data-href="{{ route('index.popup', 'callback') }}" data-form_name="Форма консультации (премиум квартира)">Записаться на консультацию</a>
           </div>
+          @if($apartment->show_price)
           <div class="b-custom-widget__right-mob">
             <div class="b-custom-widget__right-mob__top"><span class="b-custom-widget__right-mob__text">Стоимость квартиры*</span>
             </div>
@@ -437,11 +443,14 @@
               </div>
             </div>
           </div>
+          @endif
           <div class="b-custom-widget__bottom-mob"><a class="b-btn b-btn_lg b-btn_brand im-popup-link" data-href="{{ route('index.popup', 'callback') }}" data-form_name="Форма консультации (премиум квартира)">Записаться на консультацию</a>
           </div>
         </section>
+        @if($apartment->show_price)
         <p class="b-notation-text">* Цены указаны в USD ориентировочно. Расчет производится в белорусских рублях по курсу НБРБ.
         </p>
+        @endif
       </div>
       <div class="b-bg-darkgreen">
         <section class="b-s-presintation mb-none cut-line-top-left">

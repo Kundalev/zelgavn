@@ -209,7 +209,7 @@ class CreditsController extends Controller
 		
 		fputs($handle, chr(0xEF) . chr(0xBB) . chr(0xBF)); // BOM
 		$currencyTag = $currency == 'byn' ? 'BYN' : '$';
-		fputcsv($handle, array('Месяц', 'Остаток кредита на начало периода, '.$currencyTag, 'Платеж по кредиту, '.$currencyTag, 'Остаток кредита на конец периода, '.$currencyTag),';');
+		fputcsv($handle, array('Месяц', 'Остаток кредита на начало периода, '.$currencyTag, 'Платеж по кредиту, '.$currencyTag, 'Остаток кредита на конец периода, '.$currencyTag),';', '"', '\\');
 	
 		foreach ($json[$currency] as $json_row) {
 			$row = [
@@ -219,7 +219,7 @@ class CreditsController extends Controller
 				number_format($json_row['balance_after'], 2, ',', ''),
 			];
 			
-			fputcsv($handle, $row,';');
+			fputcsv($handle, $row,';', '"', '\\');
 		}
 		
 		fclose($handle);

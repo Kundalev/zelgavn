@@ -41,14 +41,16 @@ class ApartmentTypeController extends Controller
 			foreach ($apartments as $key => $apartment) {
 				if($apartment->rooms && !in_array($apartment->rooms, $rooms)) $rooms[] = $apartment->rooms;
 				if($apartment->studio) $hasStudio = true;
-				if(!isset($price['min']) || $price['min'] > $apartment->price) $price['min'] = $apartment->price;
-				if(!isset($price['max']) || $price['max'] < $apartment->price) $price['max'] = $apartment->price;
+				if ($apartment->show_price && $apartment->price > 0) {
+					if(!isset($price['min']) || $price['min'] > $apartment->price) $price['min'] = $apartment->price;
+					if(!isset($price['max']) || $price['max'] < $apartment->price) $price['max'] = $apartment->price;
+				}
 				if(!isset($square['min'] ) || $square['min']  > $apartment->square_value) $square['min']  = $apartment->square_value;
 				if(!isset($square['max']) || $square['max'] < $apartment->square_value) $square['max'] = $apartment->square_value;
 				
 				$apartmentsData[]= [
 					'id' => $apartment->id,
-					'price' => $apartment->price,
+					'price' => $apartment->show_price ? $apartment->price : null,
 					'square' => $apartment->square_value,
 					'rooms' => $apartment->rooms,
 					'studio' => $apartment->studio ? 1 : 0,
@@ -60,8 +62,9 @@ class ApartmentTypeController extends Controller
 		
 		$square['min'] = floor($square['min']);
 		$square['max'] = ceil($square['max']);
-		$price['min'] = floor($price['min']);
-		$price['max'] = ceil($price['max']);
+		$hasVisiblePrices = isset($price['min'], $price['max']);
+		$price['min'] = floor($price['min'] ?? 0);
+		$price['max'] = ceil($price['max'] ?? 0);
 		
 		sort($rooms);
 	
@@ -69,6 +72,6 @@ class ApartmentTypeController extends Controller
 		
 		$filterDataJson = json_encode(array_values($apartmentsData));
 		
-		return compact('square','price', 'decorations', 'rooms', 'hasStudio', 'filterDataJson');
+		return compact('square','price', 'decorations', 'rooms', 'hasStudio', 'filterDataJson', 'hasVisiblePrices');
 	}
 }

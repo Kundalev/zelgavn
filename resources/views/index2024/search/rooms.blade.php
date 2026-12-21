@@ -171,7 +171,9 @@
 										</div>
 									</div>
 								</div>
-							@endif
+							@else
+                            @include('index2024.partials.unavailable-price-range')
+                        @endif
 						</div>
 					</div>
 					<div class="b-property-filter__hidden-wrap" data-accordion="content">

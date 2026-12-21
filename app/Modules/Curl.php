@@ -37,7 +37,7 @@ class Curl {
 	var $url = '';
 	var $followlocation = 1;
 	var $returntransfer = 1;
-	var $ssl_verifypeer = 0;
+	var $ssl_verifypeer = 1;
 	var $ssl_verifyhost = 2;
 	var $sslcert = '';
 	var $sslkey = '';

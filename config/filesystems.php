@@ -57,6 +57,9 @@ return [
         ],
         
 		'images' => [
+		    'visibility' => 'private',
+		    'retain_visibility' => false,
+		    'throw' => true,
             'driver' => 's3',
             'endpoint' => env('S3_ENDPOINT'),
             'use_path_style_endpoint' => true,
@@ -77,6 +80,8 @@ return [
         ],
         
         'files' => [
+            'visibility' => 'private',
+            'retain_visibility' => false,
             'driver' => 's3',
             'endpoint' => env('S3_ENDPOINT'),
             'use_path_style_endpoint' => true,

@@ -13,8 +13,8 @@
 @section('content')
 	<section class="b-fs">
 		<video class="b-fs__video" autoplay="autoplay" muted="muted" playsinline="playsinline" loop="loop" preload="metadata">
-			<source src="/assets/index2024/video/desktop.mp4" type="video/mp4" media="(min-width: 769px)">
-			<source src="/assets/index2024/video/mob.mp4" type="video/mp4" media="(max-width: 768px)">
+			<source src="/assets/index2024/video/winter/desktop.mp4" type="video/mp4" media="(min-width: 769px)">
+			<source src="/assets/index2024/video/winter/mobile.mp4" type="video/mp4" media="(max-width: 768px)">
 		</video>
 		@if(($currentMonthDay >= $start && $currentMonthDay <= '12-31') || ($currentMonthDay >= '01-01' && $currentMonthDay <= $end))
 			<div class="w-garland"></div>
@@ -146,6 +146,10 @@
 				<img class="w-intro__bird" src="/assets/index2024/img/winter/bullfinch.png" alt="">
 			@endif
 		</div>
+
+		<div class="b-gradient-white__bg">
+		</div>
+
 		<div class="b-s-territory__bg" >
 			<style>
 				.b-s-territory__bg::before{

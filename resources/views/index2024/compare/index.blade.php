@@ -60,7 +60,11 @@
     											<button class="b-comparison__switch-btn"><img class="b-comparison__switch-btn_icon--right" src="../img/chevron-dropdown.svg" alt="" /></button>
     										</div>
     										<div class="b-comparison__flat-title">{{ $apartment->rooms }}-комнатная, {{ $apartment->square_value }} м²</div>
-    										<div class="b-comparison__flat-price">{{ number_format($apartment->price_byn, 0, '.', ' ') }} <i class="currency-icon nbrb-icon">BYN</i></div>
+    										<div class="b-comparison__flat-price">@if($apartment->show_price)
+                                            {{ number_format($apartment->price_byn, 0, '.', ' ') }} <i class="currency-icon nbrb-icon">BYN</i>
+                                        @else
+                                            Не указано
+                                        @endif</div>
     										<div class="b-carousel-wrap">
     											<div class="b-carousel-wrap__btn-wrap">
                             <a class="b-mini-btn b-mini-btn_favorite {{ $isFavorite ? 'act' : '' }}" data-js-add-fav="true" data-apartment-id="{{ $apartment->id }}">
@@ -100,7 +104,11 @@
 									<td class="b-comparison__cell b-comparison__cell--label">Стоимость</td>
 									@foreach($apartments as $apartment)
 										<td class="b-comparison__cell b-comparison__cell--value" data-flat="{{ $loop->iteration }}">
-											{{ number_format($apartment->price_byn, 0, '.', ' ') }} <i class="currency-icon nbrb-icon">BYN</i>
+											@if($apartment->show_price)
+                                            {{ number_format($apartment->price_byn, 0, '.', ' ') }} <i class="currency-icon nbrb-icon">BYN</i>
+                                        @else
+                                            Не указано
+                                        @endif
 										</td>
 									@endforeach
 								</tr>

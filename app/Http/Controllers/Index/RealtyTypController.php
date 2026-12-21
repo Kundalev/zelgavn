@@ -44,7 +44,7 @@ class RealtyTypController extends Controller
                 ->where('apartments.status', '!=', 2)
                 ->where('apartments.status', '!=', 4)
                 ->groupBy('floors.hous_type_id')
-                ->selectRaw('floors.hous_type_id, COUNT(*) as available_apartments_count, MIN(CASE WHEN apartments.price_m > 0 THEN apartments.price_m END) as available_min_price_m')
+                ->selectRaw('floors.hous_type_id, COUNT(*) as available_apartments_count, MIN(CASE WHEN ' . \App\Models\Apartment::visiblePriceSql() . ' AND apartments.price_m > 0 THEN apartments.price_m END) as available_min_price_m')
                 ->get()
                 ->keyBy('hous_type_id');
 

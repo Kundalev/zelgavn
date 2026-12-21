@@ -19,7 +19,7 @@ class GenplanHouseData
             ->where('apartments.is_disabled', 0)
             ->whereNotIn('apartments.status', [2, 4])
             ->groupBy('floors.hous_type_id')
-            ->selectRaw('floors.hous_type_id, COUNT(*) AS available_count, MIN(CASE WHEN apartments.price_m > 0 AND apartments.price_m < 9999999 THEN apartments.price_m END) AS min_price_m')
+            ->selectRaw('floors.hous_type_id, COUNT(*) AS available_count, MIN(CASE WHEN ' . \App\Models\Apartment::visiblePriceSql() . ' AND apartments.price_m > 0 AND apartments.price_m < 9999999 THEN apartments.price_m END) AS min_price_m')
             ->get()->keyBy('hous_type_id');
 
         foreach ($houses as $house) {
