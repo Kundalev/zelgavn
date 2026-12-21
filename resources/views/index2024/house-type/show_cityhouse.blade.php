@@ -109,7 +109,7 @@
                         <div class="b-city-hero__chip"><span>Окончание строительства</span><i class="b-city-hero__chip-sep"></i><strong>{{ $ca->finish_date_str }}</strong></div>
                     @endif
                     @if($houseType->quarterTitle)
-                        <span>Квартал «{{ $houseType->quarterTitle }}»</span><img src="/assets/index2024/img/arr-r.svg" alt="">
+                        <a class="b-city-hero__chip _green"><span>Квартал «{{ $houseType->quarterTitle }}»</span><img src="/assets/index2024/img/arr-r.svg" alt=""></a>
                     @endif
                 </div>
             </div>
