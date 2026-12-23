@@ -795,38 +795,16 @@
         const applyCurrency = (currency) => {
           const link = currencyLinks.find((item) => item.dataset.value === currency);
           if (!link) return;
-          const nextBoundsMin = parseFloat(link.dataset.min);
-          const nextBoundsMax = parseFloat(link.dataset.max);
-          if (!Number.isFinite(nextBoundsMin) || !Number.isFinite(nextBoundsMax)) return;
+          const min = parseFloat(link.dataset.min);
+          const max = parseFloat(link.dataset.max);
+          if (!Number.isFinite(min) || !Number.isFinite(max)) return;
 
-          const oldBoundsMin = parseFloat(range.dataset.min);
-          const oldBoundsMax = parseFloat(range.dataset.max);
-          const current = slider.get();
-          const currentMin = parseFloat(current[0]);
-          const currentMax = parseFloat(current[1] ?? current[0]);
-          let nextMin = nextBoundsMin;
-          let nextMax = nextBoundsMax;
-          if (
-            Number.isFinite(oldBoundsMin) &&
-            Number.isFinite(oldBoundsMax) &&
-            oldBoundsMax > oldBoundsMin &&
-            Number.isFinite(currentMin) &&
-            Number.isFinite(currentMax)
-          ) {
-            const scale = (nextBoundsMax - nextBoundsMin) / (oldBoundsMax - oldBoundsMin);
-            nextMin = Math.round(nextBoundsMin + (currentMin - oldBoundsMin) * scale);
-            nextMax = Math.round(nextBoundsMin + (currentMax - oldBoundsMin) * scale);
-            nextMin = Math.min(Math.max(nextMin, nextBoundsMin), nextBoundsMax);
-            nextMax = Math.min(Math.max(nextMax, nextMin), nextBoundsMax);
-          }
-
-          range.dataset.min = String(nextBoundsMin);
-          range.dataset.max = String(nextBoundsMax);
-          range.dataset.minStart = String(nextMin);
-          range.dataset.maxStart = String(nextMax);
-          slider.updateOptions({ range: { min: [nextBoundsMin], max: [nextBoundsMax] } }, false);
-          slider.set([nextMin, nextMax], false);
-          syncFromSlider([nextMin, nextMax]);
+          range.dataset.min = String(min);
+          range.dataset.max = String(max);
+          range.dataset.minStart = String(min);
+          range.dataset.maxStart = String(max);
+          slider.updateOptions({ range: { min, max } }, false);
+          slider.set([min, max]);
           if (currencyLabel && link.dataset.label) {
             currencyLabel.textContent = link.dataset.label;
           }
