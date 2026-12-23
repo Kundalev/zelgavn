@@ -225,18 +225,35 @@
                                     </div>
                                     @php
                                         $currencyPrices = $searchData['prices'] ?? [];
-                                        $currencySymbols = ['usd' => '$', 'byn' => 'BYN', 'rub' => '₽'];
                                         $currencyLabels = ['usd' => 'Стоимость, $', 'byn' => 'Стоимость, BYN', 'rub' => 'Стоимость, RUB'];
                                     @endphp
                                     <div class="b-dropdown b-city-currency" data-dropdown="true">
                                         <input type="hidden" name="currency" value="usd">
-                                        <div class="b-dropdown__input" data-dropdown-input="true"><span class="b-dropdown__input-text" data-dropdown-input-text="true">{{ $currencySymbols['usd'] }}</span></div>
+                                        <div class="b-dropdown__input" data-dropdown-input="true"><span class="b-dropdown__input-text" data-dropdown-input-text="true"><svg width="9" height="14" viewBox="0 0 9 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M7.5 3.4C7.1 2.1 5.9 1.2 4.5 1.2C2.8 1.2 1.5 2.2 1.5 3.7C1.5 5.2 2.7 5.9 4.5 6.3C6.3 6.7 7.5 7.4 7.5 8.9C7.5 10.4 6.2 11.4 4.5 11.4C2.9 11.4 1.7 10.5 1.3 9.1" stroke="#86807D" stroke-width="1.4" stroke-linecap="round"></path>
+                                            <path d="M4.5 0V1.2M4.5 11.4V13.6" stroke="#86807D" stroke-width="1.4" stroke-linecap="round"></path>
+                                        </svg></span></div>
                                         <div class="b-dropdown__container">
                                             @foreach(['usd', 'byn', 'rub'] as $currency)
                                                 @php
                                                     $currencyPrice = $currencyPrices[$currency] ?? ['min' => 0, 'max' => 0];
                                                 @endphp
-                                                <a class="b-dropdown__link" data-dropdown-link="true" data-value="{{ $currency }}" data-label="{{ $currencyLabels[$currency] }}" data-min="{{ $currencyPrice['min'] }}" data-max="{{ $currencyPrice['max'] }}" aria-label="{{ strtoupper($currency) }}">{{ $currencySymbols[$currency] }}</a>
+                                                <a class="b-dropdown__link" data-dropdown-link="true" data-value="{{ $currency }}" data-label="{{ $currencyLabels[$currency] }}" data-min="{{ $currencyPrice['min'] }}" data-max="{{ $currencyPrice['max'] }}" aria-label="{{ strtoupper($currency) }}">
+                                                    @if($currency === 'usd')
+                                                        <svg width="9" height="14" viewBox="0 0 9 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M7.5 3.4C7.1 2.1 5.9 1.2 4.5 1.2C2.8 1.2 1.5 2.2 1.5 3.7C1.5 5.2 2.7 5.9 4.5 6.3C6.3 6.7 7.5 7.4 7.5 8.9C7.5 10.4 6.2 11.4 4.5 11.4C2.9 11.4 1.7 10.5 1.3 9.1" stroke="#86807D" stroke-width="1.4" stroke-linecap="round"></path>
+                                                            <path d="M4.5 0V1.2M4.5 11.4V13.6" stroke="#86807D" stroke-width="1.4" stroke-linecap="round"></path>
+                                                        </svg>
+                                                    @elseif($currency === 'byn')
+                                                        <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M9.99973 8.4696C9.99973 6.52068 8.25991 4.94086 6.11362 4.94086H3.12279V1.33333H8.62423V0H1.74813V7.79568H-0.00138855V9.1317H1.74813V12H3.12169L6.11389 11.9981C8.25879 11.9981 9.9986 10.4183 9.9986 8.4696H9.99973ZM3.12363 7.7949V6.27234C4.11872 6.27234 5.12962 6.2742 6.11445 6.2742C7.50079 6.2742 8.62535 7.25724 8.62535 8.4696C8.62535 9.68196 7.50129 10.6651 6.11445 10.6658H3.12363V9.13092H6.24837V7.7949H3.12363Z" fill="#86807D"></path>
+                                                        </svg>
+                                                    @else
+                                                        <svg width="9" height="14" viewBox="0 0 9 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M5.21175 0C6.16723 1.59509e-06 7.0837 0.39716 7.75948 1.10483C8.43521 1.81277 8.81558 2.77358 8.81566 3.77469C8.81558 4.77579 8.43513 5.73586 7.75948 6.44374C7.08371 7.15154 6.16741 7.55022 5.21175 7.55022H2.70803V8.62046H5.80193V10.1115H2.70803V12H1.28644V10.1115H0V8.62046H1.28644V7.55022H0V6.05927H1.28644V1.48929H0V0H5.21175ZM2.70803 6.05927H5.21175C5.49812 6.05927 5.78173 6.00033 6.04633 5.88556C6.31097 5.77072 6.55194 5.60279 6.75438 5.39078C6.9569 5.17859 7.11787 4.92613 7.22746 4.64901C7.33696 4.37195 7.39401 4.07458 7.39406 3.77469C7.39403 3.47487 7.33694 3.17746 7.22746 2.90038C7.11789 2.62329 6.95689 2.37081 6.75438 2.15862C6.5518 1.94644 6.31086 1.77779 6.04633 1.66301C5.78177 1.54827 5.49805 1.48929 5.21175 1.48929H2.70803V6.05927ZM8.60981 3.52772V3.52113C8.60768 3.49255 8.60605 3.46396 8.60351 3.43551C8.60629 3.46613 8.6076 3.49695 8.60981 3.52772Z" fill="#86807D"></path>
+                                                        </svg>
+                                                    @endif
+                                                </a>
                                             @endforeach
                                         </div>
                                     </div>
