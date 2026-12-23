@@ -259,6 +259,28 @@
     });
     let tooltipL = null;
     let cityPlanMap = null;
+    let cityPlanPointsLayer = null;
+    const showQuarterPoints = (quarterId) => {
+      if (!cityPlanMap) return;
+      if (cityPlanPointsLayer) {
+        cityPlanMap.removeLayer(cityPlanPointsLayer);
+        cityPlanPointsLayer = null;
+      }
+      const points = (window.pointsData || []).filter(
+        (point) => Number(point.quarter_id) === Number(quarterId),
+      );
+      if (!points.length) return;
+      cityPlanPointsLayer = L.layerGroup(
+        points.map((point) => {
+          const icon = L.divIcon({
+            iconSize: [56, 56],
+            iconAnchor: [34, 34],
+            html: point.html,
+          });
+          return L.marker(point.coordinates, { icon });
+        }),
+      ).addTo(cityPlanMap);
+    };
     const showPlanTooltip = (e) => {
       const props = e.target.feature.properties || {};
       const { name, caption, image_url } = props;
@@ -319,8 +341,12 @@
           mouseover: showPlanTooltip,
           mouseout: () => cityPlanMap.closeTooltip(tooltipL),
           click: (e) => {
+            const quarterId = e.target.feature && e.target.feature.properties
+              ? e.target.feature.properties.id
+              : null;
             cityPlanMap.fitBounds(e.target.getBounds());
             cityPlanMap.closeTooltip(tooltipL);
+            if (quarterId != null) showQuarterPoints(quarterId);
             if (mapPlan) mapPlan.classList.add("js-act");
           },
         });
@@ -350,6 +376,10 @@
     window.cityPlanMap = cityPlanMap;
     cityPlanReset = () => {
       cityPlanMap.closeTooltip(tooltipL);
+      if (cityPlanPointsLayer) {
+        cityPlanMap.removeLayer(cityPlanPointsLayer);
+        cityPlanPointsLayer = null;
+      }
       cityPlanMap.setView([83, -120], cityPlanMap.getMinZoom());
     };
     cityPlanResize = () => {

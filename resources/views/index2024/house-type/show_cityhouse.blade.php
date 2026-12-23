@@ -27,6 +27,57 @@
 @endphp
 
 @section('content')
+    <style>
+        .p-cityhouse .b-genplan-house-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #8e9c74;
+            color: #fff;
+        }
+
+        .p-cityhouse .b-s-choose-housing__point-link,
+        .p-cityhouse .b-s-choose-housing__point-link:hover,
+        .p-cityhouse .b-s-choose-housing__point-link:focus,
+        .p-cityhouse .b-s-choose-housing__point-link:active {
+            text-decoration: none !important;
+        }
+
+        .p-cityhouse .b-genplan-house-marker_custom {
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            min-width: 100%;
+            max-width: none;
+            padding: 0 6px;
+            box-sizing: border-box;
+            overflow: visible;
+            border-radius: 28px;
+            box-shadow: inset 0 0 0 3px #fff;
+        }
+
+        .p-cityhouse .b-genplan-house-marker__number {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .p-cityhouse .b-genplan-house-marker__icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 0;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+    </style>
     <nav class="b-city-nav" data-city-nav aria-label="Навигация по странице">
         <div class="b-city-nav__inner">
             @if(!empty($searchData))
@@ -591,6 +642,8 @@
     @prepend('scripts')
         <script>
             window.CityInfrastructureCategories = JSON.parse(@json($infrastructureCategoriesJson ?? '[]'));
+            var quartersData = JSON.parse(@json($quartersDataJson ?? '[]'));
+            var pointsData = JSON.parse(@json($overviewPointsDataJson ?? '[]'));
             var innerMapPoints = JSON.parse(@json($mapPointsDataJson ?? '[]'));
         </script>
     @endprepend

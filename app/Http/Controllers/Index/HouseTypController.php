@@ -14,6 +14,7 @@ use App\Models\Infrastructure;
 use App\Models\InfrastructureGroup;
 use App\Models\InfrastructureCategory;
 use App\Services\GenplanHouseData;
+use App\Services\GenplanMapData;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Collection;
 use App\Http\Controllers\CurrencyController;
@@ -201,6 +202,10 @@ class HouseTypController extends Controller
 		}
 		$mapPointsDataJson = json_encode($mapPointsData);
 
+		$genplanMapData = app(GenplanMapData::class);
+		$quartersDataJson = json_encode($genplanMapData->quartersData());
+		$overviewPointsDataJson = json_encode($genplanMapData->pointsData());
+
 		$infrastructureCategories = InfrastructureCategory::with('mainImage')->get()->map(function ($category) {
 			$imageBase64 = null;
 			if ($category->mainImage) {
@@ -227,7 +232,8 @@ class HouseTypController extends Controller
 
 		return $this->view('index2024.house-type.show_cityhouse', compact(
 			'houseType', 'realtyType', 'searchData', 'apartmentTypes', 'decorations',
-			'floors', 'otherCityhouses', 'mapPointsDataJson', 'infrastructureCategoriesJson'
+			'floors', 'otherCityhouses', 'mapPointsDataJson', 'infrastructureCategoriesJson',
+			'quartersDataJson', 'overviewPointsDataJson'
 		));
 	}
 }
