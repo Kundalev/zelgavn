@@ -339,7 +339,10 @@
     cityPlanMap.setMaxBounds(bounds);
     cityPlanMap.scrollWheelZoom.disable();
 
-    const getCoverZoom = () => Number((cityPlanMap.getBoundsZoom(bounds, true) + 0.1).toFixed(1));
+    const getCoverZoom = () => {
+      const cover = cityPlanMap.getBoundsZoom(bounds, true) + 0.1;
+      return Math.ceil(cover * 2) / 2;
+    };
     const zoom = getCoverZoom();
     cityPlanMap.setMinZoom(zoom);
     cityPlanMap.setView([83, -120], zoom);
@@ -601,22 +604,138 @@
   }
 
   window.addEventListener("load", () => {
-    const priceRange = document.querySelector(
-      ".b-city-filter__field._price .b-city-range"
-    );
-    if (!priceRange) return;
-    const sliderEl = priceRange.querySelector("[data-range-slide]");
-    if (!sliderEl || !sliderEl.noUiSlider) return;
-    const format = (value) =>
-      String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    const first = priceRange.querySelector('[data-range="text_value_1"]');
-    const second = priceRange.querySelector('[data-range="text_value_2"]');
-    const initial = sliderEl.noUiSlider.get();
-    if (first) first.textContent = format(initial[0]);
-    if (second) second.textContent = format(initial[1]);
-    sliderEl.noUiSlider.on("update", (values) => {
-      if (first) first.textContent = format(values[0]);
-      if (second) second.textContent = format(values[1]);
+    document.querySelectorAll('.b-city-range[data-range="true"]').forEach((range) => {
+      const sliderEl = range.querySelector("[data-range-slide]");
+      if (!sliderEl || !sliderEl.noUiSlider) return;
+      const slider = sliderEl.noUiSlider;
+      const minValueEl = range.querySelector('[data-range="text_value_1"]');
+      const maxValueEl = range.querySelector('[data-range="text_value_2"]');
+      if (!minValueEl || !maxValueEl) return;
+      const hiddenMin = range.querySelector('[data-range="input_1"]');
+      const hiddenMax = range.querySelector('[data-range="input_2"]');
+      const isPrice = !!range.closest(".b-city-filter__field._price");
+      const format = (value) =>
+        isPrice
+          ? String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+          : String(Math.round(value));
+      const isEditable = (el) => el instanceof HTMLInputElement;
+      const updateWidth = (el) => {
+        if (!isEditable(el)) return;
+        const length = Math.max(el.value.length, 1);
+        el.style.width = `${length + 0.5}ch`;
+      };
+      const getLimits = () => {
+        const current = slider.get();
+        const values = Array.isArray(current) ? current : [current];
+        const currentMin = Math.round(parseFloat(values[0]));
+        const currentMax = Math.round(parseFloat(values[1] ?? values[0]));
+        const dataMin = parseFloat(range.dataset.min);
+        const dataMax = parseFloat(range.dataset.max);
+        const min = Number.isFinite(dataMin) ? Math.round(dataMin) : currentMin;
+        const max = Number.isFinite(dataMax) ? Math.round(dataMax) : currentMax;
+        return { currentMin, currentMax, min, max };
+      };
+      const getHandleValue = (handle) => {
+        const current = slider.get();
+        const values = Array.isArray(current) ? current : [current];
+        return Math.round(parseFloat(values[handle] ?? values[0]));
+      };
+      let editingEl = null;
+      const setDisplay = (el, value) => {
+        if (el === editingEl && isEditable(el)) return;
+        if (isEditable(el)) {
+          el.value = format(value);
+          updateWidth(el);
+        } else {
+          el.textContent = format(value);
+        }
+      };
+      const syncFromSlider = (values) => {
+        const current = Array.isArray(values) ? values : slider.get();
+        const normalized = Array.isArray(current) ? current : [current];
+        setDisplay(minValueEl, normalized[0]);
+        setDisplay(maxValueEl, normalized[1] ?? normalized[0]);
+      };
+      const commitValue = (el, handle) => {
+        const { currentMin, currentMax, min, max } = getLimits();
+        const fallback = handle === 0 ? currentMin : currentMax;
+        const digits = el.value.replace(/\D/g, "");
+        let value = digits === "" ? fallback : parseInt(digits, 10);
+        if (!Number.isFinite(value)) value = fallback;
+        let nextValues;
+        if (handle === 0) {
+          const normalized = Math.min(Math.max(value, min), currentMax);
+          el.value = format(normalized);
+          nextValues = [normalized, currentMax];
+          if (hiddenMin) hiddenMin.value = normalized;
+        } else {
+          const normalized = Math.min(Math.max(value, currentMin), max);
+          el.value = format(normalized);
+          nextValues = [currentMin, normalized];
+          if (hiddenMax) hiddenMax.value = normalized;
+        }
+        updateWidth(el);
+        slider.set(nextValues, false);
+      };
+      const setupValueInput = (el, handle) => {
+        if (isEditable(el)) {
+          el.value = format(getHandleValue(handle));
+          updateWidth(el);
+        } else {
+          el.textContent = format(getHandleValue(handle));
+        }
+        if (!isEditable(el)) return;
+        const field = el.closest(".b-city-range__field");
+        if (field) {
+          field.addEventListener("click", (event) => {
+            if (event.target === el) return;
+            el.focus();
+          });
+        }
+        el.addEventListener("focus", () => {
+          editingEl = el;
+          requestAnimationFrame(() => {
+            if (document.activeElement === el) el.select();
+          });
+        });
+        el.addEventListener("input", () => {
+          const digits = el.value.replace(/\D/g, "");
+          if (digits !== el.value) el.value = digits;
+          updateWidth(el);
+          if (digits === "") return;
+          const typed = parseInt(digits, 10);
+          if (!Number.isFinite(typed)) return;
+          const { currentMin, currentMax, min, max } = getLimits();
+          if (handle === 0) {
+            if (typed < min || typed > currentMax) return;
+            if (hiddenMin) hiddenMin.value = typed;
+            slider.set([typed, currentMax], false);
+          } else {
+            if (typed < currentMin || typed > max) return;
+            if (hiddenMax) hiddenMax.value = typed;
+            slider.set([currentMin, typed], false);
+          }
+        });
+        el.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            el.blur();
+          } else if (event.key === "Escape") {
+            event.preventDefault();
+            el.value = format(getHandleValue(handle));
+            updateWidth(el);
+            el.blur();
+          }
+        });
+        el.addEventListener("blur", () => {
+          commitValue(el, handle);
+          if (editingEl === el) editingEl = null;
+        });
+      };
+
+      setupValueInput(minValueEl, 0);
+      setupValueInput(maxValueEl, 1);
+      slider.on("update", syncFromSlider);
     });
   });
 })();

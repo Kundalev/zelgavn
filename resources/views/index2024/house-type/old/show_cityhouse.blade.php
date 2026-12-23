@@ -67,12 +67,7 @@
 
     <section class="b-city-head">
         <div class="l-container-fix">
-            <nav class="b-city-breadcrumbs">
-                <a href="/">Главная</a><span>/</span>
-                <a href="{{ route('index.immovables.index') }}">Форматы жилья</a><span>/</span>
-                <a href="{{ route('index.realty.type.show', $realtyType->slug) }}">{{ $realtyType->title }}</a><span>/</span>
-                <span class="_current">{{ $houseType->title }}</span>
-            </nav>
+            {{ Breadcrumbs::render('realty-type.show', $realtyType, $houseType) }}
             <h1 class="b-city-head__title">{{ $houseType->title }}</h1>
         </div>
     </section>
@@ -94,11 +89,6 @@
                         @endforeach
                     </svg>
                 @endif
-                <a class="b-city-hero__scroll" href="{{ !empty($searchData) ? '#selection' : '#buy' }}" aria-label="Перейти к подбору квартир">
-                    <span class="b-btn-circle b-btn-circle_md b-btn-circle_white">
-                        <svg class="icon icon-scroll"><use xlink:href="/assets/index2024/img/sprite.svg#scroll"></use></svg>
-                    </span>
-                </a>
                 <a class="b-city-hero__zoom im-popup-link" data-id="house_item" aria-label="Открыть схему">
                     <span class="b-btn b-btn_round-lg b-btn_transparent-beige"><img src="/assets/index2024/img/loupe.svg" alt=""></span>
                 </a>
@@ -359,7 +349,7 @@
                         </div>
                         <div class="b-city-gallery__controls">
                             <button class="b-city-gallery__btn" type="button" data-city-gallery-prev aria-label="Предыдущее фото"><img src="/assets/index2024/img/arr-l-dust.svg" alt=""></button>
-                            <div class="b-city-gallery__counter"><span data-city-gallery-current>01</span><i>/</i><span data-city-gallery-total>{{ str_pad($gallery->count(), 2, '0', STR_PAD_LEFT) }}</span></div>
+                            <div class="b-city-gallery__counter"><span data-city-gallery-current>01</span><i>&#8286;</i><span data-city-gallery-total>{{ str_pad($gallery->count(), 2, '0', STR_PAD_LEFT) }}</span></div>
                             <button class="b-city-gallery__btn" type="button" data-city-gallery-next aria-label="Следующее фото"><img src="/assets/index2024/img/arr-r-dust.svg" alt=""></button>
                         </div>
                     </div>
@@ -370,7 +360,12 @@
                     <aside class="b-city-features__nav">
                         <div class="b-city-features__nav-inner">
                             @foreach($tabs as $tab)
-                                <button class="b-city-features__nav-btn {{ $loop->first ? '_active' : '' }}" type="button" data-city-feature-nav="{{ $loop->first ? 'features' : 'feature-'.$loop->index }}"><span>{{ $tab['title'] }}</span></button>
+                                <button class="b-city-features__nav-btn {{ $loop->first ? '_active' : '' }}" type="button" data-city-feature-nav="{{ $loop->first ? 'features' : 'feature-'.$loop->index }}">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9.99985 10.3116C9.98734 10.3681 9.98132 10.4334 9.97552 10.4884L9.97094 10.5275C9.87023 11.2756 9.69414 12.0047 9.39873 12.7024C9.12224 13.353 8.75451 13.95 8.25462 14.4561C7.76451 14.9526 7.18285 15.3203 6.54808 15.6033C5.91942 15.883 5.25963 16.0621 4.58061 16.1658C4.44267 16.1866 4.30504 16.2009 4.1671 16.2141L4.10759 16.2198C4.01695 16.2286 3.92631 16.2372 3.83568 16.2475C3.80668 16.2503 3.78563 16.2465 3.77159 16.2358C3.75358 16.2223 3.74718 16.198 3.75084 16.1626C3.75599 16.1171 3.76023 16.0716 3.76447 16.0261L3.76457 16.025L3.77281 15.9374C3.78441 15.8113 3.796 15.6853 3.8137 15.5592C3.90495 14.8836 4.07768 14.2298 4.33861 13.5981C4.59953 12.9665 4.9453 12.385 5.41344 11.8821C5.83153 11.4359 6.32195 11.0869 6.86241 10.8104C7.70775 10.3798 8.60679 10.141 9.54644 10.031C9.57482 10.028 9.6032 10.0243 9.63188 10.0206L9.67033 10.0156L9.72862 10.009C9.68193 9.99453 9.63403 9.98635 9.58611 9.9801C9.55071 9.97558 9.51531 9.97212 9.48052 9.96818C8.82683 9.88635 8.18871 9.74193 7.57255 9.50924C6.85296 9.23587 6.1898 8.86491 5.62706 8.33385C5.18395 7.91587 4.82902 7.42554 4.55864 6.87873C4.47044 6.69962 4.3856 6.52043 4.31022 6.33819C4.10301 5.8322 3.95836 5.30728 3.86711 4.76987C3.82805 4.53399 3.80241 4.29439 3.77678 4.05393L3.75389 3.8427C3.74443 3.75467 3.75725 3.74529 3.84514 3.75155C4.0493 3.77039 4.25377 3.78611 4.45793 3.81448C5.32219 3.93699 6.15532 4.17592 6.93474 4.58129C7.38731 4.81701 7.80846 5.10925 8.1762 5.46443C8.62878 5.90131 8.97758 6.41669 9.25103 6.97927C9.56231 7.61722 9.76952 8.28981 9.88915 8.98751C9.92455 9.19241 9.95171 9.39722 9.97887 9.60212L9.99902 9.75126L10.021 9.60366C10.0481 9.39885 10.0753 9.19405 10.1107 8.98914C10.2303 8.29145 10.4375 7.61885 10.7488 6.98088C11.0223 6.41828 11.3711 5.90291 11.8237 5.46603C12.1914 5.11086 12.6125 4.81861 13.0651 4.5829C13.8446 4.17752 14.6776 3.9386 15.5419 3.81609C15.7461 3.7877 15.9505 3.77199 16.1548 3.75315C16.1972 3.7501 16.2219 3.75071 16.2352 3.762C16.2497 3.7742 16.2508 3.79869 16.246 3.84431L16.223 4.05554C16.1975 4.29599 16.1718 4.5356 16.1327 4.77146C16.0415 5.30889 15.8969 5.8338 15.6897 6.33979C15.6143 6.52203 15.5294 6.70123 15.4412 6.88034C15.1708 7.42714 14.8159 7.91751 14.3728 8.33549C13.8101 8.86654 13.1469 9.23741 12.4273 9.51087C11.8111 9.74347 11.173 9.88799 10.5193 9.96972C10.4375 9.97914 10.3527 9.98539 10.2712 10.0106C10.303 10.0138 10.3338 10.0177 10.3643 10.0217L10.368 10.0222C10.3967 10.0259 10.425 10.0295 10.4534 10.0325C11.3931 10.1425 12.2921 10.3814 13.1374 10.812C13.6779 11.0886 14.1683 11.4375 14.5864 11.8838C15.0546 12.3865 15.4003 12.968 15.6612 13.5996C15.9222 14.2315 16.0949 14.8851 16.1861 15.5609C16.1962 15.6331 16.2045 15.7053 16.2118 15.7774C16.2173 15.8313 16.2222 15.8851 16.2271 15.939C16.2341 16.0141 16.2408 16.0891 16.249 16.1642C16.2521 16.1943 16.2478 16.2165 16.2352 16.2307C16.2219 16.2463 16.1987 16.2524 16.1642 16.2491C16.0735 16.2389 15.9829 16.2302 15.8923 16.2215L15.8327 16.2158C15.6949 16.2025 15.5572 16.1883 15.4193 16.1674C14.7402 16.0637 14.0804 15.8846 13.4518 15.6048C12.817 15.3219 12.2353 14.9542 11.7452 14.4577C11.2454 13.9516 10.8776 13.3545 10.6011 12.704C10.3057 12.0064 10.1296 11.2772 10.0289 10.5291L10.0243 10.49C10.0185 10.435 10.0124 10.3697 9.99985 10.3116Z" fill="currentColor"></path>
+                                    </svg>
+                                    <span>{{ $tab['title'] }}</span>
+                                </button>
                             @endforeach
                         </div>
                     </aside>
@@ -383,12 +378,19 @@
                                         <div class="b-city-gallery _inline" data-city-gallery>
                                             <div class="b-city-gallery__track" data-city-gallery-track>
                                                 @foreach($featureImages as $image)
-                                                    <div class="b-city-gallery__slide"><img src="{{ $image }}" alt="{{ $tab['title'] }}"><a class="b-city-gallery__zoom" href="{{ $image }}" data-fancybox="feature-main" aria-label="Увеличить"></a></div>
+                                                    <div class="b-city-gallery__slide">
+                                                        <img src="{{ $image }}" alt="{{ $tab['title'] }}">
+                                                        <a class="b-city-gallery__zoom" href="{{ $image }}" data-fancybox="feature-main" aria-label="Увеличить">
+                                                            <svg class="icon icon-loupe ">
+                                                                <use xlink:href="/img/sprite.svg#loupe"></use>
+                                                            </svg>
+                                                        </a>
+                                                    </div>
                                                 @endforeach
                                             </div>
                                             <div class="b-city-gallery__controls">
+                                                <div class="b-city-gallery__counter"><span data-city-gallery-current>01</span><i>&#8286;</i><span data-city-gallery-total>{{ str_pad($featureImages->count(), 2, '0', STR_PAD_LEFT) }}</span></div>
                                                 <button class="b-city-gallery__btn" type="button" data-city-gallery-prev aria-label="Предыдущее фото"><img src="/assets/index2024/img/arr-l-dust.svg" alt=""></button>
-                                                <div class="b-city-gallery__counter"><span data-city-gallery-current>01</span><i>/</i><span data-city-gallery-total>{{ str_pad($featureImages->count(), 2, '0', STR_PAD_LEFT) }}</span></div>
                                                 <button class="b-city-gallery__btn" type="button" data-city-gallery-next aria-label="Следующее фото"><img src="/assets/index2024/img/arr-r-dust.svg" alt=""></button>
                                             </div>
                                         </div>
@@ -414,16 +416,16 @@
                 </div>
                 <div class="b-city-genplan__map-area">
                     <div class="b-city-genplan__tabs">
-                        <button class="b-city-genplan__tab _active" type="button" data-city-map-tab>{{ $houseType->title }}</button><i class="b-city-genplan__tabs-sep"></i>
-                        <a class="b-city-genplan__tab" href="{{ route('index.map.index') }}">Общий Генплан</a>
+                        <button class="b-city-genplan__tab _active" type="button" data-city-map-tab="cityhouse">{{ $houseType->title }}</button><i class="b-city-genplan__tabs-sep"></i>
+                        <button class="b-city-genplan__tab" type="button" data-city-map-tab="overview">Общий Генплан</button>
                     </div>
                     <div class="b-city-genplan__map" data-city-current-house="{{ $houseType->houseNumber }}">
                         <div class="b-map-inner" id="map-inner" data-img-path="/assets/map"></div>
                         <div class="b-city-genplan__zoom">
-                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-out="true" aria-label="Уменьшить">
+                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-out="true" data-city-map-zoom-out aria-label="Уменьшить">
                                 <svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                             </button>
-                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-in="true" aria-label="Увеличить">
+                            <button class="b-city-genplan__zoom-btn" type="button" data-zoom-in="true" data-city-map-zoom-in aria-label="Увеличить">
                                 <svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10H16M10 4V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                             </button>
                         </div>
@@ -443,14 +445,20 @@
                         <button class="b-city-genplan__panel-open" type="button" data-city-map-panel-open aria-label="Открыть фильтр">
                             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7H20M7 12H17M10 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                         </button>
+                        <div class="b-city-genplan__plan b-s-plan-map" data-city-map-plan>
+                            <button class="b-btn-circle b-btn-circle_md b-btn-circle_l-beige b-s-plan-map__back" type="button" data-city-plan-back aria-label="Назад">
+                                <img class="b-btn-circle__icon" src="/assets/index2024/img/arr-l-dust.svg" alt="">
+                            </button>
+                            <div class="b-city-genplan__plan-map" data-city-map-plan-map data-img-path="/assets/map"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     @endif
 
-    @if($parking)
-        <section class="b-city-parking" id="parking">
+    <section class="b-city-parking" id="parking">
+            @if($parking)
             <div class="l-container-fix">
                 <h2 class="b-city-title b-city-parking__title"><span class="b-city-title__beige">Парковочные</span><br class="b-city-mobile-br"><span class="b-city-title__gray"> места</span></h2>
             </div>
@@ -480,8 +488,8 @@
                     </div>
                 </div>
             </div>
+            @endif
         </section>
-    @endif
 
     @if($otherCityhouses->isNotEmpty())
         <section class="b-city-others" id="others">
@@ -518,51 +526,14 @@
         </section>
     @endif
 
-    <section class="b-city-callback" id="callback">
-        <div class="b-city-callback__inner">
-            <div class="b-city-callback__head"><img class="b-city-callback__flower" src="/assets/index2024/img/flower-big.svg" alt="">
-                <h2 class="b-city-callback__title"><span class="b-city-callback__title-dark">С удовольствием</span><br> расскажем больше</h2>
-            </div>
-            <form class="b-city-callback__form _form" action="{{ route('index.form', 'callback') }}" method="POST" data-success_popup="success_request">
-                @csrf
-                <p class="b-city-callback__caption">Заполните форму и выберите предпочтительный способ связи</p>
-                <div class="b-city-callback__inputs">
-                    <label class="b-city-callback__input-wrap">
-                        <input class="b-city-callback__input" type="text" name="name" placeholder="Ваше имя">
-                    </label>
-                    <div class="b-city-callback__phone">
-                        <label class="b-city-callback__phone-code">
-                            <select name="phone_code">
-                                <option>+375</option>
-                                <option>+7</option>
-                            </select><img src="/assets/index2024/img/chevron-dropdown.svg" alt="">
-                        </label>
-                        <input class="b-city-callback__input" type="tel" name="phone" placeholder="Телефон" data-mask="(99) 999-99-99">
-                    </div>
-                </div>
-                <div class="b-city-callback__consent-wrap">
-                    <p class="b-city-callback__consent-note">Данные из формы используются для ответа на вашу заявку. Подробнее — в <a href="/pages/usloviya-obrabotki">условиях обработки персональных данных</a></p>
-                </div>
-                <div class="b-city-callback__submit-wrap">
-                    <button class="b-btn b-btn_lg b-btn_brand b-city-callback__submit" type="submit">Отправить заявку</button>
-                    <p class="b-city-callback__warning">Нажимая на кнопку, вы принимаете<br> <a href="/pages/usloviya-obrabotki">условия обработки персональных данных</a></p>
-                </div>
-                <input type="hidden" name="form_name" value="Форма расскажем больше (Ситихаус)">
-            </form>
-        </div>
-    </section>
+    @include('index2024.partials.callback')
 
-    <section class="b-city-progress">
-        @if($gallery->first())
-            <img class="b-city-progress__bg" src="{{ $gallery->first() }}" alt="Ход строительства">
-        @endif
-        <div class="b-city-progress__overlay"></div>
-        <div class="b-city-progress__content">
-            <span class="b-label-title b-label-title_beige"><span>3D-ТУР</span></span>
-            <h2 class="b-city-title b-city-title_white b-city-title_center">Ход строительства</h2>
-            <a class="b-btn b-btn_lg b-btn_beige b-city-progress__btn" href="{{ route('index.construction.progress.index') }}"><span>Смотреть</span><img src="/assets/index2024/img/arr-r-dust.svg" alt=""></a>
-        </div>
-    </section>
+    @include('index2024.partials.construction_progress')
+    <style>
+        .b-s-tour-more::after{
+            background-image: linear-gradient(to bottom,rgba(51,51,54,0) 0,rgba(51,51,54,.64) 32%,#333336 100%);
+        }
+    </style>
 
     <div class="im-popups">
         <div class="im-popup im-popup_full" id="house_item" data-close-popup="true" data-static="true">
@@ -600,6 +571,7 @@
 
     @prepend('scripts')
         <script>
+            window.CityInfrastructureCategories = JSON.parse(@json($infrastructureCategoriesJson ?? '[]'));
             var innerMapPoints = JSON.parse(@json($mapPointsDataJson ?? '[]'));
         </script>
     @endprepend
