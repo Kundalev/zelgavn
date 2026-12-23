@@ -24,6 +24,7 @@
     $filterPrices = is_array($searchData) ? ($searchData['prices']['usd'] ?? ['min' => 0, 'max' => 0]) : ['min' => 0, 'max' => 0];
     $featureImages = $gallery->take(6)->values();
     $hasGenplanMap = !empty($mapPointsDataJson) && $mapPointsDataJson !== '[]';
+    $hasEasyFinder = !empty($easyFinder);
 @endphp
 
 @section('content')
@@ -252,7 +253,8 @@
                         @endif
                     </div>
                     <div class="b-city-filter__actions">
-                        <a class="b-city-filter__easy" href="{{ route('index.realty.search.index', ['hous_type_id' => $houseType->id]) }}">
+                        @if($hasEasyFinder)
+                        <a class="b-city-filter__easy" type="button" data-easy-finder-open aria-haspopup="dialog" aria-controls="easy-finder-modal">
                             <svg class="icon ef-trigger__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <g clip-path="url(#clip0_9878_14)">
                                     <path d="M6 3C6 4.06087 5.57857 5.07828 4.82843 5.82843C4.07828 6.57857 3.06087 7 2 7C3.06087 7 4.07828 7.42143 4.82843 8.17157C5.57857 8.92172 6 9.93913 6 11M6 3C6 4.06087 6.42143 5.07828 7.17157 5.82843C7.92172 6.57857 8.93913 7 10 7C8.93913 7 7.92172 7.42143 7.17157 8.17157C6.42143 8.92172 6 9.93913 6 11M6 3V2M6 11V12M17 15C17 13.6739 16.4732 12.4021 15.5355 11.4645C14.5979 10.5268 13.3261 10 12 10C13.3261 10 14.5979 9.47322 15.5355 8.53553C16.4732 7.59785 17 6.32608 17 5M17 15C17 13.6739 17.5268 12.4021 18.4645 11.4645C19.4021 10.5268 20.6739 10 22 10C20.6739 10 19.4021 9.47322 18.4645 8.53553C17.5268 7.59785 17 6.32608 17 5M17 15V16M17 5V4M10 21V22M10 14V13M10 13.5C10 14.5609 9.57857 15.5783 8.82843 16.3284C8.07828 17.0786 7.06087 17.5 6 17.5C7.06087 17.5 8.07828 17.9214 8.82843 18.6716C9.57857 19.4217 10 20.4391 10 21.5C10 20.4391 10.4214 19.4217 11.1716 18.6716C11.9217 17.9214 12.9391 17.5 14 17.5C12.9391 17.5 11.9217 17.0786 11.1716 16.3284C10.4214 15.5783 10 14.5609 10 13.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -264,6 +266,7 @@
                                 </defs>
                             </svg><span>Простой подбор</span>
                         </a>
+                        @endif
                         <div class="b-city-filter__actions-right">
                             <button class="b-city-filter__reset" type="reset" data-reset-form="true">Сбросить</button>
                             <button class="b-city-filter__submit" type="submit">Смотреть варианты</button>
@@ -638,6 +641,16 @@
             </div>
         </div>
     </div>
+
+    @if($hasEasyFinder)
+        @push('styles')
+            <link rel="stylesheet" href="{{ timed_asset('/assets/index2024/css/custom/easy-finder.css') }}">
+        @endpush
+        @push('scripts')
+            @include('index2024.search.partials.easy-finder-modal', ['easyFinder' => $easyFinder])
+            <script src="{{ timed_asset('/assets/index2024/js/custom/easy-finder.js') }}" defer></script>
+        @endpush
+    @endif
 
     @prepend('scripts')
         <script>

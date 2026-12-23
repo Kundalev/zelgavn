@@ -230,10 +230,12 @@ class HouseTypController extends Controller
 		});
 		$infrastructureCategoriesJson = json_encode($infrastructureCategories);
 
+		$easyFinder = RealtySearchController::easyFinderData();
+
 		return $this->view('index2024.house-type.show_cityhouse', compact(
 			'houseType', 'realtyType', 'searchData', 'apartmentTypes', 'decorations',
 			'floors', 'otherCityhouses', 'mapPointsDataJson', 'infrastructureCategoriesJson',
-			'quartersDataJson', 'overviewPointsDataJson'
+			'quartersDataJson', 'overviewPointsDataJson', 'easyFinder'
 		));
 	}
 }
