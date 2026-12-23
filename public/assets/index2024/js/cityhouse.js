@@ -260,8 +260,21 @@
     let tooltipL = null;
     let cityPlanMap = null;
     let cityPlanPointsLayer = null;
+    let cityPlanTippy = [];
+    const destroyPlanTippy = () => {
+      cityPlanTippy.forEach((instance) => instance && instance.destroy());
+      cityPlanTippy = [];
+    };
+    const initPlanTippy = () => {
+      if (!mapPlanEl || !window.client || !window.client.initTippyPointsMap) return;
+      window.client.initTippyPointsMap(mapPlanEl);
+      cityPlanTippy = Array.from(mapPlanEl.querySelectorAll("[data-point-map]"))
+        .map((el) => el._tippy)
+        .filter(Boolean);
+    };
     const showQuarterPoints = (quarterId) => {
       if (!cityPlanMap) return;
+      destroyPlanTippy();
       if (cityPlanPointsLayer) {
         cityPlanMap.removeLayer(cityPlanPointsLayer);
         cityPlanPointsLayer = null;
@@ -280,6 +293,7 @@
           return L.marker(point.coordinates, { icon });
         }),
       ).addTo(cityPlanMap);
+      initPlanTippy();
     };
     const showPlanTooltip = (e) => {
       const props = e.target.feature.properties || {};
@@ -376,6 +390,7 @@
     window.cityPlanMap = cityPlanMap;
     cityPlanReset = () => {
       cityPlanMap.closeTooltip(tooltipL);
+      destroyPlanTippy();
       if (cityPlanPointsLayer) {
         cityPlanMap.removeLayer(cityPlanPointsLayer);
         cityPlanPointsLayer = null;
