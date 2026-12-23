@@ -135,16 +135,20 @@ class RealtySearchController extends Controller
             $q->where('hous_types.is_disabled', 0);
         });
 
-        if ($decorationIds = $r->input('decorations')) {
-            if (!in_array('any', (array) $decorationIds)) {
-                $query->whereHas('apartmentDecorations', function ($q) use ($decorationIds) {
-                    $q->whereIn('apartment_decorations.id', $decorationIds)
-                        ->orWhereIn('apartment_decorations.parent_id', $decorationIds);
-                });
-            }
+        $decorationIds = array_values(array_filter((array) $r->input('decorations', []), function ($value) {
+            return $value !== '' && $value !== null;
+        }));
+        if ($decorationIds && !in_array('any', $decorationIds)) {
+            $query->whereHas('apartmentDecorations', function ($q) use ($decorationIds) {
+                $q->whereIn('apartment_decorations.id', $decorationIds)
+                    ->orWhereIn('apartment_decorations.parent_id', $decorationIds);
+            });
         }
 
-        if ($typeIds = array_diff($r->input('types', []), [0])) {
+        $typeIds = array_values(array_filter(array_diff((array) $r->input('types', []), [0]), function ($value) {
+            return $value !== '' && $value !== null;
+        }));
+        if ($typeIds) {
             $query->whereHas('apartmentTypes', function ($q) use ($typeIds) {
                 $q->whereIn('apartment_types.id', $typeIds);
             });
