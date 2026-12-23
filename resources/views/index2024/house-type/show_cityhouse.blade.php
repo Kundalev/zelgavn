@@ -210,7 +210,6 @@
                             <div class="b-city-filter__field _price"><span class="b-city-filter__label">Стоимость, $</span>
                                 <div class="b-city-filter__range-row">
                                     <div class="b-city-range" data-min="{{ $filterPrices['min'] }}" data-max="{{ $filterPrices['max'] }}" data-min-start="{{ $filterPrices['min'] }}" data-max-start="{{ $filterPrices['max'] }}" data-format="0" data-range="true">
-                                        <input type="hidden" name="currency" value="usd">
                                         <div class="b-city-range__fields">
                                             <div class="b-city-range__field"><span>от</span>
                                                 <input class="b-city-range__input" type="text" inputmode="numeric" autocomplete="off" data-range="text_value_1" value="{{ number_format($filterPrices['min'], 0, '', ' ') }}" aria-label="Минимальное значение">
@@ -223,6 +222,23 @@
                                             </div>
                                         </div>
                                         <div class="b-city-range__track" data-range-slide="true"></div>
+                                    </div>
+                                    @php
+                                        $currencyPrices = $searchData['prices'] ?? [];
+                                        $currencySymbols = ['usd' => '$', 'byn' => 'BYN', 'rub' => '₽'];
+                                        $currencyLabels = ['usd' => 'Стоимость, $', 'byn' => 'Стоимость, BYN', 'rub' => 'Стоимость, RUB'];
+                                    @endphp
+                                    <div class="b-dropdown b-city-currency" data-dropdown="true">
+                                        <input type="hidden" name="currency" value="usd">
+                                        <div class="b-dropdown__input" data-dropdown-input="true"><span class="b-dropdown__input-text" data-dropdown-input-text="true">{{ $currencySymbols['usd'] }}</span></div>
+                                        <div class="b-dropdown__container">
+                                            @foreach(['usd', 'byn', 'rub'] as $currency)
+                                                @php
+                                                    $currencyPrice = $currencyPrices[$currency] ?? ['min' => 0, 'max' => 0];
+                                                @endphp
+                                                <a class="b-dropdown__link" data-dropdown-link="true" data-value="{{ $currency }}" data-label="{{ $currencyLabels[$currency] }}" data-min="{{ $currencyPrice['min'] }}" data-max="{{ $currencyPrice['max'] }}" aria-label="{{ strtoupper($currency) }}">{{ $currencySymbols[$currency] }}</a>
+                                            @endforeach
+                                        </div>
                                     </div>
                                 </div>
                             </div>
